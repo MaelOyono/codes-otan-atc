@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="app-version" content="3.2.0">
+    <meta name="app-version" content="3.3.0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>OTAN ATC — Entraînement Alphabet Militaire & Radio Aérienne OACI</title>
 
@@ -959,7 +959,7 @@
                     Passe au niveau supérieur sans aucune interruption !
                 </h3>
                 <p class="text-xs sm:text-sm text-slate-300 font-semibold leading-relaxed" id="ad-body">
-                    Fatigué d'attendre entre tes séances ? Débloque le mode <strong class="text-amber-300">Sans Publicité</strong> dès <strong class="text-white">1,99 €/mois</strong> ou <strong class="text-[#58CC02]">9,99 € à vie</strong>, ou opte pour le <strong class="text-[#1CB0F6]">Pack Commandant Full Access</strong> avec séances et missions vocales ATC illimitées !
+                    Fatigué d'attendre entre tes séances ? Débloque le mode <strong class="text-amber-300">Sans Publicité</strong> dès <strong class="text-white">1,99 €/mois</strong> ou <strong class="text-[#58CC02]">9,99 € à vie</strong>, ou opte pour le <strong class="text-[#1CB0F6]">Pack Commandant Full Access</strong> avec séances, missions vocales ATC illimitées et sélection Multi-Accents !
                 </p>
                 <button onclick="openStoreFromAd()" class="duo-btn duo-btn-amber w-full py-3.5 rounded-xl text-xs sm:text-sm" id="ad-cta-btn">
                     ⭐ Découvrir les offres Sans Pub & Packs
@@ -976,7 +976,7 @@
 
     <!-- ==================== MODALE BOUTIQUE & PASS PILOTE ==================== -->
     <div id="modal-store" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-slate-900 border-2 border-amber-400/50 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
+        <div class="bg-slate-900 border-2 border-amber-400/50 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
             <div class="px-5 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2">
                 <div>
                     <h3 id="store-modal-title" class="font-black text-base sm:text-lg text-white">⭐ Boutique & Pass Pilote OTAN ATC</h3>
@@ -987,7 +987,7 @@
 
             <div class="p-4 sm:p-6 overflow-y-auto space-y-5 text-sm">
                 <div id="store-admin-override-banner" class="hidden bg-amber-950/70 border-2 border-amber-400 rounded-2xl p-4 text-xs text-amber-200 font-bold">
-                    👑 <strong>Privilège Administrateur actif (otan.atc@gmail.com) :</strong> Toutes les options (Sans Pub, Séances Illimitées, Missions Vocales ATC Illimitées) sont automatiquement débloquées à vie sur ton compte.
+                    👑 <strong>Privilège Administrateur actif (otan.atc@gmail.com) :</strong> Toutes les options (Sans Pub, Séances Illimitées, Missions Vocales ATC Illimitées, Sélection Multi-Accents) sont automatiquement débloquées à vie sur ton compte.
                 </div>
 
                 <div class="flex items-center justify-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 max-w-sm mx-auto">
@@ -1033,14 +1033,14 @@
                                     <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">-38% REMISE</span>
                                 </div>
                                 <p id="pack-full-desc" class="text-xs text-slate-200 font-semibold mb-3">
-                                    ✓ Sans Publicité + ✓ Séances illimitées + ✓ Missions Vocales ATC illimitées (accès libre 24h/24)
+                                    ✓ Sans Publicité + ✓ Séances illimitées + ✓ Missions Vocales ATC illimitées + ✓ Sélection Multi-Accents sur mesure
                                 </p>
                             </div>
                             <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
                                 <div>
-                                    <span id="price-pack-full" class="text-xl font-black text-amber-300">4,99 €</span>
+                                    <span id="price-pack-full" class="text-xl font-black text-amber-300">5,99 €</span>
                                     <span id="period-pack-full" class="text-xs text-slate-400 font-bold">/ mois</span>
-                                    <div id="orig-pack-full" class="text-[11px] text-slate-500 line-through">7,97 €</div>
+                                    <div id="orig-pack-full" class="text-[11px] text-slate-500 line-through">9,66 €</div>
                                 </div>
                                 <button id="buy-pack-full" onclick="initiatePurchase('pack_full')" class="duo-btn duo-btn-amber px-4 py-2.5 rounded-xl text-xs">
                                     Débloquer Tout
@@ -1054,7 +1054,7 @@
                     <h4 id="store-alacarte-heading" class="text-xs font-black uppercase tracking-wider text-slate-400 mb-2.5">
                         🎯 Options Individuelles à la Carte
                     </h4>
-                    <div class="grid sm:grid-cols-3 gap-3">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
                             <div>
                                 <div class="text-2xl mb-1">🚫📺</div>
@@ -1101,6 +1101,23 @@
                                     <span id="period-opt-missions" class="text-xs text-slate-400">/ mois</span>
                                 </div>
                                 <button id="buy-opt-missions" onclick="initiatePurchase('unlimited_missions')" class="duo-btn duo-btn-dark w-full py-2 rounded-xl text-xs">
+                                    Activer
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 border border-[#1CB0F6]/50 rounded-2xl p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="text-2xl mb-1">🌍🎛️</div>
+                                <h5 id="opt-accents-title" class="font-black text-white text-sm">Sélection Multi-Accents</h5>
+                                <p id="opt-accents-desc" class="text-xs text-slate-400 mt-1 mb-3">Coche et combine uniquement les accents FIR de ton choix.</p>
+                            </div>
+                            <div>
+                                <div class="mb-2">
+                                    <span id="price-opt-accents" class="text-lg font-black text-white">1,69 €</span>
+                                    <span id="period-opt-accents" class="text-xs text-slate-400">/ mois</span>
+                                </div>
+                                <button id="buy-opt-accents" onclick="initiatePurchase('custom_accents')" class="duo-btn duo-btn-blue w-full py-2 rounded-xl text-xs">
                                     Activer
                                 </button>
                             </div>
@@ -1348,6 +1365,7 @@ create table if not exists public.user_entitlements (
   no_ads boolean default false,
   unlimited_sessions boolean default false,
   unlimited_missions boolean default false,
+  custom_accents boolean default false,
   plan_type text default 'free',
   stripe_customer_id text,
   updated_at timestamptz default now()
@@ -1366,7 +1384,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                             </div>
                             <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
                                 <span class="text-slate-400 block text-[10px]">Format Séance :</span>
-                                <strong class="text-[#1CB0F6] font-radio text-sm">v3.2.0 (25 Q fixes)</strong>
+                                <strong class="text-[#1CB0F6] font-radio text-sm">v3.3.0 (25 Q fixes)</strong>
                             </div>
                         </div>
                         <button onclick="downloadStandaloneHtml()" class="duo-btn duo-btn-green w-full py-2.5 rounded-xl text-xs">
@@ -1380,6 +1398,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                             <li>✓ Publicités : <strong>Désactivées (0s)</strong></li>
                             <li>✓ Séances d'entraînement : <strong>Illimitées / jour</strong></li>
                             <li>✓ Missions vocales ATC : <strong>Débloquées 24h/24</strong></li>
+                            <li>✓ Sélection Multi-Accents sur mesure : <strong>Débloquée</strong></li>
                             <li>✓ Sécurité achats : Table <code class="text-amber-300">user_entitlements</code> verrouillée en écriture client.</li>
                         </ul>
                     </div>
@@ -1455,17 +1474,36 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         </div>
     </div>
 
-    <!-- ==================== MODALE SÉLECTEUR D'ACCENTS INTERNATIONAUX ==================== -->
+    <!-- ==================== MODALE SÉLECTEUR D'ACCENTS INTERNATIONAUX + MULTI-ACCENTS ==================== -->
     <div id="modal-accents" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
             <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
                 <div>
                     <h3 id="accent-modal-title" class="font-black text-base sm:text-lg text-white">🌍 Accents Internationaux & Secteurs FIR</h3>
-                    <p id="accent-modal-sub" class="text-xs text-slate-400 font-semibold">Entraîne ton oreille aux différentes prononciations en fréquence mondiale</p>
+                    <p id="accent-modal-sub" class="text-xs text-slate-400 font-semibold">Écoute un échantillon radio VHF ou sélectionne tes accents préférés</p>
                 </div>
                 <button onclick="closeAccentModal()" class="text-slate-400 hover:text-white font-black text-xl">✕</button>
             </div>
-            <div class="p-5 overflow-y-auto space-y-3" id="accent-profiles-list"></div>
+
+            <!-- Panneau Option Payante Sélection Multi-Accents -->
+            <div class="px-5 pt-4">
+                <div id="multi-accent-banner" class="bg-slate-950 border-2 border-[#1CB0F6]/50 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-black text-white" id="multi-accent-title">🎛️ Rotation Multi-Accents sur mesure</span>
+                            <span id="multi-accent-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 uppercase">OPTION PASS</span>
+                        </div>
+                        <p id="multi-accent-desc" class="text-xs text-slate-400 mt-0.5">
+                            Coche librement un ou plusieurs accents (ex : Britannique + Américain + Français uniquement).
+                        </p>
+                    </div>
+                    <button id="btn-unlock-multi-accents" onclick="closeAccentModal(); openStoreModal();" class="duo-btn duo-btn-amber px-3.5 py-2 rounded-xl text-xs whitespace-nowrap flex-shrink-0">
+                        ⭐ Débloquer (1,69 €)
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-2.5" id="accent-profiles-list"></div>
         </div>
     </div>
 
@@ -1496,14 +1534,17 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         </div>
     </div>
 
-    <!-- ==================== MODALE SÉLECTEUR DE MISSION VOCALE ATC ==================== -->
+    <!-- ==================== MODALE SÉLECTEUR DE MISSION VOCALE ATC PAR CATÉGORIE ==================== -->
     <div id="modal-missions" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-slate-900 text-white border-2 border-[#CE82FF]/60 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl animate-pop">
+        <div class="bg-slate-900 text-white border-2 border-[#CE82FF]/60 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-pop">
             <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                <h3 id="missions-modal-title" class="font-black text-base sm:text-lg text-[#CE82FF]">🎙️ Missions Vocales Pilote ↔ Contrôleur ATC</h3>
+                <div>
+                    <h3 id="missions-modal-title" class="font-black text-base sm:text-lg text-[#CE82FF]">🎙️ Missions Vocales Pilote ↔ Contrôleur ATC</h3>
+                    <p id="missions-modal-sub" class="text-xs text-slate-400 font-semibold">Choisis une catégorie : un scénario ATC varié est tiré au sort</p>
+                </div>
                 <button onclick="closeMissionSelector()" class="text-slate-400 hover:text-white font-black text-xl">✕</button>
             </div>
-            <div class="p-5 space-y-3 max-h-[75vh] overflow-y-auto" id="mission-list-container"></div>
+            <div class="p-5 space-y-3 max-h-[78vh] overflow-y-auto" id="mission-list-container"></div>
         </div>
     </div>
 
@@ -1543,7 +1584,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         // =========================================================================
         // 0. CONFIGURATION SUPABASE, ADMIN, BOUTIQUE STRIPE & VERSION
         // =========================================================================
-        const APP_VERSION = '3.2.0';
+        const APP_VERSION = '3.3.0';
         const SESSION_TOTAL_QUESTIONS = 25; // BLOQUÉ À 25 QUESTIONS PAR SÉANCE (10 QCM + 10 ÉCRITS + 5 ORAUX)
         const ADMIN_EMAIL = 'otan.atc@gmail.com';
         const DEFAULT_SUPABASE_URL = 'https://gtppvcnrmqcqbucjbhaw.supabase.co';
@@ -1554,6 +1595,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 no_ads: '',
                 unlimited_sessions: '',
                 unlimited_missions: '',
+                custom_accents: '',
                 pack_duo: '',
                 pack_full: ''
             },
@@ -1561,6 +1603,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 no_ads: '',
                 unlimited_sessions: '',
                 unlimited_missions: '',
+                custom_accents: '',
                 pack_duo: '',
                 pack_full: ''
             }
@@ -1635,10 +1678,11 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         };
 
         // =========================================================================
-        // 2. 8 ACCENTS INTERNATIONAUX & FIR (SANS ACCENT JAPONAIS)
+        // 2. 8 ACCENTS INTERNATIONAUX & FIR + MULTI-ACCENTS PERSONNALISABLE
         // =========================================================================
         const ACCENT_PROFILES = [
-            { id: 'auto', flag: '🌍', shortCode: 'AUTO', nameFr: 'Multi-Accents Aléatoire (Recommandé)', nameEn: 'Random Multi-Accents (Recommended)', fir: 'WORLDWIDE FIR', lang: 'en-GB', rate: 0.94, pitch: 1.0, descFr: 'Alterne automatiquement entre 8 accents internationaux en fréquence.', descEn: 'Automatically rotates across 8 international ATC accents.' },
+            { id: 'auto', flag: '🌍', shortCode: 'AUTO', nameFr: 'Multi-Accents Aléatoire (Tous)', nameEn: 'Random Multi-Accents (All)', fir: 'WORLDWIDE FIR', lang: 'en-GB', rate: 0.94, pitch: 1.0, descFr: 'Alterne automatiquement entre les 8 accents internationaux en fréquence.', descEn: 'Automatically rotates across all 8 international ATC accents.' },
+            { id: 'custom', flag: '🎛️', shortCode: 'CUSTOM', nameFr: 'Sélection Multi-Accents sur mesure (Option Pass)', nameEn: 'Custom Multi-Accent Selection (Pass Option)', fir: 'CUSTOM FIR POOL', lang: 'en-GB', rate: 0.94, pitch: 1.0, descFr: 'Alterne uniquement entre les accents que tu as cochés ci-dessous.', descEn: 'Rotates exclusively across the accents you checked below.' },
             { id: 'en-GB', flag: '🇬🇧', shortCode: 'UK', nameFr: 'Britannique — London Control (EGTT)', nameEn: 'British — London Control (EGTT)', fir: 'LONDON CONTROL', lang: 'en-GB', rate: 0.96, pitch: 0.98, descFr: 'Accent britannique standard OACI très articulé.', descEn: 'Standard crisp British ICAO controller accent.' },
             { id: 'en-US', flag: '🇺🇸', shortCode: 'US', nameFr: 'Américain — New York Center (KZNY)', nameEn: 'American — New York Center (KZNY)', fir: 'NEW YORK CENTER', lang: 'en-US', rate: 0.98, pitch: 0.95, descFr: 'Accent nord-américain rapide typique des approches FAA.', descEn: 'Fast-paced North American FAA approach accent.' },
             { id: 'fr-FR', flag: '🇫🇷', shortCode: 'FR', nameFr: 'Français — Toulouse / Paris ACC (LFFF)', nameEn: 'French — Toulouse / Paris ACC (LFFF)', fir: 'PARIS CONTROL', lang: 'fr-FR', rate: 0.93, pitch: 1.0, descFr: 'Accent francophone en phraséologie anglaise internationale.', descEn: 'French controller accent speaking international ICAO English.' },
@@ -1649,85 +1693,171 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             { id: 'en-IN', flag: '🇮🇳', shortCode: 'IN', nameFr: 'Indien — Mumbai Control (VABF)', nameEn: 'Indian — Mumbai Control (VABF)', fir: 'MUMBAI CONTROL', lang: 'en-IN', rate: 0.92, pitch: 1.02, descFr: 'Accent d\'Asie du Sud-Est fréquent sur long-courrier.', descEn: 'South Asian accent common on international long-haul routes.' }
         ];
 
-        const REAL_ACCENTS_ONLY = ACCENT_PROFILES.filter(p => p.id !== 'auto');
+        const REAL_ACCENTS_ONLY = ACCENT_PROFILES.filter(p => p.id !== 'auto' && p.id !== 'custom');
         let selectedAccentId = localStorage.getItem('otan_atc_accent') || 'auto';
+        let customCheckedAccents = ['en-GB', 'en-US', 'fr-FR'];
+        try {
+            const savedCustom = JSON.parse(localStorage.getItem('otan_atc_custom_accents') || 'null');
+            if (Array.isArray(savedCustom) && savedCustom.length > 0) {
+                customCheckedAccents = savedCustom.filter(id => REAL_ACCENTS_ONLY.some(a => a.id === id));
+            }
+        } catch (e) {}
 
         function getActiveAccentConfig() {
             return ACCENT_PROFILES.find(p => p.id === selectedAccentId) || ACCENT_PROFILES[0];
         }
 
         function resolveAccentProfile(forcedId = null) {
-            if (forcedId && forcedId !== 'auto') {
+            if (forcedId && forcedId !== 'auto' && forcedId !== 'custom') {
                 return ACCENT_PROFILES.find(p => p.id === forcedId) || REAL_ACCENTS_ONLY[0];
             }
-            if (selectedAccentId !== 'auto') {
+            if (selectedAccentId === 'custom' && hasCustomAccentsOption()) {
+                const pool = REAL_ACCENTS_ONLY.filter(a => customCheckedAccents.includes(a.id));
+                const activePool = pool.length > 0 ? pool : REAL_ACCENTS_ONLY;
+                return activePool[Math.floor(Math.random() * activePool.length)];
+            }
+            if (selectedAccentId !== 'auto' && selectedAccentId !== 'custom') {
                 return ACCENT_PROFILES.find(p => p.id === selectedAccentId) || REAL_ACCENTS_ONLY[0];
             }
             return REAL_ACCENTS_ONLY[Math.floor(Math.random() * REAL_ACCENTS_ONLY.length)];
         }
 
         // =========================================================================
-        // 3. MOTEUR DE TRANSPOSITION PHONÉTIQUE OACI STRICT & HUMANISATION VOIX
+        // 3. MOTEUR DE TRANSPOSITION PHONÉTIQUE OACI STRICT (ZÉRO LETTRE ÉPELÉE À L'ANGLAISE)
         // =========================================================================
+        const ATC_ALLOWED_PLAIN_WORDS = new Set([
+            'QNH', 'ATIS', 'MAYDAY', 'PAN', 'FIRE', 'FUEL', 'WIND', 'GATE',
+            'LEFT', 'RIGHT', 'HOLD', 'FL', 'ILS', 'VHF', 'ATC', 'OK', 'ROGER',
+            'WILCO', 'STAND', 'TOWER', 'GROUND', 'CENTER', 'RADAR', 'APPROACH'
+        ]);
+
+        function spellLettersNato(lettersStr, separator = ' ') {
+            return lettersStr
+                .toUpperCase()
+                .split('')
+                .map(ch => NATO_MAP[ch]?.word || ch)
+                .join(separator);
+        }
+
+        function spellDigitsIcao(digitsStr, separator = ' ', isDisplay = true) {
+            return digitsStr
+                .split('')
+                .map(d => (isDisplay ? ICAO_NUMBERS[d]?.display : ICAO_NUMBERS[d]?.spoken) || d)
+                .join(separator);
+        }
+
         function convertToStrictIcaoDisplay(rawText) {
-            let out = rawText;
+            let out = String(rawText || '');
+
+            // 1. Pistes avec suffixe L/R/C (ex: 27R -> TOO SEV-EN Romeo)
+            out = out.replace(/\b(\d{2})([LRC])\b/g, (_, num, side) => {
+                return `${spellDigitsIcao(num, ' ', true)} ${NATO_MAP[side]?.word || side}`;
+            });
+
+            // 2. Postes / Portes alphanumériques (ex: B14 -> Bravo WUN FOW-ER, C09 -> Charlie ZEE-RO NIN-ER)
+            out = out.replace(/\b([A-Z])(\d{1,3})\b/g, (_, letter, digits) => {
+                return `${NATO_MAP[letter]?.word || letter} ${spellDigitsIcao(digits, ' ', true)}`;
+            });
+
+            // 3. Indicatifs compagnies (ex: AFR242 -> [Alfa Foxtrot Romeo TOO FOW-ER TOO])
             out = out.replace(/\b([A-Z]{2,3})(\d{1,4})\b/g, (_, prefix, digits) => {
-                const spokenDigits = digits.split('').map(d => ICAO_NUMBERS[d]?.display || d).join(' ');
-                return `${prefix} [${spokenDigits}]`;
+                return `[${spellLettersNato(prefix, ' ')} ${spellDigitsIcao(digits, ' ', true)}]`;
             });
-            out = out.replace(/\b([A-Z])-([A-Z]{3,4})\b/g, (_, first, rest) => {
-                const letters = [first, ...rest.split('')].map(l => NATO_MAP[l]?.word || l).join(' ');
-                return `[${letters}]`;
+
+            // 4. Immatriculations avec tiret (ex: F-GTRB -> [Foxtrot Golf Tango Romeo Bravo])
+            out = out.replace(/\b([A-Z])-([A-Z]{2,5})\b/g, (_, first, rest) => {
+                return `[${spellLettersNato(first + rest, ' ')}]`;
             });
+
+            // 5. Codes OACI 4 lettres (ex: LFBO -> [Lima Foxtrot Bravo Oscar])
             out = out.replace(/\b([A-Z]{4})\b/g, (match) => {
-                if (['QNH', 'ATIS', 'MAYDAY', 'PAN', 'FIRE', 'FUEL', 'WIND', 'GATE', 'LEFT', 'RIGHT', 'HOLD'].includes(match)) return match;
-                return `[${match.split('').map(l => NATO_MAP[l]?.word || l).join(' ')}]`;
+                if (ATC_ALLOWED_PLAIN_WORDS.has(match)) return match;
+                return `[${spellLettersNato(match, ' ')}]`;
             });
+
+            // 6. Fréquences décimales (ex: 124.750 -> WUN TOO FOW-ER DAY-SEE-MAL SEV-EN FIFE ZEE-RO)
             out = out.replace(/\b(\d{3})\.(\d{1,3})\b/g, (_, whole, dec) => {
-                const w = whole.split('').map(d => ICAO_NUMBERS[d]?.display || d).join(' ');
-                const d = dec.split('').map(d => ICAO_NUMBERS[d]?.display || d).join(' ');
-                return `${w} DAY-SEE-MAL ${d}`;
+                return `${spellDigitsIcao(whole, ' ', true)} DAY-SEE-MAL ${spellDigitsIcao(dec, ' ', true)}`;
             });
+
+            // 7. Niveaux de vol (ex: FL080 -> Flight Level ZEE-RO AIT ZEE-RO)
             out = out.replace(/\bFL(\d{2,3})\b/gi, (_, fl) => {
-                const digits = fl.split('').map(d => ICAO_NUMBERS[d]?.display || d).join(' ');
-                return `Flight Level ${digits}`;
+                return `Flight Level ${spellDigitsIcao(fl, ' ', true)}`;
             });
+
+            // 8. Nombres restants
             out = out.replace(/\b(\d{1,4})\b/g, (num) => {
                 if (num.length === 4 && num.endsWith('000') && num !== '0000') {
                     return `${ICAO_NUMBERS[num[0]]?.display || num[0]} TOU-SAND`;
                 }
-                return num.split('').map(d => ICAO_NUMBERS[d]?.display || d).join(' ');
+                return spellDigitsIcao(num, ' ', true);
             });
+
+            // 9. Lettres majuscules isolées restantes (ex: A -> Alfa)
+            out = out.replace(/\b([A-Z])\b/g, (letter) => {
+                return NATO_MAP[letter]?.word || letter;
+            });
+
             return out;
         }
 
         function convertToStrictIcaoSpeech(rawText) {
-            let out = rawText;
+            let out = String(rawText || '').trim();
+
+            // Si c'est une lettre isolée unique (ex: "C"), retourner directement son mot-code OTAN ("Charlie")
+            if (/^[A-Za-z]$/.test(out)) {
+                return NATO_MAP[out.toUpperCase()]?.word || out;
+            }
+
+            // 1. Pistes avec suffixe L/R/C (ex: 27R -> too, seven, Romeo)
+            out = out.replace(/\b(\d{2})([LRC])\b/g, (_, num, side) => {
+                return `${spellDigitsIcao(num, ', ', false)}, ${NATO_MAP[side]?.word || side}`;
+            });
+
+            // 2. Postes / Portes alphanumériques (ex: B14 -> Bravo, wun, fower)
+            out = out.replace(/\b([A-Z])(\d{1,3})\b/g, (_, letter, digits) => {
+                return `${NATO_MAP[letter]?.word || letter}, ${spellDigitsIcao(digits, ', ', false)}`;
+            });
+
+            // 3. Indicatifs compagnies (ex: AFR242 -> Alfa, Foxtrot, Romeo, too, fower, too)
             out = out.replace(/\b([A-Z]{2,3})(\d{1,4})\b/g, (_, prefix, digits) => {
-                const spokenDigits = digits.split('').map(d => ICAO_NUMBERS[d]?.spoken || d).join(', ');
-                return `${prefix}, ${spokenDigits}`;
+                return `${spellLettersNato(prefix, ', ')}, ${spellDigitsIcao(digits, ', ', false)}`;
             });
-            out = out.replace(/\b([A-Z])-([A-Z]{3,4})\b/g, (_, first, rest) => {
-                return [first, ...rest.split('')].map(l => NATO_MAP[l]?.word || l).join(', ');
+
+            // 4. Immatriculations avec tiret (ex: F-GTRB -> Foxtrot, Golf, Tango, Romeo, Bravo)
+            out = out.replace(/\b([A-Z])-([A-Z]{2,5})\b/g, (_, first, rest) => {
+                return spellLettersNato(first + rest, ', ');
             });
+
+            // 5. Codes OACI 4 lettres (ex: LFBO -> Lima, Foxtrot, Bravo, Oscar)
             out = out.replace(/\b([A-Z]{4})\b/g, (match) => {
-                if (['QNH', 'ATIS', 'MAYDAY', 'PAN', 'FIRE', 'FUEL', 'WIND', 'GATE', 'LEFT', 'RIGHT', 'HOLD'].includes(match)) return match;
-                return match.split('').map(l => NATO_MAP[l]?.word || l).join(', ');
+                if (ATC_ALLOWED_PLAIN_WORDS.has(match)) return match;
+                return spellLettersNato(match, ', ');
             });
+
+            // 6. Fréquences décimales (ex: 124.750 -> wun, too, fower, decimal, seven, fife, zero)
             out = out.replace(/\b(\d{3})\.(\d{1,3})\b/g, (_, whole, dec) => {
-                const w = whole.split('').map(d => ICAO_NUMBERS[d]?.spoken || d).join(', ');
-                const d = dec.split('').map(d => ICAO_NUMBERS[d]?.spoken || d).join(', ');
-                return `${w}, decimal, ${d}`;
+                return `${spellDigitsIcao(whole, ', ', false)}, decimal, ${spellDigitsIcao(dec, ', ', false)}`;
             });
+
+            // 7. Niveaux de vol (ex: FL080 -> Flight Level, zero, ait, zero)
             out = out.replace(/\bFL(\d{2,3})\b/gi, (_, fl) => {
-                return `Flight Level, ${fl.split('').map(d => ICAO_NUMBERS[d]?.spoken || d).join(', ')}`;
+                return `Flight Level, ${spellDigitsIcao(fl, ', ', false)}`;
             });
+
+            // 8. Nombres restants
             out = out.replace(/\b(\d{1,4})\b/g, (num) => {
                 if (num.length === 4 && num.endsWith('000') && num !== '0000') {
                     return `${ICAO_NUMBERS[num[0]]?.spoken || num[0]} thousand`;
                 }
-                return num.split('').map(d => ICAO_NUMBERS[d]?.spoken || d).join(', ');
+                return spellDigitsIcao(num, ', ', false);
             });
+
+            // 9. Lettres majuscules isolées restantes (ex: "holding point A" -> "holding point Alfa")
+            out = out.replace(/\b([A-Z])\b/g, (letter) => {
+                return NATO_MAP[letter]?.word || letter;
+            });
+
             return out;
         }
 
@@ -1754,7 +1884,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 'G-EZTA', 'D-AIWC', 'EC-MNB', 'HB-JCA', 'PH-BXA', 'I-BIXM'
             ];
             const runways = ['04L', '04R', '07C', '09L', '09R', '14L', '14R', '18C', '22L', '25C', '25R', '27L', '27R', '32L', '32R', '36L'];
-            const taxiways = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel', 'India', 'Juliett', 'Kilo', 'Lima', 'Mike', 'November', 'Oscar', 'Papa', 'Quebec', 'Romeo', 'Sierra', 'Tango', 'Uniform', 'Victor', 'Whiskey'];
+            const taxiways = ['Alfa', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel', 'India', 'Juliett', 'Kilo', 'Lima', 'Mike', 'November', 'Oscar', 'Papa', 'Quebec', 'Romeo', 'Sierra', 'Tango', 'Uniform', 'Victor', 'Whiskey'];
             const gates = ['A04', 'A12', 'B07', 'B19', 'C03', 'C15', 'D11', 'D24', 'E02', 'E18', 'F08', 'F21', 'G05', 'G16', 'H09', 'K14', 'M06', 'P10'];
             const atisLetters = ['Alfa', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel', 'India', 'Juliett', 'Kilo', 'Lima', 'Mike', 'November', 'Oscar', 'Papa', 'Quebec', 'Romeo', 'Sierra', 'Tango'];
 
@@ -1955,12 +2085,74 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         // =========================================================================
-        // 5. SCÉNARIOS DE MISSION VOCALE PILOTE <-> CONTRÔLEUR ATC
+        // 5. CATÉGORIES DE MISSIONS VOCALES PILOTE <-> CONTRÔLEUR ATC + TIRAGE ALÉATOIRE
         // =========================================================================
+        const MISSION_CATEGORIES = [
+            { id: 'all', icon: '🎲', nameFr: 'Toutes Catégories (Aléatoire)', nameEn: 'All Categories (Random)', descFr: 'Tire au sort parmi tous les scénarios ATC.', descEn: 'Randomly selects from all ATC scenarios.' },
+            { id: 'distress', icon: '🚨', nameFr: 'Détresse & Urgence (Mayday / Pan-Pan)', nameEn: 'Distress & Emergency (Mayday / Pan-Pan)', descFr: 'Feu moteur, dépressurisation, urgence médicale, déroutement.', descEn: 'Engine fire, depressurization, medical emergency, diversion.' },
+            { id: 'landing', icon: '🛬', nameFr: 'Atterrissage & Approche ILS', nameEn: 'Landing & ILS Approach', descFr: 'Vecteurs radar, calage QNH, remise de gaz et autorisation d\'atterrir.', descEn: 'Radar vectors, QNH setting, go-around, and landing clearance.' },
+            { id: 'takeoff', icon: '🛫', nameFr: 'Décollage & Alignement Piste', nameEn: 'Takeoff & Runway Line-Up', descFr: 'Point d\'arrêt, alignement piste, vent et clairance de décollage.', descEn: 'Holding point, line-up, surface wind, and takeoff clearance.' },
+            { id: 'taxi', icon: '🚕', nameFr: 'Roulage & Clairance Sol (Taxi)', nameEn: 'Taxi Request & Ground Routing', descFr: 'Itinéraire voies de circulation, traversée de piste et QNH.', descEn: 'Taxiway routing, runway crossing, and QNH readback.' },
+            { id: 'refuel', icon: '⛽', nameFr: 'Ravitaillement Carburant (Refuel)', nameEn: 'Fuel & Refuel Request', descFr: 'Demande de camion avitailleur, quantité en kg et sécurité.', descEn: 'Refuel truck request, fuel uplift in kg, and stand safety.' },
+            { id: 'boarding', icon: '🧳', nameFr: 'Embarquement & Repoussage (Boarding)', nameEn: 'Boarding & Gate Pushback', descFr: 'Autorisation d\'embarquement passagers, porte et repoussage.', descEn: 'Passenger boarding clearance, gate assignment, and pushback.' }
+        ];
+
         const ATC_MISSIONS = [
+            // --- DÉTRESSE ---
             {
-                id: 'm_approach',
-                titleFr: 'Approche ILS & Autorisation d\'atterrissage',
+                id: 'm_mayday_fire',
+                category: 'distress',
+                titleFr: 'Mayday — Feu Moteur & Déroutement Immédiat',
+                titleEn: 'Mayday — Engine Fire & Immediate Diversion',
+                callsign: 'BAW702',
+                callsignNato: 'Bravo Alfa Whiskey Sev-en Zee-ro Too',
+                accentId: 'en-GB',
+                steps: [
+                    {
+                        atcRaw: 'BAW702, London Mayday, roger engine fire, turn left heading 180, descend 3000 feet, vectors runway 09L',
+                        objFr: 'Collationne le cap 180, la descente 3000 pieds et la piste 09L.',
+                        objEn: 'Read back heading 180, descend 3000 feet, and runway 09L.',
+                        requiredTokens: ['180', '09'],
+                        altTokens: ['left', 'three', 'thousand', 'nine'],
+                        sampleReadback: 'Left heading 180, descending 3000 feet, runway 09L, BAW702',
+                        tokensHelper: ['Left heading 180', 'Descending 3000 feet', 'Runway 09L', 'BAW702']
+                    },
+                    {
+                        atcRaw: 'BAW702, emergency services standing by, runway 09L cleared to land, wind 090 degrees 14 knots',
+                        objFr: 'Collationne l\'autorisation d\'atterrissage d\'urgence piste 09L.',
+                        objEn: 'Read back emergency landing clearance runway 09L.',
+                        requiredTokens: ['land', '09'],
+                        altTokens: ['cleared', 'nine', 'left'],
+                        sampleReadback: 'Cleared to land runway 09L, BAW702',
+                        tokensHelper: ['Cleared to land', 'Runway 09L', 'BAW702']
+                    }
+                ]
+            },
+            {
+                id: 'm_panpan_medical',
+                category: 'distress',
+                titleFr: 'Pan-Pan — Urgence Médicale Passager',
+                titleEn: 'Pan-Pan — Passenger Medical Urgency',
+                callsign: 'AFR619',
+                callsignNato: 'Alfa Foxtrot Romeo Six Wun Nin-er',
+                accentId: 'fr-FR',
+                steps: [
+                    {
+                        atcRaw: 'AFR619, Paris Control, roger Pan-Pan medical, cleared direct LFPG, descend FL070, QNH 1015',
+                        objFr: 'Collationne la directe LFPG, la descente FL070 et le QNH 1015.',
+                        objEn: 'Read back direct LFPG, descend FL070, and QNH 1015.',
+                        requiredTokens: ['070', '1015'],
+                        altTokens: ['direct', 'seven', 'zero', 'five'],
+                        sampleReadback: 'Direct LFPG, descending FL070, QNH 1015, AFR619',
+                        tokensHelper: ['Direct LFPG', 'Descending FL070', 'QNH 1015', 'AFR619']
+                    }
+                ]
+            },
+            // --- ATTERRISSAGE ---
+            {
+                id: 'm_landing_ils',
+                category: 'landing',
+                titleFr: 'Approche ILS & Autorisation d\'Atterrissage',
                 titleEn: 'ILS Approach & Landing Clearance',
                 callsign: 'F-GTRB',
                 callsignNato: 'Foxtrot Golf Tango Romeo Bravo',
@@ -1987,15 +2179,109 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 ]
             },
             {
-                id: 'm_ground_ops',
-                titleFr: 'Ravitaillement, Embarquement & Repoussage Sol',
-                titleEn: 'Refuel, Boarding & Ground Pushback',
+                id: 'm_landing_crosswind',
+                category: 'landing',
+                titleFr: 'Approche Vent Traversier & Piste 14L',
+                titleEn: 'Crosswind Approach & Runway 14L',
+                callsign: 'DLH416',
+                callsignNato: 'Delta Lima Hotel FOW-ER WUN SIX',
+                accentId: 'de-DE',
+                steps: [
+                    {
+                        atcRaw: 'DLH416, Frankfurt Tower, wind 210 degrees 18 knots, runway 14L, cleared to land, QNH 1008',
+                        objFr: 'Collationne l\'atterrissage piste 14L et le QNH 1008.',
+                        objEn: 'Read back landing clearance runway 14L and QNH 1008.',
+                        requiredTokens: ['14', '1008'],
+                        altTokens: ['land', 'one', 'four', 'eight'],
+                        sampleReadback: 'Cleared to land runway 14L, QNH 1008, DLH416',
+                        tokensHelper: ['Cleared to land', 'Runway 14L', 'QNH 1008', 'DLH416']
+                    }
+                ]
+            },
+            // --- DÉCOLLAGE ---
+            {
+                id: 'm_takeoff_standard',
+                category: 'takeoff',
+                titleFr: 'Alignement & Décollage Piste 25L',
+                titleEn: 'Line-Up & Takeoff Clearance Runway 25L',
+                callsign: 'AAL119',
+                callsignNato: 'Alfa Alfa Lima WUN WUN NIN-ER',
+                accentId: 'en-US',
+                steps: [
+                    {
+                        atcRaw: 'AAL119, New York Tower, via Alfa line up and wait runway 25L',
+                        objFr: 'Collationne l\'alignement et l\'attente piste 25L via Alfa.',
+                        objEn: 'Read back line up and wait runway 25L via Alfa.',
+                        requiredTokens: ['25', 'alfa'],
+                        altTokens: ['line', 'wait', 'two', 'five'],
+                        sampleReadback: 'Line up and wait runway 25L via Alfa, AAL119',
+                        tokensHelper: ['Line up and wait', 'Runway 25L', 'Via Alfa', 'AAL119']
+                    },
+                    {
+                        atcRaw: 'AAL119, wind 240 degrees 10 knots, runway 25L, cleared for takeoff',
+                        objFr: 'Collationne l\'autorisation de décollage piste 25L.',
+                        objEn: 'Read back cleared for takeoff runway 25L.',
+                        requiredTokens: ['takeoff', '25'],
+                        altTokens: ['cleared', 'two', 'five', 'left'],
+                        sampleReadback: 'Cleared for takeoff runway 25L, AAL119',
+                        tokensHelper: ['Cleared for takeoff', 'Runway 25L', 'AAL119']
+                    }
+                ]
+            },
+            // --- ROULAGE (TAXI) ---
+            {
+                id: 'm_taxi_routing',
+                category: 'taxi',
+                titleFr: 'Clairance de Roulage & Traversée de Piste',
+                titleEn: 'Taxi Routing & Runway Crossing',
+                callsign: 'IBE615',
+                callsignNato: 'India Bravo Echo SIX WUN FIFE',
+                accentId: 'es-ES',
+                steps: [
+                    {
+                        atcRaw: 'IBE615, Madrid Ground, taxi to holding point runway 32R via Charlie and Delta, QNH 1022',
+                        objFr: 'Collationne le roulage vers piste 32R via Charlie et Delta, QNH 1022.',
+                        objEn: 'Read back taxi to runway 32R via Charlie and Delta, QNH 1022.',
+                        requiredTokens: ['32', '1022'],
+                        altTokens: ['charlie', 'delta', 'taxi'],
+                        sampleReadback: 'Taxi holding point runway 32R via Charlie and Delta, QNH 1022, IBE615',
+                        tokensHelper: ['Taxi runway 32R', 'Via Charlie and Delta', 'QNH 1022', 'IBE615']
+                    }
+                ]
+            },
+            // --- RAVITAILLEMENT (REFUEL) ---
+            {
+                id: 'm_refuel_ops',
+                category: 'refuel',
+                titleFr: 'Demande Avitailleur & Sécurité Carburant',
+                titleEn: 'Refuel Truck Request & Fuel Safety',
+                callsign: 'EZY512',
+                callsignNato: 'Echo Zulu Yankee FIFE WUN TOO',
+                accentId: 'en-GB',
+                steps: [
+                    {
+                        atcRaw: 'EZY512, Ground, refuel truck dispatched to stand B14 for 6500 kilograms, keep anti-collision beacons off',
+                        objFr: 'Confirme le poste B14, les 6500 kg et les feux anticollision coupés.',
+                        objEn: 'Confirm stand B14, 6500 kg uplift, and beacons off.',
+                        requiredTokens: ['14', '6500'],
+                        altTokens: ['bravo', 'six', 'five', 'beacons'],
+                        sampleReadback: 'Stand B14, 6500 kilograms, beacons off, EZY512',
+                        tokensHelper: ['Stand B14', '6500 kilograms', 'Beacons off', 'EZY512']
+                    }
+                ]
+            },
+            // --- EMBARQUEMENT & REPOUSSAGE (BOARDING) ---
+            {
+                id: 'm_boarding_pushback',
+                category: 'boarding',
+                titleFr: 'Embarquement Porte K12 & Repoussage Sol',
+                titleEn: 'Boarding Gate K12 & Ground Pushback',
                 callsign: 'AFR418',
-                callsignNato: 'Alfa Foxtrot Romeo Fower Wun Ait',
+                callsignNato: 'Alfa Foxtrot Romeo FOW-ER WUN AIT',
                 accentId: 'fr-FR',
                 steps: [
                     {
-                        atcRaw: 'AFR418, Paris Ground, refueling complete, boarding approved stand K12, QNH 1021',
+                        atcRaw: 'AFR418, Paris Ground, boarding approved stand K12, QNH 1021, report ready for pushback',
                         objFr: 'Confirme l\'embarquement poste K12 et le QNH 1021.',
                         objEn: 'Confirm boarding stand K12 and QNH 1021.',
                         requiredTokens: ['1021', '12'],
@@ -2011,25 +2297,6 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                         altTokens: ['pushback', 'taxi', 'two', 'six'],
                         sampleReadback: 'Pushback approved, taxi runway 26R via Bravo, AFR418',
                         tokensHelper: ['Pushback approved', 'Runway 26R', 'Via Bravo', 'AFR418']
-                    }
-                ]
-            },
-            {
-                id: 'm_mayday',
-                titleFr: 'Urgence Mayday & Déroutement Prioritaire',
-                titleEn: 'Mayday Distress & Priority Diversion',
-                callsign: 'BAW702',
-                callsignNato: 'Bravo Alfa Whiskey Sev-en Zee-ro Too',
-                accentId: 'en-US',
-                steps: [
-                    {
-                        atcRaw: 'BAW702, Roger Mayday, turn left heading 180, descend 3000 feet, vectors runway 09L',
-                        objFr: 'Collationne le cap 180, la descente 3000 pieds et la piste 09L.',
-                        objEn: 'Read back heading 180, descend 3000 feet, and runway 09L.',
-                        requiredTokens: ['180', '09'],
-                        altTokens: ['left', 'three', 'thousand', 'nine'],
-                        sampleReadback: 'Left heading 180, descending 3000 feet, runway 09L, BAW702',
-                        tokensHelper: ['Left heading 180', 'Descending 3000 feet', 'Runway 09L', 'BAW702']
                     }
                 ]
             }
@@ -2054,6 +2321,15 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             return audioCtx;
         }
 
+        function stopAllAudioPlayback() {
+            currentPlayToken += 1;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            setWavePlaying('p1-wave', false);
+            setWavePlaying('p2-wave', false);
+        }
+
         function playSquelchAndCarrier(durationSec = 1.6) {
             if (!soundEnabled || !vhfFilterEnabled) return;
             const ctx = getAudioContext();
@@ -2064,7 +2340,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
                 const data = noiseBuffer.getChannelData(0);
                 for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * 0.016;
+                    data[i] = (Math.random() * 2 - 1) * 0.015;
                 }
 
                 const noise = ctx.createBufferSource();
@@ -2084,8 +2360,8 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
                 const gain = ctx.createGain();
                 gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.45, now + 0.03);
-                gain.gain.setValueAtTime(0.32, now + Math.max(0.1, durationSec - 0.08));
+                gain.gain.linearRampToValueAtTime(0.42, now + 0.03);
+                gain.gain.setValueAtTime(0.28, now + Math.max(0.1, durationSec - 0.08));
                 gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
 
                 noise.connect(hp);
@@ -2127,7 +2403,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             if (!soundEnabled) return;
             const token = ++currentPlayToken;
             const spokenText = convertToStrictIcaoSpeech(rawText);
-            const estSeconds = Math.max(1.2, Math.min(4.5, spokenText.length * 0.055));
+            const estSeconds = Math.max(1.1, Math.min(4.5, spokenText.length * 0.055));
             playSquelchAndCarrier(estSeconds);
 
             if (!('speechSynthesis' in window)) return;
@@ -2138,7 +2414,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             utter.lang = profile.lang || 'en-GB';
             const voice = pickBestNaturalVoice(utter.lang);
             if (voice) utter.voice = voice;
-            utter.rate = Math.max(0.65, Math.min(1.25, (profile.rate || 0.95) * rateMultiplier));
+            utter.rate = Math.max(0.68, Math.min(1.22, (profile.rate || 0.94) * rateMultiplier));
             utter.pitch = profile.pitch || 1.0;
 
             utter.onstart = () => {
@@ -2193,7 +2469,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         function toggleSound() {
             soundEnabled = !soundEnabled;
             document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-            if (!soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (!soundEnabled) stopAllAudioPlayback();
         }
 
         function syncVhfToggle(checked) {
@@ -2221,6 +2497,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 no_ads: false,
                 unlimited_sessions: false,
                 unlimited_missions: false,
+                custom_accents: false,
                 plan_type: 'free'
             }
         };
@@ -2247,14 +2524,27 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             return isAdminUser() || Boolean(appState.entitlements && appState.entitlements.unlimited_missions);
         }
 
+        function hasCustomAccentsOption() {
+            return isAdminUser() || Boolean(appState.entitlements && appState.entitlements.custom_accents);
+        }
+
         function loadState() {
             try {
                 const raw = localStorage.getItem(STATE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    appState = { ...appState, ...parsed };
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        entitlements: { ...appState.entitlements, ...(parsed.entitlements || {}) }
+                    };
                 }
             } catch (e) {}
+
+            if (selectedAccentId === 'custom' && !hasCustomAccentsOption()) {
+                selectedAccentId = 'auto';
+                localStorage.setItem('otan_atc_accent', 'auto');
+            }
 
             const today = getTodayIsoDate();
             if (appState.dailyDate !== today) {
@@ -2348,6 +2638,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                         no_ads: Boolean(ent.no_ads),
                         unlimited_sessions: Boolean(ent.unlimited_sessions),
                         unlimited_missions: Boolean(ent.unlimited_missions),
+                        custom_accents: Boolean(ent.custom_accents),
                         plan_type: ent.plan_type || 'free'
                     };
                 }
@@ -2374,7 +2665,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         // =========================================================================
-        // 8. GÉNÉRATION DE SÉANCE DE 25 QUESTIONS (10 QCM + 10 ÉCRITS ALPHABÉTIQUES + 5 ORAUX)
+        // 8. GÉNÉRATION DE SÉANCE DE 25 QUESTIONS (10 QCM + 10 ÉCRITS + 5 ORAUX)
         // =========================================================================
         let sessionQuestions = [];
         let currentQIndex = 0;
@@ -2409,7 +2700,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             const pickedTrans = pickUnseenTransmissions(12);
             const shuffledLetters = shuffle(LETTERS);
 
-            // PARTIE 1 : 10 QUESTIONS QCM (5 Audio VHF + 5 Visuel OTAN avec lecture audio au bilan)
+            // PARTIE 1 : 10 QUESTIONS QCM (5 Audio VHF + 5 Visuel OTAN)
             for (let i = 0; i < 5; i++) {
                 const tr = pickedTrans[i];
                 const profile = resolveAccentProfile();
@@ -2450,7 +2741,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 });
             }
 
-            // PARTIE 2 : 10 QUESTIONS ÉCRITURE ALPHABÉTIQUE (6 Lettres OTAN + 4 Chiffres OACI en toutes lettres)
+            // PARTIE 2 : 10 QUESTIONS ÉCRITURE ALPHABÉTIQUE (6 Lettres OTAN + 4 Chiffres OACI en lettres)
             for (let i = 0; i < 6; i++) {
                 const letter = shuffledLetters[(i + 5) % shuffledLetters.length];
                 const info = NATO_MAP[letter];
@@ -2544,6 +2835,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 return;
             }
 
+            stopAllAudioPlayback();
             sessionQuestions = generateTrainingSession25();
             currentQIndex = 0;
             sessionScore = 0;
@@ -2559,6 +2851,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         function renderCurrentQuestion() {
+            stopAllAudioPlayback();
             const q = sessionQuestions[currentQIndex];
             if (!q) return;
 
@@ -2698,6 +2991,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
         function activateCantListenMode() {
             sessionAudioMuted = true;
+            stopAllAudioPlayback();
             document.getElementById('pill-audio-muted').classList.remove('hidden');
             document.getElementById('p1-phonetic-pill').classList.remove('hidden');
             document.getElementById('p2-phonetic-pill').classList.remove('hidden');
@@ -2794,6 +3088,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         function finalizeQuestionAttempt(q, isCorrect, userAns, correctAns, xpEarned) {
+            const qIndexSnapshot = currentQIndex;
             recordItemAttempt(q.masteryKey, isCorrect);
             if (isCorrect) {
                 sessionScore += 1;
@@ -2806,18 +3101,19 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 playToneFeedback('error');
             }
 
-            // Lecture orale systématique pour associer l'écriture et l'écoute ATC
+            // Lecture orale synchronisée uniquement sur la question active (jamais décalée sur la suivante)
             if (!sessionAudioMuted) {
-                const speechTarget = q.audioRaw || q.speechOnReview;
+                const speechTarget = q.isAudio ? q.audioRaw : q.speechOnReview;
                 if (speechTarget) {
                     setTimeout(() => {
+                        if (currentQIndex !== qIndexSnapshot) return;
                         speakRadioTransmission(
                             speechTarget,
                             q.accentProfile || resolveAccentProfile('en-GB'),
                             0.95,
-                            q.phase === 1 ? 'p1-wave' : q.phase === 2 ? 'p2-wave' : null
+                            q.isAudio ? (q.phase === 1 ? 'p1-wave' : 'p2-wave') : null
                         );
-                    }, 320);
+                    }, 300);
                 }
             }
 
@@ -2858,6 +3154,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         function handleNext() {
+            stopAllAudioPlayback();
             currentQIndex += 1;
             if (currentQIndex === 10) {
                 document.getElementById('action-footer').classList.add('hidden');
@@ -2898,6 +3195,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         let adInterval = null;
 
         function completeTrainingSession() {
+            stopAllAudioPlayback();
             document.getElementById('action-footer').classList.add('hidden');
             document.getElementById('progress-bar').style.width = '100%';
 
@@ -3003,7 +3301,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         // =========================================================================
-        // 12. MISSIONS VOCALES PILOTE <-> ATC (VERROUILLÉES 1 / 10 SÉANCES + RESET STRICT À 0)
+        // 12. MISSIONS VOCALES PILOTE <-> ATC (CATÉGORIES + TIRAGE ALÉATOIRE + RESET À 0)
         // =========================================================================
         let activeMission = null;
         let missionStepIdx = 0;
@@ -3021,16 +3319,20 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             if (!canLaunchMission()) return;
             const container = document.getElementById('mission-list-container');
             container.innerHTML = '';
-            ATC_MISSIONS.forEach(m => {
+            MISSION_CATEGORIES.forEach(cat => {
+                const poolCount = cat.id === 'all'
+                    ? ATC_MISSIONS.length
+                    : ATC_MISSIONS.filter(m => m.category === cat.id).length;
+
                 const card = document.createElement('div');
                 card.className = 'bg-slate-950 border-2 border-slate-800 hover:border-[#CE82FF] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition';
                 card.innerHTML = `
                     <div>
-                        <div class="font-black text-white text-sm">${t(m.titleFr, m.titleEn)}</div>
-                        <div class="font-radio text-xs text-slate-400 mt-0.5">${m.callsign} • ${m.callsignNato}</div>
+                        <div class="font-black text-white text-sm">${cat.icon} ${t(cat.nameFr, cat.nameEn)}</div>
+                        <div class="text-xs text-slate-400 mt-0.5">${t(cat.descFr, cat.descEn)} <span class="font-radio text-[#1CB0F6]">(${poolCount})</span></div>
                     </div>
-                    <button onclick="startAtcMission('${m.id}')" class="duo-btn duo-btn-purple px-4 py-2.5 rounded-xl text-xs whitespace-nowrap">
-                        🎙️ ${t('Démarrer', 'Start')}
+                    <button onclick="startRandomMissionByCategory('${cat.id}')" class="duo-btn duo-btn-purple px-4 py-2.5 rounded-xl text-xs whitespace-nowrap">
+                        🎙️ ${t('Lancer au hasard', 'Start Random')}
                     </button>
                 `;
                 container.appendChild(card);
@@ -3042,8 +3344,18 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             document.getElementById('modal-missions').classList.add('hidden');
         }
 
+        function startRandomMissionByCategory(catId) {
+            const pool = catId === 'all'
+                ? ATC_MISSIONS
+                : ATC_MISSIONS.filter(m => m.category === catId);
+            const chosenPool = pool.length > 0 ? pool : ATC_MISSIONS;
+            const randomMission = chosenPool[Math.floor(Math.random() * chosenPool.length)];
+            startAtcMission(randomMission.id);
+        }
+
         function startAtcMission(missionId) {
             closeMissionSelector();
+            stopAllAudioPlayback();
             activeMission = ATC_MISSIONS.find(m => m.id === missionId) || ATC_MISSIONS[0];
             missionStepIdx = 0;
 
@@ -3262,15 +3574,17 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 no_ads: { price: '1,99 €', periodFr: '/ mois', periodEn: '/ month' },
                 unlimited_sessions: { price: '2,99 €', periodFr: '/ mois', periodEn: '/ month' },
                 unlimited_missions: { price: '2,99 €', periodFr: '/ mois', periodEn: '/ month' },
+                custom_accents: { price: '1,69 €', periodFr: '/ mois', periodEn: '/ month' },
                 pack_duo: { price: '3,79 €', orig: '4,98 €', periodFr: '/ mois', periodEn: '/ month' },
-                pack_full: { price: '4,99 €', orig: '7,97 €', periodFr: '/ mois', periodEn: '/ month' }
+                pack_full: { price: '5,99 €', orig: '9,66 €', periodFr: '/ mois', periodEn: '/ month' }
             },
             lifetime: {
                 no_ads: { price: '9,99 €', periodFr: 'à vie', periodEn: 'lifetime' },
                 unlimited_sessions: { price: '14,99 €', periodFr: 'à vie', periodEn: 'lifetime' },
                 unlimited_missions: { price: '14,99 €', periodFr: 'à vie', periodEn: 'lifetime' },
+                custom_accents: { price: '8,49 €', periodFr: 'à vie', periodEn: 'lifetime' },
                 pack_duo: { price: '18,99 €', orig: '24,98 €', periodFr: 'à vie', periodEn: 'lifetime' },
-                pack_full: { price: '24,99 €', orig: '39,97 €', periodFr: 'à vie', periodEn: 'lifetime' }
+                pack_full: { price: '34,99 €', orig: '56,44 €', periodFr: 'à vie', periodEn: 'lifetime' }
             }
         };
 
@@ -3305,6 +3619,8 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             document.getElementById('period-opt-sessions').textContent = t(p.unlimited_sessions.periodFr, p.unlimited_sessions.periodEn);
             document.getElementById('price-opt-missions').textContent = p.unlimited_missions.price;
             document.getElementById('period-opt-missions').textContent = t(p.unlimited_missions.periodFr, p.unlimited_missions.periodEn);
+            document.getElementById('price-opt-accents').textContent = p.custom_accents.price;
+            document.getElementById('period-opt-accents').textContent = t(p.custom_accents.periodFr, p.custom_accents.periodEn);
 
             document.getElementById('price-pack-duo').textContent = p.pack_duo.price;
             document.getElementById('orig-pack-duo').textContent = p.pack_duo.orig;
@@ -3583,7 +3899,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         async function signOutUser() {
             if (supabaseClient) await supabaseClient.auth.signOut();
             currentUser = null;
-            appState.entitlements = { no_ads: false, unlimited_sessions: false, unlimited_missions: false, plan_type: 'free' };
+            appState.entitlements = { no_ads: false, unlimited_sessions: false, unlimited_missions: false, custom_accents: false, plan_type: 'free' };
             updateAccountUI();
             updateAllHomeCounters();
         }
@@ -3767,21 +4083,77 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         // =========================================================================
-        // 17. MODALES ACCENTS, MÉMO, INSTALLER, MISES À JOUR & TRADUCTIONS
+        // 17. MODALES ACCENTS (AVEC ÉCOUTE + MULTI-ACCENTS), MÉMO, INSTALLER & TRADUCTIONS
         // =========================================================================
+        function toggleCustomAccentCheckbox(accentId, event) {
+            if (event) event.stopPropagation();
+            if (!hasCustomAccentsOption()) {
+                closeAccentModal();
+                openStoreModal();
+                return;
+            }
+            if (customCheckedAccents.includes(accentId)) {
+                if (customCheckedAccents.length > 1) {
+                    customCheckedAccents = customCheckedAccents.filter(id => id !== accentId);
+                }
+            } else {
+                customCheckedAccents.push(accentId);
+            }
+            localStorage.setItem('otan_atc_custom_accents', JSON.stringify(customCheckedAccents));
+            selectedAccentId = 'custom';
+            localStorage.setItem('otan_atc_accent', 'custom');
+            updateAllHomeCounters();
+            openAccentModal();
+        }
+
         function openAccentModal() {
+            const unlocked = hasCustomAccentsOption();
+            const unlockBtn = document.getElementById('btn-unlock-multi-accents');
+            const badge = document.getElementById('multi-accent-badge');
+            if (unlocked) {
+                unlockBtn.classList.add('hidden');
+                badge.textContent = t('ACTIVÉ ✓', 'ACTIVE ✓');
+                badge.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-[#58CC02] text-slate-950 uppercase';
+            } else {
+                unlockBtn.classList.remove('hidden');
+                badge.textContent = t('OPTION PASS', 'PASS OPTION');
+                badge.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 uppercase';
+            }
+
             const list = document.getElementById('accent-profiles-list');
             list.innerHTML = '';
             ACCENT_PROFILES.forEach(p => {
+                if (p.id === 'custom' && !unlocked) return;
                 const active = p.id === selectedAccentId;
+                const isRealAccent = p.id !== 'auto' && p.id !== 'custom';
+                const isChecked = customCheckedAccents.includes(p.id);
+
                 const row = document.createElement('div');
                 row.className = `rounded-2xl p-4 border-2 flex items-center justify-between gap-3 cursor-pointer transition ${active ? 'bg-sky-950/60 border-[#1CB0F6]' : 'bg-slate-950 border-slate-800 hover:border-slate-600'}`;
+
+                const checkboxHtml = isRealAccent
+                    ? `<label onclick="toggleCustomAccentCheckbox('${p.id}', event)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border ${unlocked ? 'border-slate-700 bg-slate-900 text-slate-200 cursor-pointer' : 'border-slate-800 bg-slate-900/50 text-slate-500 cursor-pointer'}" title="${unlocked ? t('Inclure dans ma rotation multi-accents', 'Include in custom rotation') : t('Option payante : Sélection Multi-Accents', 'Paid option: Custom Multi-Accents')}">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} ${unlocked ? '' : 'disabled'} class="accent-[#58CC02] w-3.5 h-3.5 pointer-events-none">
+                        <span class="text-[10px] font-black uppercase">${unlocked ? t('Mix', 'Mix') : '🔒'}</span>
+                       </label>`
+                    : '';
+
+                const listenBtnHtml = isRealAccent
+                    ? `<button type="button" onclick="event.stopPropagation(); previewAccentSample('${p.id}')" class="duo-btn duo-btn-dark px-3 py-1.5 rounded-xl text-[11px] flex items-center gap-1" title="${t('Écouter un exemple radio', 'Listen to radio sample')}">
+                        <span>🔊</span><span>${t('Écouter', 'Listen')}</span>
+                       </button>`
+                    : '';
+
                 row.innerHTML = `
-                    <div>
+                    <div class="flex-1 min-w-0">
                         <div class="font-black text-white text-sm">${p.flag} ${t(p.nameFr, p.nameEn)}</div>
                         <div class="text-xs text-slate-400 mt-0.5">${t(p.descFr, p.descEn)}</div>
                     </div>
-                    <span class="font-radio text-xs font-black px-2.5 py-1 rounded-lg ${active ? 'bg-[#1CB0F6] text-slate-950' : 'bg-slate-800 text-slate-300'}">${active ? '✓' : p.shortCode}</span>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        ${listenBtnHtml}
+                        ${checkboxHtml}
+                        <span class="font-radio text-xs font-black px-2.5 py-1 rounded-lg ${active ? 'bg-[#1CB0F6] text-slate-950' : 'bg-slate-800 text-slate-300'}">${active ? '✓' : p.shortCode}</span>
+                    </div>
                 `;
                 row.onclick = () => {
                     selectedAccentId = p.id;
@@ -3800,10 +4172,12 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
         function previewAccentSample(accentId) {
             const profile = resolveAccentProfile(accentId);
-            const sample = 'Speedbird 918, climb FL350, squawk 4312';
+            const sample = 'BAW918, climb FL350, squawk 4312';
             const status = document.getElementById('accent-preview-status');
-            status.classList.remove('hidden');
-            status.textContent = `${profile.flag} ${profile.fir} : ${convertToStrictIcaoDisplay(sample)}`;
+            if (status) {
+                status.classList.remove('hidden');
+                status.textContent = `${profile.flag} ${profile.fir} : ${convertToStrictIcaoDisplay(sample)}`;
+            }
             speakRadioTransmission(sample, profile, 1.0);
         }
 
@@ -3853,7 +4227,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         function returnHome() {
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            stopAllAudioPlayback();
             document.getElementById('action-footer').classList.add('hidden');
             document.getElementById('progress-wrapper').classList.add('hidden');
             document.getElementById('home-brand').classList.remove('hidden');
@@ -3918,7 +4292,9 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             const activeAcc = getActiveAccentConfig();
             document.getElementById('header-accent-flag').textContent = activeAcc.flag;
             document.getElementById('header-accent-code').textContent = activeAcc.shortCode;
-            document.getElementById('home-active-accent-label').textContent = activeAcc.shortCode;
+            document.getElementById('home-active-accent-label').textContent = activeAcc.id === 'custom'
+                ? `${customCheckedAccents.length} ${t('accents', 'accents')}`
+                : activeAcc.shortCode;
 
             const missionBtn = document.getElementById('btn-launch-mission-home');
             const remainingForMission = Math.max(0, 10 - appState.cycleSessions);
