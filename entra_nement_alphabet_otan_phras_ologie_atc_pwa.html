@@ -1,0 +1,2698 @@
+<!-- © 2026 - Tous droits réservés. Reproduction ou réutilisation interdite sans autorisation. -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="OTAN ATC">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="application-name" content="OTAN ATC">
+    <link id="dynamic-manifest" rel="manifest" href="">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="">
+    <title>OTAN Lingo ATC — Entraînement Alphabet Militaire & Radio Aérienne</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sat: env(safe-area-inset-top, 0px);
+            --sab: env(safe-area-inset-bottom, 0px);
+            --sal: env(safe-area-inset-left, 0px);
+            --sar: env(safe-area-inset-right, 0px);
+        }
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F4F6F9;
+            color: #2B3440;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            padding-left: var(--sal);
+            padding-right: var(--sar);
+        }
+        .safe-header {
+            padding-top: calc(0.625rem + var(--sat));
+        }
+        .safe-footer {
+            padding-bottom: calc(0.875rem + var(--sab));
+        }
+        .font-radio {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Boutons style Duolingo 3D */
+        .duo-btn {
+            transition: all 0.1s ease;
+            position: relative;
+            top: 0;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .duo-btn:active:not(:disabled) {
+            top: 4px;
+            box-shadow: none !important;
+        }
+        .duo-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: 0 4px 0 #CECECE !important;
+            background-color: #E5E5E5 !important;
+            color: #AFAFAF !important;
+            border-color: #E5E5E5 !important;
+        }
+
+        .duo-btn-green { background-color: #58CC02; color: white; box-shadow: 0 4px 0 #46A302; }
+        .duo-btn-green:hover:not(:disabled) { background-color: #61E002; }
+
+        .duo-btn-blue { background-color: #1CB0F6; color: white; box-shadow: 0 4px 0 #1899D6; }
+        .duo-btn-blue:hover:not(:disabled) { background-color: #25BAFF; }
+
+        .duo-btn-amber { background-color: #FF9600; color: white; box-shadow: 0 4px 0 #CC7800; }
+        .duo-btn-amber:hover:not(:disabled) { background-color: #FFA51F; }
+
+        .duo-btn-purple { background-color: #CE82FF; color: white; box-shadow: 0 4px 0 #A55EEA; }
+        .duo-btn-purple:hover:not(:disabled) { background-color: #D796FF; }
+
+        .duo-btn-red { background-color: #FF4B4B; color: white; box-shadow: 0 4px 0 #EA2B2B; }
+        .duo-btn-red:hover:not(:disabled) { background-color: #FF5C5C; }
+
+        .duo-btn-white { background-color: #FFFFFF; color: #4B4B4B; border: 2px solid #E5E5E5; box-shadow: 0 4px 0 #E5E5E5; }
+        .duo-btn-white:hover:not(:disabled) { background-color: #F7F7F7; }
+
+        /* Cartes d'options QCM */
+        .option-card {
+            background-color: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 3px 0 #E2E8F0;
+            transition: all 0.12s ease;
+            cursor: pointer;
+        }
+        .option-card:hover:not(.locked) { background-color: #F8FAFC; border-color: #CBD5E1; }
+        .option-card.selected { background-color: #DDF4FF; border-color: #1CB0F6; box-shadow: 0 3px 0 #1CB0F6; color: #1899D6; }
+        .option-card.correct { background-color: #D7FFB8; border-color: #58CC02; box-shadow: 0 3px 0 #58CC02; color: #46A302; }
+        .option-card.wrong { background-color: #FFDFE0; border-color: #FF4B4B; box-shadow: 0 3px 0 #FF4B4B; color: #EA2B2B; }
+
+        /* Animations */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            70% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: popIn 0.28s ease-out forwards; }
+
+        @keyframes pulseWave {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+        .wave-bar { animation: pulseWave 0.6s infinite ease-in-out; }
+        .wave-paused .wave-bar { animation: none; transform: scaleY(0.35); }
+
+        @keyframes pttPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.6); }
+            50% { box-shadow: 0 0 0 14px rgba(255, 75, 75, 0); }
+        }
+        .ptt-active { animation: pttPulse 1.2s infinite; }
+
+        .progress-fill { transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            z-index: 100;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col">
+
+    <!-- ==================== EN-TÊTE FIXE ==================== -->
+    <header id="app-header" class="sticky top-0 z-40 bg-white border-b-2 border-slate-200 px-3 sm:px-4 pb-2.5 safe-header">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3">
+            <!-- Bouton Quitter -->
+            <button id="btn-quit" onclick="confirmQuit()" class="hidden text-slate-400 hover:text-slate-600 p-2 rounded-xl hover:bg-slate-100 transition" title="Quitter la séance">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Logo Accueil -->
+            <div id="header-brand" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 border-2 border-[#1CB0F6] flex items-center justify-center text-white font-black text-lg shadow-xs">
+                    ✈️
+                </div>
+                <div>
+                    <div class="font-black text-base sm:text-lg tracking-tight text-slate-800 leading-none">
+                        OTAN<span class="text-[#1CB0F6]">LINGO</span> <span class="text-xs font-radio bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">ATC</span>
+                    </div>
+                    <div id="header-rank-sub" class="text-[11px] font-extrabold text-slate-400 mt-0.5">Élève-Pilote BIA</div>
+                </div>
+            </div>
+
+            <!-- Barre de progression (active pendant le cours ou la mission radio) -->
+            <div id="progress-container" class="hidden flex-1 mx-1 sm:mx-3">
+                <div class="flex justify-between text-[11px] sm:text-xs font-extrabold text-slate-400 mb-1">
+                    <span id="phase-label">PARTIE 1 • QCM & RADIO</span>
+                    <span id="question-counter">1 / 25</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                    <div id="progress-bar" class="progress-fill h-full bg-[#58CC02] rounded-full relative" style="width: 4%">
+                        <div class="w-full h-1 bg-white/30 rounded-full mt-0.5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compteurs Série, XP, Mémo & Audio -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <div class="flex items-center gap-1 bg-orange-50 border-2 border-orange-200 px-2 py-1 rounded-xl" title="Série en cours">
+                    <span class="text-sm">🔥</span>
+                    <span id="streak-display" class="font-black text-orange-500 text-xs sm:text-sm">0</span>
+                </div>
+
+                <div class="flex items-center gap-1 bg-amber-50 border-2 border-amber-300 px-2 py-1 rounded-xl" title="Points XP">
+                    <span class="text-sm">⚡</span>
+                    <span id="xp-display" class="font-black text-amber-500 text-xs sm:text-sm">0 XP</span>
+                </div>
+
+                <!-- Bouton Installer l'Appli Mobile (PWA) -->
+                <button id="btn-install-app" onclick="openInstallModal()" class="p-2 rounded-xl border-2 border-[#1CB0F6] bg-[#F0FAFF] text-[#1899D6] hover:bg-[#DDF4FF] transition text-xs font-black flex items-center gap-1" title="Installer l'application sur iPhone ou Android">
+                    <span>📲</span>
+                    <span class="hidden sm:inline">Installer</span>
+                </button>
+
+                <!-- Tiroir Mémo OTAN & Chiffres OACI -->
+                <button onclick="openCheatsheet()" class="p-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition text-xs font-black flex items-center gap-1" title="Mémo Alphabet OTAN & Chiffres OACI">
+                    <span>📖</span>
+                    <span class="hidden md:inline">Mémo</span>
+                </button>
+
+                <!-- Bouton Son -->
+                <button id="btn-sound" onclick="toggleSound()" class="p-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition" title="Activer / couper l'audio">
+                    <span id="sound-icon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENEUR PRINCIPAL ==================== -->
+    <main class="flex-1 flex flex-col justify-between max-w-4xl w-full mx-auto px-3 sm:px-4 py-5">
+
+        <!-- ==================== 1. ÉCRAN D'ACCUEIL ==================== -->
+        <section id="screen-home" class="my-auto animate-pop space-y-5">
+            <!-- Tableau de bord Pilote & Progression 10 séances -->
+            <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 sm:p-7 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-2 border-slate-100">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-slate-900 text-[#1CB0F6] font-radio font-bold text-xs px-3 py-1 rounded-full mb-2">
+                            <span>FREQ 118.700 MHz</span> • <span>NORMES OACI / OTAN</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-black text-slate-800">
+                            Cockpit d'Entraînement Radio & OTAN
+                        </h1>
+                        <p class="text-slate-500 font-semibold text-sm sm:text-base mt-1">
+                            Séances de 25 questions mêlant écriture officielle, décodage aéronautique et transmissions vocales ATC.
+                        </p>
+                    </div>
+                    <!-- Badge Grade Pilote -->
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 text-center sm:min-w-[175px]">
+                        <div id="home-rank-icon" class="text-3xl mb-1">🎓</div>
+                        <div class="text-[11px] font-extrabold text-slate-400 uppercase">Grade actuel</div>
+                        <div id="home-rank-name" class="font-black text-slate-800 text-sm">Élève-Pilote BIA</div>
+                        <div id="home-total-stats" class="text-xs font-bold text-[#1CB0F6] mt-0.5">0 XP cumulés</div>
+                    </div>
+                </div>
+
+                <!-- Jauge des 10 séances avant Mission Échange Vocal -->
+                <div class="mt-5 bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border-2 border-slate-800">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🎧</span>
+                            <div>
+                                <h3 class="font-black text-sm sm:text-base text-white">
+                                    Prochaine Mission Radio Pilote ↔ Contrôleur ATC
+                                </h3>
+                                <p id="cycle-subtitle" class="text-xs text-slate-400 font-semibold">
+                                    Débloquée automatiquement toutes les 10 séances de cours complétées
+                                </p>
+                            </div>
+                        </div>
+                        <div class="font-radio text-sm font-extrabold bg-slate-800 border border-slate-700 px-3 py-1 rounded-xl text-[#58CC02] self-start sm:self-center">
+                            <span id="cycle-counter-text">0 / 10</span> séances
+                        </div>
+                    </div>
+
+                    <!-- Barre 10 segments -->
+                    <div id="cycle-segments" class="grid grid-cols-10 gap-1.5 my-3">
+                        <!-- 10 segments générés par JS -->
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                        <div class="text-xs text-slate-300 font-semibold">
+                            Total séances complétées : <strong id="total-sessions-count" class="text-white">0</strong> • Banque audio : <strong class="text-[#1CB0F6]">165 transmissions</strong>
+                        </div>
+                        <button id="btn-launch-mission-home" onclick="openMissionSelector()" class="duo-btn duo-btn-purple w-full sm:w-auto px-4 py-2 rounded-xl text-xs">
+                            🎙️ Tester une Mission Radio maintenant
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Les 2 parties de la séance standard -->
+                <div class="grid sm:grid-cols-2 gap-4 mt-5">
+                    <div class="border-2 border-[#1CB0F6]/40 bg-[#F0FAFF] rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="bg-[#1CB0F6] text-white text-xs font-black px-2.5 py-0.5 rounded-lg uppercase">Partie 1 • 10 Questions</span>
+                            <span class="text-lg">📻</span>
+                        </div>
+                        <h2 class="font-black text-slate-800 text-base mb-1">QCM & Compréhension Radio</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+                            50 % visuel / 50 % audio VHF : indicatifs d'appel, caps, niveaux de vol, QNH, pistes et pièges OACI.
+                        </p>
+                    </div>
+
+                    <div class="border-2 border-[#58CC02]/40 bg-[#F4FFE8] rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="bg-[#58CC02] text-white text-xs font-black px-2.5 py-0.5 rounded-lg uppercase">Partie 2 • 15 Questions</span>
+                            <span class="text-lg">⌨️</span>
+                        </div>
+                        <h2 class="font-black text-slate-800 text-base mb-1">Écriture OTAN & Décodage (3 Cœurs)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+                            50 % visuel / 50 % audio VHF : écris l'orthographe OTAN exacte ou transcris les fréquences/squawks avec 3 chances ❤️❤️❤️.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bouton principal Démarrer la séance -->
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="startSession()" class="duo-btn duo-btn-green w-full sm:w-auto px-10 py-4 rounded-2xl text-base sm:text-lg">
+                        🚀 Démarrer la séance du jour (25 questions)
+                    </button>
+                </div>
+
+                <!-- Mention légale discrète -->
+                <div class="mt-6 pt-4 border-t border-slate-100 text-center">
+                    <p class="text-[11px] font-semibold text-slate-400">
+                        © 2026 - Tous droits réservés. Reproduction ou réutilisation interdite sans autorisation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. PARTIE 1 : QCM & AUDIO ==================== -->
+        <section id="screen-part1" class="hidden flex-1 flex flex-col justify-between">
+            <div class="my-auto py-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span id="p1-category" class="bg-[#DDF4FF] text-[#1899D6] text-xs font-black uppercase px-3 py-1 rounded-lg">
+                            Compréhension ATC
+                        </span>
+                        <span id="p1-mode-badge" class="bg-slate-800 text-white font-radio text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                            📡 RADIO VHF
+                        </span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400 hidden sm:inline">Touches 1–4 • R pour réécouter</span>
+                </div>
+
+                <h2 id="p1-question" class="text-lg sm:text-2xl font-black text-slate-800 mb-5 leading-snug">
+                    Écoute la transmission ATC et identifie l'information correcte :
+                </h2>
+
+                <!-- Lecteur Radio VHF (affiché si question sonore) -->
+                <div id="p1-audio-box" class="hidden mb-5 bg-slate-900 text-white border-2 border-slate-700 rounded-2xl p-4 sm:p-5 shadow-sm">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 w-full sm:w-auto">
+                            <button id="p1-play-btn" onclick="playCurrentQuestionAudio(1.0)" class="duo-btn duo-btn-blue px-5 py-3 rounded-xl text-sm flex items-center gap-2 flex-1 sm:flex-initial justify-center">
+                                <span>🔊</span> Écouter ATC
+                            </button>
+                            <button onclick="playCurrentQuestionAudio(0.75)" class="duo-btn duo-btn-white px-3.5 py-3 rounded-xl text-xs flex items-center gap-1.5" title="Vitesse lente collationnement (0.75x)">
+                                <span>🐢</span> 0.75x
+                            </button>
+                        </div>
+
+                        <!-- Visualiseur d'onde radio + Toggle Filtre VHF -->
+                        <div class="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
+                            <div id="p1-wave" class="wave-paused flex items-center gap-1 h-7 px-2">
+                                <span class="wave-bar w-1 h-full bg-[#1CB0F6] rounded-full" style="animation-delay:0.0s"></span>
+                                <span class="wave-bar w-1 h-full bg-[#58CC02] rounded-full" style="animation-delay:0.15s"></span>
+                                <span class="wave-bar w-1 h-full bg-[#1CB0F6] rounded-full" style="animation-delay:0.3s"></span>
+                                <span class="wave-bar w-1 h-full bg-[#58CC02] rounded-full" style="animation-delay:0.1s"></span>
+                                <span class="wave-bar w-1 h-full bg-[#1CB0F6] rounded-full" style="animation-delay:0.25s"></span>
+                            </div>
+
+                            <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-300 select-none">
+                                <input type="checkbox" id="vhf-filter-toggle-1" checked onchange="syncVhfToggle(this.checked)" class="accent-[#1CB0F6] w-4 h-4 rounded">
+                                <span>Filtre VHF</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Transcription masquée jusqu'à validation -->
+                    <div id="p1-transcript-reveal" class="hidden mt-3 pt-3 border-t border-slate-700 font-radio text-xs sm:text-sm text-[#58CC02]">
+                    </div>
+                </div>
+
+                <!-- Encadré visuel (affiché si question texte) -->
+                <div id="p1-prompt-box" class="hidden mb-5 bg-white border-2 border-slate-200 rounded-2xl p-4 text-center shadow-xs">
+                    <span id="p1-prompt-highlight" class="text-xl sm:text-3xl font-black tracking-wider text-[#1CB0F6] font-radio"></span>
+                </div>
+
+                <!-- Grille des 4 choix -->
+                <div id="p1-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. TRANSITION PARTIE 1 -> PARTIE 2 ==================== -->
+        <section id="screen-transition" class="hidden my-auto animate-pop">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-9 text-center shadow-xs">
+                <div class="w-16 h-16 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-3xl mb-3 border-4 border-amber-300">
+                    🏅
+                </div>
+                <span class="bg-[#DDF4FF] text-[#1899D6] text-xs font-black uppercase px-3 py-1 rounded-full">
+                    Partie 1 sur 2 terminée !
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-3 mb-2">
+                    Cap sur la Partie 2 : Écriture & Décodage VHF !
+                </h2>
+                <p class="text-slate-500 font-semibold text-sm sm:text-base mb-6">
+                    15 questions (lettres OTAN et messages radio ATC) avec <strong>3 cœurs ❤️❤️❤️</strong> par question.
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-7">
+                    <div class="bg-green-50 border-2 border-green-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-green-600 uppercase">Réussite</div>
+                        <div id="trans-score" class="text-xl sm:text-2xl font-black text-green-700">8/10</div>
+                    </div>
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-blue-600 uppercase">Précision</div>
+                        <div id="trans-accuracy" class="text-xl sm:text-2xl font-black text-blue-700">80%</div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-amber-600 uppercase">XP Partie 1</div>
+                        <div id="trans-xp" class="text-xl sm:text-2xl font-black text-amber-600">+850</div>
+                    </div>
+                </div>
+
+                <button onclick="startPart2()" class="duo-btn duo-btn-green w-full sm:w-auto px-10 py-4 rounded-2xl text-base sm:text-lg">
+                    Lancer la Partie 2 (15 questions)
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PARTIE 2 : ÉCRITURE & AUDIO (3 CŒURS) ==================== -->
+        <section id="screen-part2" class="hidden flex-1 flex flex-col justify-between">
+            <div class="my-auto py-1">
+                <!-- Cœurs + Récompense en jeu -->
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-1.5 bg-white border-2 border-slate-200 px-3.5 py-1.5 rounded-2xl shadow-xs">
+                        <span class="text-xs font-extrabold text-slate-400 uppercase mr-1">Chances :</span>
+                        <span id="p2-hearts" class="text-lg tracking-wider">❤️❤️❤️</span>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 px-3 py-1.5 rounded-2xl text-xs font-black text-amber-600">
+                        Enjeu : <span id="p2-potential-xp">150 XP</span>
+                    </div>
+                </div>
+
+                <!-- Carte Question Partie 2 -->
+                <div id="p2-card" class="bg-white border-2 border-slate-200 rounded-3xl p-5 sm:p-7 text-center shadow-xs mb-4">
+                    <div class="inline-flex items-center gap-2 bg-slate-100 text-slate-600 text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-3">
+                        <span id="p2-category-label">Orthographe OTAN</span>
+                    </div>
+
+                    <h2 id="p2-instruction" class="text-lg sm:text-xl font-black text-slate-800 mb-4">
+                        Écris le mot-code OTAN officiel pour la lettre :
+                    </h2>
+
+                    <!-- Visuel Lettre (si question visuelle) -->
+                    <div id="p2-visual-prompt" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto bg-[#F0FAFF] border-4 border-[#1CB0F6] rounded-3xl flex items-center justify-center text-5xl sm:text-6xl font-black text-[#1899D6] shadow-inner mb-5">
+                        A
+                    </div>
+
+                    <!-- Lecteur Audio VHF (si question sonore) -->
+                    <div id="p2-audio-prompt" class="hidden max-w-lg mx-auto mb-5 bg-slate-900 text-white border-2 border-slate-700 rounded-2xl p-4">
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="playCurrentQuestionAudio(1.0)" class="duo-btn duo-btn-blue px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                                <span>🔊</span> Écouter la radio
+                            </button>
+                            <button onclick="playCurrentQuestionAudio(0.75)" class="duo-btn duo-btn-white px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-1">
+                                <span>🐢</span> 0.75x
+                            </button>
+                            <label class="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-300">
+                                <input type="checkbox" id="vhf-filter-toggle-2" checked onchange="syncVhfToggle(this.checked)" class="accent-[#1CB0F6] w-4 h-4">
+                                <span>VHF</span>
+                            </label>
+                        </div>
+                        <div id="p2-wave" class="wave-paused flex items-center justify-center gap-1 h-5 mt-3">
+                            <span class="wave-bar w-1 h-full bg-[#1CB0F6] rounded-full" style="animation-delay:0.0s"></span>
+                            <span class="wave-bar w-1 h-full bg-[#58CC02] rounded-full" style="animation-delay:0.15s"></span>
+                            <span class="wave-bar w-1 h-full bg-[#1CB0F6] rounded-full" style="animation-delay:0.3s"></span>
+                            <span class="wave-bar w-1 h-full bg-[#58CC02] rounded-full" style="animation-delay:0.1s"></span>
+                        </div>
+                        <div id="p2-transcript-reveal" class="hidden mt-2.5 pt-2.5 border-t border-slate-700 font-radio text-xs text-[#58CC02]"></div>
+                    </div>
+
+                    <!-- Champ de saisie libre -->
+                    <div class="max-w-md mx-auto">
+                        <input
+                            type="text"
+                            id="p2-input"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            enterkeyhint="done"
+                            placeholder="Tape ta réponse ici..."
+                            class="w-full text-center text-lg sm:text-2xl font-black text-slate-800 bg-slate-50 border-2 border-slate-300 focus:border-[#1CB0F6] focus:bg-white focus:outline-none rounded-2xl px-4 py-3.5 transition"
+                        />
+                        <p id="p2-format-hint" class="text-xs font-bold text-slate-400 mt-2">
+                            Exemple : Alfa, Juliett, X-ray...
+                        </p>
+                    </div>
+
+                    <!-- Zone d'indice progressif OACI -->
+                    <div id="p2-hint-box" class="hidden mt-4 max-w-md mx-auto rounded-2xl p-3.5 text-sm font-bold text-left border-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ÉCRAN FINAL DE RÉSULTATS ==================== -->
+        <section id="screen-results" class="hidden animate-pop pb-8 space-y-5">
+            <div class="bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-8 shadow-xs text-center">
+                <div id="res-badge-icon" class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-4xl mb-3 border-4 border-amber-300">
+                    🏆
+                </div>
+                <div class="inline-block bg-amber-100 text-amber-700 font-black text-xs uppercase px-3 py-1 rounded-full mb-2">
+                    Séance Terminée • 25/25 Questions
+                </div>
+                <h1 id="res-rank-title" class="text-2xl sm:text-3xl font-black text-slate-800 mb-1">
+                    Commandant de Bord OACI
+                </h1>
+                <p id="res-rank-desc" class="text-slate-500 font-semibold text-sm sm:text-base mb-6">
+                    Tes transmissions radio et ton alphabet OTAN sont irréprochables.
+                </p>
+
+                <!-- Alerte Déblocage Mission Radio toutes les 10 séances -->
+                <div id="res-mission-unlocked-banner" class="hidden mb-6 bg-slate-900 text-white rounded-2xl p-5 border-2 border-[#CE82FF] text-left">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="bg-[#CE82FF] text-slate-900 text-xs font-black px-2.5 py-0.5 rounded-full uppercase">
+                                🎉 Palier de 10 séances atteint !
+                            </span>
+                            <h3 class="font-black text-lg text-white mt-1.5">
+                                Mission Spéciale : Échange Vocal Pilote ↔ Contrôleur ATC débloquée !
+                            </h3>
+                            <p class="text-xs text-slate-300 font-semibold mt-0.5">
+                                Prends les commandes d'un vol commercial et collationne les clairances en direct sur la fréquence.
+                            </p>
+                        </div>
+                        <button onclick="openMissionSelector()" class="duo-btn duo-btn-purple w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm flex-shrink-0">
+                            🎙️ Lancer la Mission Radio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Indicateurs clés -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-amber-600 uppercase">Score Séance</div>
+                        <div id="res-total-xp" class="text-2xl font-black text-amber-500">0 XP</div>
+                    </div>
+                    <div class="bg-green-50 border-2 border-green-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-green-600 uppercase">Réussite</div>
+                        <div id="res-global-rate" class="text-2xl font-black text-green-600">0%</div>
+                    </div>
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-blue-600 uppercase">1er Coup</div>
+                        <div id="res-first-try-rate" class="text-2xl font-black text-blue-600">0%</div>
+                    </div>
+                    <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3">
+                        <div class="text-xs font-extrabold text-orange-600 uppercase">Série Max</div>
+                        <div id="res-best-streak" class="text-2xl font-black text-orange-500">0 🔥</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                    <button onclick="startSession()" class="duo-btn duo-btn-green px-8 py-3.5 rounded-2xl text-sm sm:text-base">
+                        🔄 Nouvelle séance de 25 questions
+                    </button>
+                    <button onclick="resetToHome()" class="duo-btn duo-btn-white px-6 py-3.5 rounded-2xl text-sm">
+                        🏠 Retour au cockpit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Journal détaillé -->
+            <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 shadow-xs">
+                <h3 class="font-black text-base sm:text-lg text-slate-800 mb-3">📋 Journal détaillé des 25 transmissions</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b-2 border-slate-200 text-[11px] font-extrabold text-slate-400 uppercase">
+                                <th class="py-2 px-2">#</th>
+                                <th class="py-2 px-2">Type</th>
+                                <th class="py-2 px-2">Consigne</th>
+                                <th class="py-2 px-2">Ta réponse</th>
+                                <th class="py-2 px-2">Officiel</th>
+                                <th class="py-2 px-2 text-center">Essais</th>
+                                <th class="py-2 px-2 text-right">XP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-table-body" class="divide-y divide-slate-100 font-semibold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. MISSION ÉCHANGE VOCAL PILOTE <-> ATC ==================== -->
+        <section id="screen-mission" class="hidden flex-1 flex flex-col justify-between space-y-4 pb-4">
+            <!-- En-tête Vol & Fréquence -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 border-2 border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#1CB0F6]/20 border border-[#1CB0F6] flex items-center justify-center text-xl">
+                        🛫
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="mission-callsign-badge" class="font-radio text-xs font-extrabold bg-[#58CC02] text-slate-900 px-2 py-0.5 rounded">AIR FRANCE 452</span>
+                            <span id="mission-step-badge" class="font-radio text-xs text-slate-400">Échange 1 / 5</span>
+                        </div>
+                        <h2 id="mission-title" class="font-black text-sm sm:text-base text-white mt-0.5">
+                            Départ IFR & Mise en route — Paris-CDG (LFPG)
+                        </h2>
+                    </div>
+                </div>
+                <div class="font-radio text-right">
+                    <div class="text-[10px] text-slate-400 uppercase">Fréquence Active</div>
+                    <div id="mission-freq" class="text-base sm:text-lg font-extrabold text-[#1CB0F6]">121.900 MHz</div>
+                </div>
+            </div>
+
+            <!-- Fil de conversation Radio (ATC / Autre Pilote / Toi) -->
+            <div id="mission-chat-log" class="flex-1 bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-5 overflow-y-auto max-h-[42vh] space-y-3 shadow-xs">
+                <!-- Bulles radio ajoutées dynamiquement -->
+            </div>
+
+            <!-- Panneau d'action du Pilote (Écoute + PTT Vocal ou Console Radio) -->
+            <div id="mission-pilot-console" class="bg-slate-900 text-white rounded-3xl border-2 border-slate-800 p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <span class="text-[11px] font-radio uppercase text-[#1CB0F6] font-bold">🎙️ À toi de transmettre (Collationnement Pilote)</span>
+                        <p id="mission-objective" class="text-xs sm:text-sm text-slate-200 font-bold mt-0.5">
+                            Collationne la clairance avec ton indicatif, le niveau de vol, le transpondeur Squawk et le QNH.
+                        </p>
+                    </div>
+                    <button onclick="replayMissionAtcAudio()" class="duo-btn duo-btn-blue px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 self-start sm:self-center flex-shrink-0">
+                        <span>🔊</span> Réécouter ATC
+                    </button>
+                </div>
+
+                <!-- Zone de saisie / transcription vocale -->
+                <div class="space-y-2.5">
+                    <div class="flex gap-2">
+                        <input
+                            type="text"
+                            id="mission-pilot-input"
+                            placeholder="Parle avec le bouton PTT ou écris ton collationnement radio..."
+                            class="flex-1 font-radio text-xs sm:text-sm bg-slate-800 text-white border-2 border-slate-700 focus:border-[#1CB0F6] focus:outline-none rounded-xl px-3.5 py-3"
+                        />
+                        <button id="btn-ptt" onclick="togglePushToTalk()" class="duo-btn duo-btn-red px-4 py-3 rounded-xl text-xs flex items-center gap-1.5 flex-shrink-0" title="Maintenir ou cliquer pour parler au micro">
+                            <span>🎙️</span> <span id="ptt-label">PTT Vocal</span>
+                        </button>
+                    </div>
+
+                    <!-- Aide rapide : jetons clés du scénario (optionnel pour aider à formuler) -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div id="mission-quick-chips" class="flex flex-wrap gap-1.5">
+                            <!-- Petits boutons d'aide phraséologie -->
+                        </div>
+                        <button id="btn-mission-send" onclick="submitPilotTransmission()" class="duo-btn duo-btn-green px-6 py-2.5 rounded-xl text-xs sm:text-sm ml-auto">
+                            📡 Transmettre
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== BANDEAU INFÉRIEUR D'ACTION / FEEDBACK ==================== -->
+    <footer id="action-footer" class="hidden sticky bottom-0 z-30 border-t-2 border-slate-200 bg-white transition-colors duration-200">
+        <div class="max-w-4xl mx-auto px-4 pt-3.5 safe-footer flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="feedback-content" class="hidden flex items-start gap-3 w-full sm:w-auto">
+                <div id="feedback-icon" class="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black bg-white shadow-xs">
+                    ✓
+                </div>
+                <div>
+                    <h4 id="feedback-title" class="font-black text-base sm:text-lg leading-tight"></h4>
+                    <p id="feedback-desc" class="text-xs sm:text-sm font-bold opacity-90 mt-0.5"></p>
+                </div>
+            </div>
+            <div id="footer-spacer" class="hidden sm:block"></div>
+            <button id="btn-submit-action" onclick="handlePrimaryAction()" disabled class="duo-btn duo-btn-green w-full sm:w-auto px-9 py-3.5 rounded-2xl text-sm sm:text-base">
+                Vérifier
+            </button>
+        </div>
+    </footer>
+
+    <!-- Pied de page permanent discret -->
+    <footer class="w-full py-3 px-4 text-center text-[11px] font-semibold text-slate-400 border-t border-slate-200/70 bg-white/60">
+        © 2026 - Tous droits réservés. Reproduction ou réutilisation interdite sans autorisation.
+    </footer>
+
+    <!-- ==================== MODALE SÉLECTION MISSION VOCALE ATC ==================== -->
+    <div id="modal-missions" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-2xl w-full max-h-[85dvh] flex flex-col shadow-xl animate-pop">
+            <div class="p-5 border-b-2 border-slate-200 flex items-center justify-between">
+                <div>
+                    <span class="bg-[#CE82FF]/20 text-[#8E44AD] text-xs font-black uppercase px-2.5 py-0.5 rounded-full">Simulation Radio ATC</span>
+                    <h3 class="font-black text-xl text-slate-800 mt-1">Choisis ton vol & ta fréquence</h3>
+                </div>
+                <button onclick="closeMissionSelector()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 font-black">✕</button>
+            </div>
+            <div id="mission-cards-list" class="p-5 overflow-y-auto grid sm:grid-cols-2 gap-3.5">
+                <!-- Généré par JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE MÉMO ALPHABET OTAN & CHIFFRES OACI ==================== -->
+    <div id="modal-cheatsheet" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-3xl w-full max-h-[85dvh] flex flex-col shadow-xl animate-pop">
+            <div class="p-5 border-b-2 border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="font-black text-xl text-slate-800">📖 Mémo Officiel OACI / OTAN (Cliquable 🔊)</h3>
+                    <p class="text-xs font-bold text-slate-400">Clique sur une carte pour entendre sa prononciation radio officielle</p>
+                </div>
+                <button onclick="closeCheatsheet()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 font-black">✕</button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-5">
+                <div>
+                    <h4 class="text-xs font-black uppercase text-slate-400 mb-2">Chiffres Aéronautiques OACI</h4>
+                    <div id="cheatsheet-numbers" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-black uppercase text-slate-400 mb-2">Alphabet Phonétique OTAN (A–Z)</h4>
+                    <div id="cheatsheet-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE INSTALLATION APPLICATION MOBILE (PWA) ==================== -->
+    <div id="modal-install" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-lg w-full max-h-[90dvh] flex flex-col shadow-xl animate-pop">
+            <div class="p-5 border-b-2 border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img id="install-preview-icon" src="" alt="Icône OTAN ATC" class="w-12 h-12 rounded-2xl border-2 border-slate-800 shadow-xs">
+                    <div>
+                        <span class="bg-[#DDF4FF] text-[#1899D6] text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full">Application Mobile PWA</span>
+                        <h3 class="font-black text-lg sm:text-xl text-slate-800 mt-0.5">Installer « OTAN ATC »</h3>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 font-black">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 text-left">
+                <!-- Bouton installation native Android/Chrome si disponible -->
+                <div id="native-install-box" class="hidden bg-green-50 border-2 border-green-300 rounded-2xl p-4 text-center">
+                    <p class="text-xs font-extrabold text-green-800 mb-2.5">Installation directe détectée sur ton appareil :</p>
+                    <button onclick="triggerNativeInstall()" class="duo-btn duo-btn-green w-full py-3 rounded-xl text-sm">
+                        📲 Ajouter à l'écran d'accueil maintenant
+                    </button>
+                </div>
+
+                <!-- Guide iPhone / iPad (iOS Safari) -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-lg">🍎</span>
+                        <h4 class="font-black text-slate-800 text-sm">Sur iPhone / iPad (Safari)</h4>
+                    </div>
+                    <ol class="text-xs font-bold text-slate-600 space-y-2 list-decimal list-inside">
+                        <li>Ouvre cette page dans <strong>Safari</strong> (et non dans un navigateur intégré).</li>
+                        <li>Appuie sur le bouton <strong>Partager</strong> <span class="inline-block bg-white border border-slate-300 px-1.5 py-0.5 rounded text-slate-800">⬆️</span> en bas de l'écran.</li>
+                        <li>Fais défiler et choisis <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>.</li>
+                    </ol>
+                </div>
+
+                <!-- Guide Android (Chrome / Edge / Samsung Internet) -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-lg">🤖</span>
+                        <h4 class="font-black text-slate-800 text-sm">Sur Android (Chrome)</h4>
+                    </div>
+                    <ol class="text-xs font-bold text-slate-600 space-y-2 list-decimal list-inside">
+                        <li>Appuie sur le menu <strong>⋮</strong> en haut à droite de Chrome.</li>
+                        <li>Sélectionne <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong>.</li>
+                        <li>Confirme : l'icône radar <strong>OTAN ATC</strong> apparaît avec tes applis en plein écran !</li>
+                    </ol>
+                </div>
+
+                <!-- Option Téléchargement Fichier Autonome (.html) -->
+                <div class="bg-slate-900 text-white rounded-2xl p-4 border-2 border-slate-800">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-black text-xs sm:text-sm text-[#1CB0F6]">💾 Fichier Prêt pour GitHub / Hors-Ligne</h4>
+                            <p class="text-[11px] text-slate-300 font-semibold mt-0.5">
+                                Télécharge directement le fichier nommé <strong>index.html</strong> prêt à importer sur GitHub.
+                            </p>
+                        </div>
+                        <button onclick="downloadStandaloneApp()" class="duo-btn duo-btn-blue px-3.5 py-2.5 rounded-xl text-xs flex-shrink-0">
+                            ⬇️ index.html
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE CONFIRMATION QUITTER ==================== -->
+    <div id="modal-quit" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-2 border-slate-200 max-w-sm w-full p-6 text-center shadow-xl animate-pop">
+            <div class="text-4xl mb-3">⚠️</div>
+            <h3 class="font-black text-xl text-slate-800 mb-2">Quitter le vol en cours ?</h3>
+            <p class="text-sm font-semibold text-slate-500 mb-6">
+                La progression de cette séance ne sera pas enregistrée dans ton carnet de vol.
+            </p>
+            <div class="flex flex-col gap-2.5">
+                <button onclick="closeQuitModal()" class="duo-btn duo-btn-blue w-full py-3 rounded-xl text-sm">Reprendre</button>
+                <button onclick="resetToHome()" class="duo-btn duo-btn-red w-full py-3 rounded-xl text-sm">Retour à l'accueil</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. ALPHABET OTAN & CHIFFRES OFFICIELS OACI
+           ========================================================================== */
+        const NATO_ALPHABET = [
+            { letter: 'A', word: 'Alfa', pron: 'AL-fah', hint: 'Écrit avec un « f » (et non « ph ») en norme internationale OACI.', trap: true },
+            { letter: 'B', word: 'Bravo', pron: 'BRAH-voh', hint: 'Identique en français et en anglais.', trap: false },
+            { letter: 'C', word: 'Charlie', pron: 'CHAR-lee', hint: 'Prénom anglophone commençant par Ch.', trap: false },
+            { letter: 'D', word: 'Delta', pron: 'DELL-tah', hint: 'Quatrième lettre grecque.', trap: false },
+            { letter: 'E', word: 'Echo', pron: 'ECK-oh', hint: 'Sans accent aigu en norme OTAN.', trap: true },
+            { letter: 'F', word: 'Foxtrot', pron: 'FOKS-trot', hint: 'En un seul mot de 7 lettres, sans trait d\'union.', trap: true },
+            { letter: 'G', word: 'Golf', pron: 'GOLF', hint: 'Sport de précision.', trap: false },
+            { letter: 'H', word: 'Hotel', pron: 'hoh-TELL', hint: 'Sans accent circonflexe en OTAN.', trap: false },
+            { letter: 'I', word: 'India', pron: 'IN-dee-ah', hint: 'Nom anglais de l\'Inde.', trap: false },
+            { letter: 'J', word: 'Juliett', pron: 'JEW-lee-ETT', hint: 'Deux « t » finaux pour éviter que les francophones laissent le « t » muet.', trap: true },
+            { letter: 'K', word: 'Kilo', pron: 'KEY-loh', hint: 'Préfixe métrique.', trap: false },
+            { letter: 'L', word: 'Lima', pron: 'LEE-mah', hint: 'Capitale du Pérou.', trap: false },
+            { letter: 'M', word: 'Mike', pron: 'MIKE', hint: 'Diminutif anglophone de Michael.', trap: false },
+            { letter: 'N', word: 'November', pron: 'no-VEM-ber', hint: 'Onzième mois en anglais.', trap: false },
+            { letter: 'O', word: 'Oscar', pron: 'OSS-cah', hint: 'Prénom masculin.', trap: false },
+            { letter: 'P', word: 'Papa', pron: 'pah-PAH', hint: 'Mot international.', trap: false },
+            { letter: 'Q', word: 'Quebec', pron: 'keh-BECK', hint: 'Sans accent aigu en norme internationale OACI.', trap: true },
+            { letter: 'R', word: 'Romeo', pron: 'ROW-me-oh', hint: 'Sans accent aigu.', trap: false },
+            { letter: 'S', word: 'Sierra', pron: 'see-AIR-rah', hint: 'Prend deux « r ».', trap: true },
+            { letter: 'T', word: 'Tango', pron: 'TANG-go', hint: 'Danse argentine.', trap: false },
+            { letter: 'U', word: 'Uniform', pron: 'YOU-nee-form', hint: 'Sans « e » final en anglais/OTAN.', trap: true },
+            { letter: 'V', word: 'Victor', pron: 'VIK-tah', hint: 'Prénom masculin.', trap: false },
+            { letter: 'W', word: 'Whiskey', pron: 'WISS-key', hint: 'Prend un « e » avant le « y ».', trap: true },
+            { letter: 'X', word: 'X-ray', pron: 'ECKS-ray', hint: 'Avec un trait d\'union officiel.', trap: true },
+            { letter: 'Y', word: 'Yankee', pron: 'YANG-key', hint: 'Se termine par « ee ».', trap: true },
+            { letter: 'Z', word: 'Zulu', pron: 'ZOO-loo', hint: 'Avec des « u » (et non « ou »).', trap: true }
+        ];
+        const NATO_MAP = Object.fromEntries(NATO_ALPHABET.map(i => [i.letter, i]));
+
+        const ICAO_NUMBERS = [
+            { digit: '0', word: 'Zero', pron: 'ZEE-ro' },
+            { digit: '1', word: 'One', pron: 'WUN' },
+            { digit: '2', word: 'Two', pron: 'TOO' },
+            { digit: '3', word: 'Tree', pron: 'TREE (et non Three)' },
+            { digit: '4', word: 'Fower', pron: 'FOW-er' },
+            { digit: '5', word: 'Fife', pron: 'FIFE (et non Five)' },
+            { digit: '6', word: 'Six', pron: 'SIX' },
+            { digit: '7', word: 'Seven', pron: 'SEV-en' },
+            { digit: '8', word: 'Ait', pron: 'AIT' },
+            { digit: '9', word: 'Niner', pron: 'NIN-er (et non Nine)' },
+            { digit: '.', word: 'Decimal', pron: 'DAY-SEE-MAL' },
+            { digit: '000', word: 'Thousand', pron: 'TOU-SAND' }
+        ];
+
+        /* ==========================================================================
+           2. BANQUE SONORE MASSIVE AÉRONAUTIQUE & ATC (165+ TRANSMISSIONS RÉELLES)
+           ========================================================================== */
+        const AVIATION_AUDIO_BANK = (() => {
+            const bank = [];
+
+            // --- A. 40 Indicatifs d'appel & Immatriculations réelles ---
+            const callsigns = [
+                { speech: "Air France fower fife two Heavy", code: "AFR452", text: "Air France 452 Heavy", cat: "Indicatif Compagnie", distractors: ["AFR425", "AFR542", "BAW452"], explain: "Air France (AFR) + 452 Heavy (gros porteur)." },
+                { speech: "Speedbird one one ait", code: "BAW118", text: "Speedbird 118", cat: "Indicatif Compagnie", distractors: ["BAW181", "AFR118", "DLH118"], explain: "Speedbird est l'indicatif radio officiel de British Airways (BAW)." },
+                { speech: "Lufthansa niner fower Kilo", code: "DLH94K", text: "Lufthansa 94K", cat: "Indicatif Compagnie", distractors: ["DLH94Q", "DLH49K", "KLM94K"], explain: "Niner = 9, Fower = 4, Kilo = K." },
+                { speech: "Foxtrot Golf India X-ray Bravo", code: "F-GIXB", text: "F-GIXB", cat: "Immatriculation", distractors: ["F-GIXV", "F-JIXB", "F-GEXB"], explain: "Foxtrot (F) - Golf (G) - India (I) - X-ray (X) - Bravo (B)." },
+                { speech: "Foxtrot Hotel Bravo Lima Quebec", code: "F-HBLQ", text: "F-HBLQ", cat: "Immatriculation", distractors: ["F-HBLK", "F-ABLQ", "F-HBRL"], explain: "Hotel (H), Bravo (B), Lima (L), Quebec (Q)." },
+                { speech: "November seven fower seven Bravo Alfa", code: "N747BA", text: "N747BA", cat: "Immatriculation", distractors: ["N747PA", "M747BA", "N774BA"], explain: "Immatriculation américaine (November = N) 747BA." },
+                { speech: "Hotel Bravo Juliett Charlie Alfa", code: "HB-JCA", text: "HB-JCA", cat: "Immatriculation", distractors: ["HB-GCA", "HP-JCA", "HB-JKA"], explain: "Préfixe suisse HB suivi de Juliett-Charlie-Alfa." },
+                { speech: "Echo Charlie Mike November Oscar", code: "EC-MNO", text: "EC-MNO", cat: "Immatriculation", distractors: ["EC-NMO", "EG-MNO", "EC-MRO"], explain: "Préfixe espagnol EC suivi de Mike-November-Oscar." },
+                { speech: "Charlie Golf Tango Sierra Zulu", code: "C-GTSZ", text: "C-GTSZ", cat: "Immatriculation", distractors: ["C-GTSJ", "K-GTSZ", "C-JTSZ"], explain: "Préfixe canadien C suivi de Golf-Tango-Sierra-Zulu." },
+                { speech: "Golf Echo Uniform Uniform Uniform", code: "G-EUUU", text: "G-EUUU", cat: "Immatriculation", distractors: ["G-IUUU", "J-EUUU", "G-EOOO"], explain: "Préfixe britannique G suivi de Echo-Uniform-Uniform-Uniform." },
+                { speech: "Delta Alfa India X-ray Alfa", code: "D-AIXA", text: "D-AIXA", cat: "Immatriculation", distractors: ["D-AEXA", "B-AIXA", "D-AIKA"], explain: "Préfixe allemand D suivi de Alfa-India-X-ray-Alfa." },
+                { speech: "Oscar Oscar Sierra November Alfa", code: "OO-SNA", text: "OO-SNA", cat: "Immatriculation", distractors: ["OO-SMA", "AU-SNA", "OO-CNA"], explain: "Préfixe belge OO suivi de Sierra-November-Alfa." },
+                { speech: "Swiss two zero fower", code: "SWR204", text: "Swiss 204", cat: "Indicatif Compagnie", distractors: ["SWR240", "SAS204", "SWR205"], explain: "Swiss International Air Lines (SWR) 204." },
+                { speech: "KLM six fower one", code: "KLM641", text: "KLM 641", cat: "Indicatif Compagnie", distractors: ["KLM614", "KLM541", "AFR641"], explain: "KLM Royal Dutch Airlines vol 641." },
+                { speech: "Easy ait two niner Papa", code: "EZY829P", text: "Easy 829P", cat: "Indicatif Compagnie", distractors: ["EZY829B", "EZY928P", "RYR829P"], explain: "EasyJet (indicatif Easy) 8-2-9-Papa." },
+                { speech: "Ryanair tree fife seven", code: "RYR357", text: "Ryanair 357", cat: "Indicatif Compagnie", distractors: ["RYR375", "RYR257", "EZY357"], explain: "Tree = 3, Fife = 5, Seven = 7." },
+                { speech: "Iberia fower niner zero", code: "IBE490", text: "Iberia 490", cat: "Indicatif Compagnie", distractors: ["IBE409", "IBE590", "TAP490"], explain: "Iberia vol 490." },
+                { speech: "Air Canada seven six tree", code: "ACA763", text: "Air Canada 763", cat: "Indicatif Compagnie", distractors: ["ACA736", "ACA673", "AAL763"], explain: "Air Canada 7-6-Tree (3)." },
+                { speech: "Springbok one zero niner", code: "SAA109", text: "Springbok 109", cat: "Indicatif Compagnie", distractors: ["SAA190", "SWR109", "BAW109"], explain: "Springbok est l'indicatif radio de South African Airways." },
+                { speech: "Shamrock fower two six", code: "EIN426", text: "Shamrock 426", cat: "Indicatif Compagnie", distractors: ["EIN462", "BAW426", "EIN526"], explain: "Shamrock est l'indicatif radio d'Aer Lingus." },
+                { speech: "Foxtrot Bravo Whisky Romeo Yankee", code: "F-BWRY", text: "F-BWRY", cat: "Immatriculation", distractors: ["F-BVRY", "F-BWRI", "F-PWRY"], explain: "Bravo-Whiskey-Romeo-Yankee." },
+                { speech: "Foxtrot Golf Kilo Victor Oscar", code: "F-GKVO", text: "F-GKVO", cat: "Immatriculation", distractors: ["F-CKVO", "F-GKFO", "F-JKVO"], explain: "Golf-Kilo-Victor-Oscar." },
+                { speech: "Foxtrot Hotel Mike Juliet Tango", code: "F-HMJT", text: "F-HMJT", cat: "Immatriculation", distractors: ["F-HMGT", "F-NMJT", "F-HMJD"], explain: "Hotel-Mike-Juliett-Tango." },
+                { speech: "Papa Hotel Alfa Uniform Lima", code: "PH-AUL", text: "PH-AUL", cat: "Immatriculation", distractors: ["FH-AUL", "PH-AOL", "BH-AUL"], explain: "Préfixe néerlandais PH suivi de Alfa-Uniform-Lima." },
+                { speech: "India Romeo Yankee Quebec Delta", code: "IR-YQD", text: "IR-YQD", cat: "Immatriculation", distractors: ["ER-YQD", "IR-IQD", "IR-YKD"], explain: "India-Romeo-Yankee-Quebec-Delta." },
+                { speech: "Victor Hotel Zulu Papa X-ray", code: "VH-ZPX", text: "VH-ZPX", cat: "Immatriculation", distractors: ["WH-ZPX", "VH-SPX", "VH-ZBX"], explain: "Préfixe australien VH suivi de Zulu-Papa-X-ray." },
+                { speech: "Juliett Alfa ait one fower zero", code: "JA8140", text: "JA8140", cat: "Immatriculation", distractors: ["GA8140", "JA8410", "YA8140"], explain: "Immatriculation japonaise JA8140." },
+                { speech: "Tango Charlie Lima Golf Kilo", code: "TC-LGK", text: "TC-LGK", cat: "Immatriculation", distractors: ["TC-LJK", "DC-LGK", "TC-LGC"], explain: "Préfixe turc TC suivi de Lima-Golf-Kilo." },
+                { speech: "Sierra Papa Lima November Echo", code: "SP-LNE", text: "SP-LNE", cat: "Immatriculation", distractors: ["CP-LNE", "SP-LME", "SB-LNE"], explain: "Préfixe polonais SP suivi de Lima-November-Echo." },
+                { speech: "Emirates two one fife", code: "UAE215", text: "Emirates 215", cat: "Indicatif Compagnie", distractors: ["UAE251", "QTR215", "UAE125"], explain: "Emirates 2-1-Fife (5)." },
+                { speech: "Qatar niner zero ait", code: "QTR908", text: "Qatar 908", cat: "Indicatif Compagnie", distractors: ["QTR980", "UAE908", "QTR809"], explain: "Qatar 9-0-8." },
+                { speech: "Turkish one ait two tree", code: "THY1823", text: "Turkish 1823", cat: "Indicatif Compagnie", distractors: ["THY1832", "THY1283", "DLH1823"], explain: "Turkish 1-8-2-Tree (3)." },
+                { speech: "Air France zero zero two", code: "AFR002", text: "Air France 002", cat: "Indicatif Compagnie", distractors: ["AFR020", "AFR200", "AFR003"], explain: "Air France 0-0-2 (ancien indicatif Concorde)." },
+                { speech: "Clipper one zero tree", code: "PAA103", text: "Clipper 103", cat: "Indicatif Historique", distractors: ["PAA130", "BAW103", "PAA301"], explain: "Clipper était l'indicatif célèbre de Pan Am." },
+                { speech: "Foxtrot Charlie X-ray Zulu Yankee", code: "F-CXZY", text: "F-CXZY", cat: "Immatriculation", distractors: ["F-SXZY", "F-CXSY", "F-CXZI"], explain: "Charlie-X-ray-Zulu-Yankee." }
+            ];
+            callsigns.forEach(c => bank.push({
+                type: 'CALLSIGN',
+                category: c.cat,
+                speech: c.speech,
+                transcript: c.text,
+                answerCode: c.code,
+                distractors: c.distractors,
+                explain: c.explain
+            }));
+
+            // --- B. 35 Niveaux de vol, Altitudes & Caps ---
+            const navItems = [
+                { speech: "Climb and maintain Flight Level tree fife zero", code: "FL350", text: "FL350 (Niveau 350)", cat: "Niveau de Vol", distractors: ["FL315", "FL250", "FL390"], explain: "Flight Level Tree Fife Zero = FL350 (35 000 pieds standard)." },
+                { speech: "Descend to Flight Level two niner zero", code: "FL290", text: "FL290 (Niveau 290)", cat: "Niveau de Vol", distractors: ["FL250", "FL390", "FL209"], explain: "Two Niner Zero = 290." },
+                { speech: "Climb altitude six thousand feet QNH one zero one tree", code: "6000FT", text: "6000 ft", cat: "Altitude", distractors: ["5000 ft", "7000 ft", "16000 ft"], explain: "Six thousand feet = 6 000 pieds." },
+                { speech: "Descend altitude fower thousand fife hundred feet", code: "4500FT", text: "4500 ft", cat: "Altitude", distractors: ["5400 ft", "4000 ft", "3500 ft"], explain: "Fower thousand fife hundred = 4 500 pieds." },
+                { speech: "Turn left heading two seven zero", code: "HDG270", text: "Cap 270°", cat: "Guidage Radar", distractors: ["Cap 217°", "Cap 070°", "Cap 320°"], explain: "Heading two seven zero = Cap 270° (plein Ouest)." },
+                { speech: "Turn right heading zero niner fife", code: "HDG095", text: "Cap 095°", cat: "Guidage Radar", distractors: ["Cap 059°", "Cap 195°", "Cap 295°"], explain: "Heading zero niner fife = Cap 095°." },
+                { speech: "Fly heading tree two zero to intercept ILS", code: "HDG320", text: "Cap 320°", cat: "Guidage Radar", distractors: ["Cap 230°", "Cap 312°", "Cap 032°"], explain: "Tree two zero = 320°." },
+                { speech: "Maintain Mach decimal ait two", code: "M0.82", text: "Mach 0.82", cat: "Vitesse", distractors: ["Mach 0.28", "Mach 0.85", "Mach 0.72"], explain: "Mach decimal ait two = Mach 0.82." },
+                { speech: "Reduce speed to two one zero knots", code: "210KT", text: "210 kt", cat: "Vitesse", distractors: ["250 kt", "120 kt", "201 kt"], explain: "Two one zero knots = 210 nœuds." },
+                { speech: "Increase speed to two ait zero knots", code: "280KT", text: "280 kt", cat: "Vitesse", distractors: ["208 kt", "380 kt", "240 kt"], explain: "Two ait zero knots = 280 nœuds." },
+                { speech: "Expedite climb through Flight Level one ait zero", code: "FL180", text: "FL180", cat: "Niveau de Vol", distractors: ["FL108", "FL280", "FL140"], explain: "Flight Level one ait zero = FL180." },
+                { speech: "Maintain Flight Level tree seven zero", code: "FL370", text: "FL370", cat: "Niveau de Vol", distractors: ["FL330", "FL270", "FL317"], explain: "Tree seven zero = 370." },
+                { speech: "Descend to altitude tree thousand feet", code: "3000FT", text: "3000 ft", cat: "Altitude", distractors: ["2000 ft", "4000 ft", "3500 ft"], explain: "Tree thousand feet = 3 000 pieds." },
+                { speech: "Stop climb at Flight Level two fower zero", code: "FL240", text: "FL240", cat: "Niveau de Vol", distractors: ["FL250", "FL340", "FL214"], explain: "Two fower zero = 240." },
+                { speech: "Turn left heading one six fife", code: "HDG165", text: "Cap 165°", cat: "Guidage Radar", distractors: ["Cap 156°", "Cap 265°", "Cap 065°"], explain: "One six fife = 165°." },
+                { speech: "Turn right heading tree fower zero", code: "HDG340", text: "Cap 340°", cat: "Guidage Radar", distractors: ["Cap 240°", "Cap 314°", "Cap 034°"], explain: "Tree fower zero = 340°." },
+                { speech: "Maintain speed one six zero knots until fower miles final", code: "160KT", text: "160 kt", cat: "Vitesse Approche", distractors: ["180 kt", "150 kt", "260 kt"], explain: "One six zero knots = 160 nœuds." },
+                { speech: "Descend to Flight Level one one zero", code: "FL110", text: "FL110", cat: "Niveau de Vol", distractors: ["FL100", "FL210", "FL190"], explain: "One one zero = 110." },
+                { speech: "Climb to Flight Level fower one zero", code: "FL410", text: "FL410", cat: "Niveau de Vol", distractors: ["FL310", "FL401", "FL210"], explain: "Fower one zero = 410 (41 000 pieds)." },
+                { speech: "Report passing Flight Level two two zero", code: "FL220", text: "FL220", cat: "Compte-rendu", distractors: ["FL200", "FL320", "FL212"], explain: "Two two zero = 220." },
+                { speech: "Fly present heading", code: "HDG_PRES", text: "Maintenir cap actuel", cat: "Guidage Radar", distractors: ["Virage à droite", "Virage à gauche", "Direct balise"], explain: "Fly present heading = Maintenez votre cap actuel." },
+                { speech: "Turn right heading zero one fife", code: "HDG015", text: "Cap 015°", cat: "Guidage Radar", distractors: ["Cap 050°", "Cap 115°", "Cap 010°"], explain: "Zero one fife = 015°." },
+                { speech: "Descend altitude two thousand fife hundred feet", code: "2500FT", text: "2500 ft", cat: "Altitude", distractors: ["3500 ft", "2000 ft", "5200 ft"], explain: "Two thousand fife hundred = 2 500 pieds." },
+                { speech: "Climb altitude niner thousand feet", code: "9000FT", text: "9000 ft", cat: "Altitude", distractors: ["5000 ft", "19000 ft", "8000 ft"], explain: "Niner thousand = 9 000 pieds." },
+                { speech: "Maintain Flight Level tree one zero", code: "FL310", text: "FL310", cat: "Niveau de Vol", distractors: ["FL390", "FL210", "FL301"], explain: "Tree one zero = 310." },
+                { speech: "Turn left heading two zero fife", code: "HDG205", text: "Cap 205°", cat: "Guidage Radar", distractors: ["Cap 250°", "Cap 105°", "Cap 215°"], explain: "Two zero fife = 205°." },
+                { speech: "Reduce speed to minimum clean speed", code: "MIN_CLEAN", text: "Vitesse minimale lisse", cat: "Vitesse", distractors: ["Vitesse maximale", "Sortir les volets", "Vitesse d'approche"], explain: "Minimum clean speed = vitesse minimale en configuration lisse (volets rentrés)." },
+                { speech: "Maintain Mach decimal seven ait", code: "M0.78", text: "Mach 0.78", cat: "Vitesse", distractors: ["Mach 0.87", "Mach 0.75", "Mach 0.82"], explain: "Decimal seven ait = 0.78." },
+                { speech: "Climb and maintain Flight Level two six zero", code: "FL260", text: "FL260", cat: "Niveau de Vol", distractors: ["FL250", "FL360", "FL216"], explain: "Two six zero = 260." },
+                { speech: "Turn right heading one niner zero", code: "HDG190", text: "Cap 190°", cat: "Guidage Radar", distractors: ["Cap 109°", "Cap 290°", "Cap 090°"], explain: "One niner zero = 190°." }
+            ];
+            navItems.forEach(n => bank.push({
+                type: 'NAV',
+                category: n.cat,
+                speech: n.speech,
+                transcript: n.text,
+                answerCode: n.code,
+                distractors: n.distractors,
+                explain: n.explain
+            }));
+
+            // --- C. 35 Fréquences VHF, Transpondeurs (Squawk) & QNH ---
+            const freqSquawkItems = [
+                { speech: "Contact Paris Control one two ait decimal one fife", code: "128.15", text: "128.15 MHz", cat: "Fréquence VHF", distractors: ["128.50 MHz", "118.15 MHz", "124.15 MHz"], explain: "One two ait decimal one fife = 128.15." },
+                { speech: "Contact Tower one one ait decimal seven", code: "118.7", text: "118.70 MHz", cat: "Fréquence VHF", distractors: ["118.17 MHz", "128.70 MHz", "119.70 MHz"], explain: "One one ait decimal seven = 118.7." },
+                { speech: "Contact Ground one two one decimal niner", code: "121.9", text: "121.90 MHz", cat: "Fréquence VHF", distractors: ["121.50 MHz", "112.90 MHz", "129.10 MHz"], explain: "One two one decimal niner = 121.9." },
+                { speech: "Monitor ATIS Information Kilo on one two seven decimal fower fife", code: "127.45", text: "ATIS Kilo • 127.45", cat: "Fréquence ATIS", distractors: ["ATIS Lima • 127.45", "ATIS Kilo • 127.54", "ATIS Kilo • 117.45"], explain: "Information Kilo sur 127.45." },
+                { speech: "Squawk seven zero zero zero", code: "7000", text: "Squawk 7000", cat: "Transpondeur", distractors: ["Squawk 7700", "Squawk 2000", "Squawk 7600"], explain: "7000 est le code transpondeur standard VFR en Europe." },
+                { speech: "Squawk fower tree two one", code: "4321", text: "Squawk 4321", cat: "Transpondeur", distractors: ["Squawk 4231", "Squawk 5321", "Squawk 1234"], explain: "Fower-Tree-Two-One = 4321." },
+                { speech: "Squawk seven seven zero zero, emergency", code: "7700", text: "Squawk 7700 (Détresse)", cat: "Transpondeur Urgence", distractors: ["Squawk 7600", "Squawk 7500", "Squawk 7000"], explain: "7700 = Urgence / Détresse générale à bord." },
+                { speech: "Squawk seven six zero zero, radio failure", code: "7600", text: "Squawk 7600 (Panne Radio)", cat: "Transpondeur Urgence", distractors: ["Squawk 7700", "Squawk 7500", "Squawk 6700"], explain: "7600 = Panne de communications radio." },
+                { speech: "Squawk seven fife zero zero", code: "7500", text: "Squawk 7500 (Intervention illicite)", cat: "Transpondeur Urgence", distractors: ["Squawk 7700", "Squawk 7600", "Squawk 5700"], explain: "7500 = Détournement / intervention illicite." },
+                { speech: "QNH one zero two fower hectopascals", code: "1024", text: "QNH 1024", cat: "Calage Altimétrique", distractors: ["QNH 1014", "QNH 1025", "QNH 924"], explain: "One zero two fower = 1024 hPa." },
+                { speech: "QNH niner niner ait", code: "998", text: "QNH 998", cat: "Calage Altimétrique", distractors: ["QNH 1008", "QNH 989", "QNH 1098"], explain: "Niner niner ait = 998 hPa (basse pression)." },
+                { speech: "QNH one zero one tree", code: "1013", text: "QNH 1013 (Standard)", cat: "Calage Altimétrique", distractors: ["QNH 1031", "QNH 1023", "QNH 1003"], explain: "1013 hPa est la pression atmosphérique standard." },
+                { speech: "Contact Approach one two fower decimal tree fife", code: "124.35", text: "124.35 MHz", cat: "Fréquence VHF", distractors: ["124.53 MHz", "114.35 MHz", "134.35 MHz"], explain: "One two fower decimal tree fife = 124.35." },
+                { speech: "Squawk fife six two seven", code: "5627", text: "Squawk 5627", cat: "Transpondeur", distractors: ["Squawk 5267", "Squawk 6527", "Squawk 5672"], explain: "Fife-Six-Two-Seven = 5627." },
+                { speech: "Squawk two one fower six", code: "2146", text: "Squawk 2146", cat: "Transpondeur", distractors: ["Squawk 2416", "Squawk 1246", "Squawk 2164"], explain: "Two-One-Fower-Six = 2146." },
+                { speech: "Contact Marseille Control one tree two decimal ait fife", code: "132.85", text: "132.85 MHz", cat: "Fréquence VHF", distractors: ["123.85 MHz", "132.58 MHz", "135.85 MHz"], explain: "One tree two decimal ait fife = 132.85." },
+                { speech: "Guard frequency one two one decimal fife", code: "121.5", text: "121.50 MHz (Urgence)", cat: "Fréquence Détresse", distractors: ["121.90 MHz", "125.10 MHz", "118.50 MHz"], explain: "121.5 MHz est la fréquence internationale de détresse aéronautique." },
+                { speech: "Squawk one zero zero zero, Mode Charlie", code: "1000", text: "Squawk 1000", cat: "Transpondeur", distractors: ["Squawk 2000", "Squawk 7000", "Squawk 0100"], explain: "1000 est utilisé en espace aérien contrôlé Mode S." },
+                { speech: "QNH one zero zero niner", code: "1009", text: "QNH 1009", cat: "Calage Altimétrique", distractors: ["QNH 1019", "QNH 999", "QNH 1090"], explain: "One zero zero niner = 1009 hPa." },
+                { speech: "Contact Delivery one two one decimal six", code: "121.6", text: "121.60 MHz", cat: "Fréquence VHF", distractors: ["121.90 MHz", "118.60 MHz", "126.10 MHz"], explain: "Delivery (Prévol) sur 121.60." },
+                { speech: "Squawk six tree fower zero", code: "6340", text: "Squawk 6340", cat: "Transpondeur", distractors: ["Squawk 6430", "Squawk 3640", "Squawk 6304"], explain: "Six-Tree-Fower-Zero = 6340." },
+                { speech: "Squawk zero fower fife two", code: "0452", text: "Squawk 0452", cat: "Transpondeur", distractors: ["Squawk 0542", "Squawk 4052", "Squawk 0425"], explain: "Zero-Fower-Fife-Two = 0452." },
+                { speech: "Contact Bordeaux Control one two fife decimal one", code: "125.1", text: "125.10 MHz", cat: "Fréquence VHF", distractors: ["121.50 MHz", "135.10 MHz", "125.90 MHz"], explain: "One two fife decimal one = 125.1." },
+                { speech: "ATIS Information Whiskey, QNH one zero two one", code: "1021", text: "ATIS Whiskey • QNH 1021", cat: "ATIS & QNH", distractors: ["ATIS Victor • QNH 1021", "ATIS Whiskey • QNH 1012", "ATIS Yankee • QNH 1021"], explain: "Information Whiskey, QNH 1021." },
+                { speech: "Squawk tree seven one fower", code: "3714", text: "Squawk 3714", cat: "Transpondeur", distractors: ["Squawk 3174", "Squawk 7314", "Squawk 3741"], explain: "Tree-Seven-One-Fower = 3714." },
+                { speech: "Contact Departure one one niner decimal two fife", code: "119.25", text: "119.25 MHz", cat: "Fréquence VHF", distractors: ["118.25 MHz", "119.52 MHz", "129.25 MHz"], explain: "One one niner decimal two fife = 119.25." },
+                { speech: "QNH niner ait seven", code: "987", text: "QNH 987", cat: "Calage Altimétrique", distractors: ["QNH 978", "QNH 1087", "QNH 897"], explain: "Niner-Ait-Seven = 987 hPa." },
+                { speech: "Squawk fower zero seven six", code: "4076", text: "Squawk 4076", cat: "Transpondeur", distractors: ["Squawk 4706", "Squawk 4067", "Squawk 7046"], explain: "Fower-Zero-Seven-Six = 4076." },
+                { speech: "Contact Toulouse Radar one two niner decimal tree", code: "129.3", text: "129.30 MHz", cat: "Fréquence VHF", distractors: ["119.30 MHz", "129.50 MHz", "123.90 MHz"], explain: "One two niner decimal tree = 129.3." },
+                { speech: "QNH one zero tree two", code: "1032", text: "QNH 1032", cat: "Calage Altimétrique", distractors: ["QNH 1023", "QNH 1012", "QNH 1035"], explain: "One zero tree two = 1032 hPa (anticyclone)." }
+            ];
+            freqSquawkItems.forEach(f => bank.push({
+                type: 'FREQ_SQUAWK',
+                category: f.cat,
+                speech: f.speech,
+                transcript: f.text,
+                answerCode: f.code,
+                distractors: f.distractors,
+                explain: f.explain
+            }));
+
+            // --- D. 35 Pistes, Taxiways & Approches ---
+            const runwayTaxiItems = [
+                { speech: "Cleared to land Runway two seven Left", code: "RWY27L", text: "Autorisé atterrissage Piste 27 Gauche", cat: "Piste & Atterrissage", distractors: ["Autorisé atterrissage Piste 27 Droite", "Alignez-vous Piste 27 Gauche", "Remise de gaz Piste 27 Gauche"], explain: "Cleared to land Runway 27 Left = Autorisé à l'atterrissage piste 27 gauche." },
+                { speech: "Line up and wait Runway zero niner Right", code: "RWY09R", text: "Alignez-vous et attendez Piste 09 Droite", cat: "Piste & Décollage", distractors: ["Autorisé décollage Piste 09 Droite", "Alignez-vous Piste 09 Gauche", "Traversez Piste 09 Droite"], explain: "Line up and wait = Alignez-vous et attendez sur la piste." },
+                { speech: "Cleared for takeoff Runway tree two, wind two niner zero degrees at one fife knots", code: "RWY32", text: "Autorisé décollage Piste 32", cat: "Décollage", distractors: ["Autorisé décollage Piste 23", "Alignez-vous Piste 32", "Autorisé atterrissage Piste 32"], explain: "Cleared for takeoff Runway 32." },
+                { speech: "Taxi to holding point Charlie via Alfa and Bravo two", code: "TWY_A_B2_C", text: "Roulage point d'arrêt C via A et B2", cat: "Roulage Sol", distractors: ["Roulage point d'arrêt B via A et C2", "Roulage point d'arrêt C via B et A2", "Traversez piste via Charlie"], explain: "Holding point Charlie via Alfa and Bravo 2." },
+                { speech: "Cleared ILS Zulu approach Runway one fower Right", code: "ILS_Z_14R", text: "Autorisé approche ILS Zulu Piste 14 Droite", cat: "Approche IFR", distractors: ["Autorisé approche ILS Yankee Piste 14 Droite", "Autorisé approche ILS Zulu Piste 14 Gauche", "Autorisé approche VOR Piste 14 Droite"], explain: "ILS Zulu approach Runway 14 Right." },
+                { speech: "Go around, I say again, go around", code: "GO_AROUND", text: "Remise de gaz immédiate", cat: "Procédure Urgence", distractors: ["Continuez l'approche", "Autorisé à atterrir", "Dégagez la piste à droite"], explain: "Go around = Remise de gaz (interruption de l'approche)." },
+                { speech: "Vacate right via Delta fower, contact Ground", code: "VACATE_D4", text: "Dégagez à droite via Delta 4", cat: "Dégagement Piste", distractors: ["Dégagez à gauche via Delta 4", "Dégagez à droite via Bravo 4", "Continuez jusqu'au bout de piste"], explain: "Vacate right via Delta 4 = Dégagez la piste par la droite via la voie D4." },
+                { speech: "Cross Runway two six Left, report vacated", code: "CROSS_26L", text: "Traversez Piste 26 Gauche", cat: "Traversée Piste", distractors: ["Attendez avant Piste 26 Gauche", "Traversez Piste 26 Droite", "Alignez-vous Piste 26 Gauche"], explain: "Cross Runway 26 Left = Autorisé à traverser la piste 26 gauche." },
+                { speech: "Hold short of Runway zero ait, traffic on final", code: "HOLD_08", text: "Attendez avant Piste 08", cat: "Sécurité Piste", distractors: ["Traversez Piste 08", "Alignez-vous Piste 08", "Autorisé décollage Piste 08"], explain: "Hold short of Runway 08 = Maintenez position avant le point d'arrêt de la piste 08." },
+                { speech: "Taxi via November, Tango, Sierra to stand Papa one two", code: "TWY_NTS", text: "Roulage via N, T, S vers poste P12", cat: "Roulage Sol", distractors: ["Roulage via M, T, C vers poste P12", "Roulage via N, T, S vers poste B12", "Roulage vers point d'arrêt Sierra"], explain: "Taxi via November, Tango, Sierra to stand Papa 12." },
+                { speech: "Cleared visual approach Runway two two", code: "VIS_22", text: "Autorisé approche à vue Piste 22", cat: "Approche", distractors: ["Autorisé approche ILS Piste 22", "Autorisé approche à vue Piste 02", "Remise de gaz Piste 22"], explain: "Visual approach Runway 22 = Approche à vue piste 22." },
+                { speech: "Backtrack Runway one ait approved", code: "BACKTRACK_18", text: "Remontée de piste 18 approuvée", cat: "Manœuvre Piste", distractors: ["Dégagement piste 18 approuvé", "Traversée piste 18 approuvée", "Décollage piste 18 immédiat"], explain: "Backtrack = Remonter la piste dans le sens opposé avant de faire demi-tour." },
+                { speech: "Cleared touch and go Runway tree zero", code: "TNG_30", text: "Autorisé toucher-décoller Piste 30", cat: "Entraînement Piste", distractors: ["Autorisé arrêt complet Piste 30", "Remise de gaz Piste 30", "Alignez-vous Piste 30"], explain: "Touch and go = Toucher des roues suivi d'un redécollage immédiat." },
+                { speech: "Report established on localizer Runway two six Right", code: "LOC_26R", text: "Rappelez établi sur le localizer Piste 26 Droite", cat: "Approche ILS", distractors: ["Rappelez en vent arrière Piste 26 Droite", "Rappelez établi Piste 26 Gauche", "Rappelez piste dégagée"], explain: "Established on localizer = Établi sur l'axe radio d'alignement de piste ILS." },
+                { speech: "Continue approach, wind calm, number two following Airbus A320", code: "CONT_APP", text: "Continuez approche, numéro 2", cat: "Séquence Approche", distractors: ["Autorisé atterrissage immédiat", "Remise de gaz, trafic sur piste", "Numéro 1 à l'atterrissage"], explain: "Continue approach, number two = Continuez l'approche en numéro 2." },
+                { speech: "Taxi via Whisky, X-ray, hold short of Taxiway Yankee", code: "TWY_WXY", text: "Roulage via W, X, attendez avant Y", cat: "Roulage Sol", distractors: ["Roulage via V, X, attendez avant Y", "Roulage via W, X, traversez Y", "Roulage via W, Y, attendez avant X"], explain: "Whisky (W), X-ray (X), Yankee (Y)." },
+                { speech: "Cleared for immediate takeoff Runway two fife Left", code: "IMM_TO_25L", text: "Autorisé décollage immédiat Piste 25 Gauche", cat: "Décollage", distractors: ["Alignez-vous et attendez Piste 25 Gauche", "Autorisé décollage Piste 25 Droite", "Annulez autorisation décollage"], explain: "Immediate takeoff = Décollage immédiat sans s'arrêter sur la piste." },
+                { speech: "Cancel takeoff clearance, I say again, cancel takeoff clearance", code: "CANCEL_TO", text: "Annulez autorisation de décollage", cat: "Sécurité Piste", distractors: ["Autorisé décollage immédiat", "Alignez-vous et attendez", "Dégagez à droite"], explain: "Cancel takeoff clearance = Interruption immédiate de la mise en puissance." },
+                { speech: "Make left hand orbit for spacing", code: "ORBIT_L", text: "Effectuez une orbite par la gauche", cat: "Espacement", distractors: ["Effectuez une orbite par la droite", "Virage à gauche cap 180", "Remise de gaz par la gauche"], explain: "Left hand orbit = Virage complet à 360° par la gauche pour espacer le trafic." },
+                { speech: "Join left hand downwind Runway two seven", code: "DW_27L", text: "Intégrez vent arrière main gauche Piste 27", cat: "Circuit d'Aérodrome", distractors: ["Intégrez vent arrière main droite Piste 27", "Intégrez longue finale Piste 27", "Intégrez étape de base Piste 27"], explain: "Left hand downwind = Branche vent arrière main gauche." },
+                { speech: "Report final Runway one two", code: "FINAL_12", text: "Rappelez en finale Piste 12", cat: "Circuit d'Aérodrome", distractors: ["Rappelez en étape de base Piste 12", "Rappelez piste dégagée", "Autorisé atterrissage Piste 12"], explain: "Report final = Signalez lorsque vous êtes aligné en finale." },
+                { speech: "Cleared RNAV approach Runway zero fower", code: "RNAV_04", text: "Autorisé approche RNAV Piste 04", cat: "Approche Satellite", distractors: ["Autorisé approche ILS Piste 04", "Autorisé approche RNAV Piste 14", "Approche à vue Piste 04"], explain: "Approche guidée par satellite (RNAV / GNSS) piste 04." },
+                { speech: "Taxi via Golf, Echo, Foxtrot to Apron Zulu", code: "TWY_GEF_Z", text: "Roulage via G, E, F vers parking Zulu", cat: "Roulage Sol", distractors: ["Roulage via J, E, F vers parking Zulu", "Roulage via G, E, F vers parking Juliet", "Attendez au point Golf"], explain: "Golf (G), Echo (E), Foxtrot (F), Apron Zulu (Z)." },
+                { speech: "Caution wake turbulence, departing Boeing 777", code: "WAKE_TURB", text: "Attention turbulence de sillage (B777)", cat: "Sécurité Vol", distractors: ["Attention cisaillement de vent", "Attention oiseaux sur la piste", "Trafic en sens inverse"], explain: "Wake turbulence = Turbulence de sillage générée par un avion lourd." },
+                { speech: "After landing, vacate via Kilo tree", code: "VAC_K3", text: "Après atterrissage, dégagez via Kilo 3", cat: "Dégagement Piste", distractors: ["Après atterrissage, dégagez via Kilo 2", "Roulage vers piste via Kilo 3", "Traversez via Kilo 3"], explain: "Vacate via Kilo tree = Dégager par la bretelle K3." }
+            ];
+            runwayTaxiItems.forEach(r => bank.push({
+                type: 'RUNWAY_TAXI',
+                category: r.cat,
+                speech: r.speech,
+                transcript: r.text,
+                answerCode: r.code,
+                distractors: r.distractors,
+                explain: r.explain
+            }));
+
+            // --- E. 30 Météo (METAR/ATIS), Urgences & Phraséologie OACI ---
+            const phraseologyItems = [
+                { speech: "Surface wind two fower zero degrees, one ait knots, gusting two ait", code: "WIND_240_18G28", text: "Vent 240° / 18 kt, rafales 28 kt", cat: "Météo / Vent", distractors: ["Vent 240° / 28 kt, rafales 18 kt", "Vent 140° / 18 kt, rafales 28 kt", "Vent calme"], explain: "Wind 240 degrees, 18 knots, gusting 28." },
+                { speech: "CAVOK, temperature two two, dew point one two", code: "CAVOK", text: "CAVOK (Visibilité > 10 km, aucun nuage bas)", cat: "Météo METAR", distractors: ["Brouillard dense, visibilité 200 m", "Orages sur le terrain", "Plafond bas 500 pieds"], explain: "CAVOK = Ceiling And Visibility OK (conditions météo excellentes)." },
+                { speech: "Runway visual range Runway two six, fower fife zero meters", code: "RVR_450M", text: "Portée visuelle de piste (RVR) : 450 m", cat: "Météo Brouillard", distractors: ["Portée visuelle de piste : 540 m", "Plafond nuageux : 450 pieds", "Longueur de piste : 4500 m"], explain: "RVR fower fife zero meters = 450 mètres." },
+                { speech: "PAN PAN, PAN PAN, PAN PAN, medical emergency on board", code: "PAN_PAN", text: "PAN PAN (Urgence médicale à bord)", cat: "Message d'Urgence", distractors: ["MAYDAY (Détresse vitale)", "Essai radio", "Demande de roulage"], explain: "PAN PAN répété 3 fois signale une urgence sans danger immédiat de destruction." },
+                { speech: "MAYDAY, MAYDAY, MAYDAY, engine failure, requesting immediate return", code: "MAYDAY", text: "MAYDAY (Détresse grave — Panne moteur)", cat: "Message de Détresse", distractors: ["PAN PAN (Urgence simple)", "Annulation décollage", "Changement de fréquence"], explain: "MAYDAY répété 3 fois est le signal international de détresse vitale." },
+                { speech: "Wilco", code: "WILCO", text: "Compris et j'exécute (Will Comply)", cat: "Phraséologie OACI", distractors: ["J'ai reçu mais je ne peux pas", "Répétez votre message", "Attendez"], explain: "Wilco = Contraction de 'Will Comply' (compris et j'exécute)." },
+                { speech: "Unable due to weather", code: "UNABLE_WX", text: "Impossible en raison de la météo", cat: "Phraséologie OACI", distractors: ["Autorisé malgré la météo", "Météo CAVOK", "Demande de déroutement"], explain: "Unable = Impossible d'exécuter l'instruction." },
+                { speech: "Say again, I say again", code: "SAY_AGAIN", text: "Répétez (et non 'Repeat')", cat: "Phraséologie OACI", distractors: ["J'ai bien compris", "Parlez plus vite", "Fin de transmission"], explain: "En radio OACI, on dit toujours 'Say again' pour demander de répéter." },
+                { speech: "Standby, break, break", code: "STANDBY", text: "Attendez (je vous rappelle)", cat: "Phraséologie OACI", distractors: ["Transmettez maintenant", "Autorisé à rouler", "Changez de fréquence"], explain: "Standby = Attendez, le contrôleur est occupé avec un autre trafic." },
+                { speech: "Read back correct", code: "READBACK_OK", text: "Collationnement exact", cat: "Phraséologie OACI", distractors: ["Collationnement erroné", "Répétez votre indicatif", "Maintenez position"], explain: "Read back correct = Le contrôleur confirme que votre répétition est exacte." },
+                { speech: "Negative, hold position", code: "NEGATIVE", text: "Non / Négatif, maintenez position", cat: "Phraséologie OACI", distractors: ["Affirmatif, avancez", "Autorisé à traverser", "Rappelez prêt"], explain: "Negative = Non (remplace 'No' à la radio)." },
+                { speech: "Affirm", code: "AFFIRM", text: "Oui / Affirmatif", cat: "Phraséologie OACI", distractors: ["Non / Négatif", "Attendez", "Répétez"], explain: "Affirm = Oui (remplace 'Yes' à la radio)." },
+                { speech: "Request pushback and startup", code: "REQ_PUSH", text: "Demande repoussage et mise en route", cat: "Sol / Prévol", distractors: ["Demande roulage vers piste", "Demande clairance IFR", "Demande atterrissage"], explain: "Pushback and startup = Repoussage par tracteur et démarrage des moteurs." },
+                { speech: "Cleared to destination via flight planned route", code: "CLR_FPR", text: "Autorisé vers destination selon route déposée", cat: "Clairance IFR", distractors: ["Attendez clairance au sol", "Direct destination sans route", "Déroutement imposé"], explain: "Flight planned route = Route du plan de vol déposé." },
+                { speech: "Traffic twelve o'clock, five miles, opposite direction, Boeing 737", code: "TRAFFIC_12", text: "Trafic à 12h, 5 nautiques, sens inverse", cat: "Info Trafic", distractors: ["Trafic à 6h derrière vous", "Trafic au sol sur taxiway", "Aucun trafic signalé"], explain: "Information de trafic en secteur avant (12 heures) à 5 NM." },
+                { speech: "TCAS RA, climbing", code: "TCAS_CLIMB", text: "Avis de résolution TCAS en montée", cat: "Sécurité Anti-Collision", distractors: ["Descente d'urgence", "Panne transpondeur", "Approche interrompue"], explain: "TCAS RA (Resolution Advisory) = Manœuvre d'évitement anti-collision prioritaire." },
+                { speech: "Minimum fuel", code: "MIN_FUEL", text: "Carburant minimal (aucun retard acceptable)", cat: "Carburant", distractors: ["Détresse carburant MAYDAY FUEL", "Plein carburant terminé", "Vidange carburant en vol"], explain: "Minimum fuel indique que tout retard supplémentaire entraînerait une situation d'urgence." },
+                { speech: "Windshear warning on final", code: "WINDSHEAR", text: "Alerte cisaillement de vent en finale", cat: "Météo Dangereuse", distractors: ["Vent calme en finale", "Givrage modéré en croisière", "Visibilité illimitée"], explain: "Windshear = Variation brutale de direction ou vitesse du vent." },
+                { speech: "Braking action medium to poor", code: "BRAKE_POOR", text: "Efficacité de freinage moyenne à médiocre", cat: "État de Piste", distractors: ["Freinage excellent, piste sèche", "Piste fermée pour travaux", "Vent arrière fort"], explain: "Braking action = Coefficient d'adhérence et de freinage sur piste contaminée." },
+                { speech: "Radio check, how do you read?", code: "RADIO_CHECK", text: "Essai radio, comment me recevez-vous ?", cat: "Essai Radio", distractors: ["Changement de fréquence", "Panne émetteur", "Fin de vacation"], explain: "Radio check = Test de qualité de transmission (réponse attendue : 'Read you five')." },
+                { speech: "Read you fife", code: "READ_5", text: "Je vous reçois 5 sur 5 (parfaitement)", cat: "Essai Radio", distractors: ["Je vous reçois faiblement", "Transmission illisible", "Attendez 5 minutes"], explain: "Échelle de lisibilité de 1 à 5 (5 = parfaitement lisible)." },
+                { speech: "Squawk Ident", code: "IDENT", text: "Activez la fonction IDENT du transpondeur", cat: "Radar", distractors: ["Éteignez le transpondeur", "Passez en code 7000", "Changez d'altimètre"], explain: "Ident fait clignoter l'écho radar de l'avion sur l'écran du contrôleur." },
+                { speech: "Words twice", code: "WORDS_TWICE", text: "Transmettez chaque mot deux fois (mauvaise réception)", cat: "Phraséologie OACI", distractors: ["Parlez deux fois plus vite", "Répétez deux fois l'indicatif", "Double fréquence active"], explain: "Utilisé lorsque la liaison radio est fortement brouillée." },
+                { speech: "Correction, Flight Level tree two zero", code: "CORRECTION", text: "Correction, Niveau de vol 320", cat: "Phraséologie OACI", distractors: ["Confirmation Niveau 230", "Annulez Niveau 320", "Descendez Niveau 200"], explain: "'Correction' signale qu'une erreur a été commise dans la transmission précédente." },
+                { speech: "Report airborne", code: "AIRBORNE", text: "Rappelez une fois décollé (en l'air)", cat: "Décollage", distractors: ["Rappelez au point d'arrêt", "Rappelez trains sortis", "Rappelez au parking"], explain: "Airborne = Moment où l'avion quitte le sol." }
+            ];
+            phraseologyItems.forEach(p => bank.push({
+                type: 'PHRASEOLOGY',
+                category: p.cat,
+                speech: p.speech,
+                transcript: p.text,
+                answerCode: p.code,
+                distractors: p.distractors,
+                explain: p.explain
+            }));
+
+            return bank; // Total : 35 + 30 + 30 + 25 + 25 = 145 phrases complexes + 26 lettres/chiffres = 171 éléments sonores !
+        })();
+
+        /* ==========================================================================
+           3. SCÉNARIOS DE MISSION ÉCHANGE VOCAL PILOTE <-> ATC (TOUTES LES 10 SÉANCES)
+           ========================================================================== */
+        const MISSION_SCENARIOS = [
+            {
+                id: 'cdg_ifr_dep',
+                title: 'Départ IFR & Mise en route — Paris-CDG (LFPG)',
+                callsign: 'Air France 452',
+                callsignSpeech: 'Air France fower fife two',
+                aircraft: 'Airbus A320 • LFPG ➔ EGLL (Londres Heathrow)',
+                badge: 'IFR Commercial',
+                steps: [
+                    {
+                        freq: '121.600 MHz (CDG Prévol)',
+                        speaker: 'ATC',
+                        speakerName: 'Paris Delivery',
+                        atcText: 'Air France 452, cleared to London Heathrow via BUBLI 4 Golf departure, climb initial Flight Level 110, Squawk 4321, QNH 1024.',
+                        atcSpeech: 'Air France fower fife two, cleared to London Heathrow via Bubli fower Golf departure, climb initial Flight Level one one zero, Squawk fower tree two one, QNH one zero two fower.',
+                        objective: 'Collationne : ton indicatif (Air France 452), le niveau initial (FL110), le transpondeur (4321) et le QNH (1024).',
+                        requiredKeywords: [['452', 'air france'], ['110', 'one one zero'], ['4321', 'fower tree two one'], ['1024', 'one zero two fower']],
+                        chips: ['Air France 452', 'FL110', 'Squawk 4321', 'QNH 1024'],
+                        atcConfirmSpeech: 'Air France fower fife two, read back correct, contact Ground one two one decimal niner.',
+                        atcConfirmText: 'Air France 452, read back correct, contact Ground 121.900.'
+                    },
+                    {
+                        freq: '121.900 MHz (CDG Sol)',
+                        speaker: 'ATC',
+                        speakerName: 'Paris Ground',
+                        atcText: 'Air France 452, pushback and startup approved facing West, QNH 1024.',
+                        atcSpeech: 'Air France fower fife two, pushback and startup approved facing West, QNH one zero two fower.',
+                        objective: 'Collationne l’autorisation de repoussage (pushback), le face Ouest (West) et ton indicatif.',
+                        requiredKeywords: [['452', 'air france'], ['pushback', 'repoussage', 'startup'], ['west', 'ouest']],
+                        chips: ['Pushback approved', 'Facing West', 'Air France 452'],
+                        atcConfirmSpeech: 'Air France fower fife two, report ready to taxi.',
+                        atcConfirmText: 'Air France 452, report ready to taxi.'
+                    },
+                    {
+                        freq: '121.900 MHz (CDG Sol)',
+                        speaker: 'ATC',
+                        speakerName: 'Paris Ground',
+                        atcText: 'Air France 452, taxi to holding point Charlie Runway 27 Left via Alfa and Bravo 2.',
+                        atcSpeech: 'Air France fower fife two, taxi to holding point Charlie Runway two seven Left via Alfa and Bravo two.',
+                        objective: 'Collationne le point d’arrêt (Charlie), la piste (27 Left) et les taxiways (Alfa, Bravo 2).',
+                        requiredKeywords: [['charlie'], ['27', 'two seven'], ['alfa', 'alpha', 'bravo']],
+                        chips: ['Holding point Charlie', 'Runway 27 Left', 'Via Alfa, Bravo 2', 'Air France 452'],
+                        atcConfirmSpeech: 'Air France fower fife two, contact Tower one one ait decimal seven.',
+                        atcConfirmText: 'Air France 452, contact Tower 118.700.'
+                    },
+                    {
+                        freq: '118.700 MHz (CDG Tour)',
+                        speaker: 'OTHER_PILOT',
+                        speakerName: 'Speedbird 118 (Autre Pilote)',
+                        atcText: 'Paris Tower, Speedbird 118, established ILS Runway 27 Right, 6 miles final. — [Tour] : Speedbird 118, cleared to land Runway 27 Right. Air France 452, line up and wait Runway 27 Left.',
+                        atcSpeech: 'Paris Tower, Speedbird one one ait, established ILS Runway two seven Right. Speedbird one one ait, cleared to land Runway two seven Right. Air France fower fife two, line up and wait Runway two seven Left.',
+                        objective: 'Collationne l’instruction qui te concerne : alignement et attente (line up and wait) piste 27 Left.',
+                        requiredKeywords: [['line up', 'align'], ['27', 'two seven'], ['452', 'air france']],
+                        chips: ['Line up and wait', 'Runway 27 Left', 'Air France 452'],
+                        atcConfirmSpeech: 'Air France fower fife two, wind two six zero degrees one two knots, cleared for takeoff Runway two seven Left.',
+                        atcConfirmText: 'Air France 452, wind 260° 12 kt, cleared for takeoff Runway 27 Left.'
+                    },
+                    {
+                        freq: '118.700 MHz (CDG Tour)',
+                        speaker: 'ATC',
+                        speakerName: 'Paris Tower',
+                        atcText: 'Air France 452, wind 260 degrees 12 knots, cleared for takeoff Runway 27 Left.',
+                        atcSpeech: 'Air France fower fife two, cleared for takeoff Runway two seven Left.',
+                        objective: 'Collationne l’autorisation de décollage (cleared for takeoff), la piste 27 Left et ton indicatif.',
+                        requiredKeywords: [['takeoff', 'décollage'], ['27', 'two seven'], ['452', 'air france']],
+                        chips: ['Cleared for takeoff', 'Runway 27 Left', 'Air France 452'],
+                        atcConfirmSpeech: 'Air France fower fife two, airborne time four two, contact Departure one two fower decimal tree fife, bon vol !',
+                        atcConfirmText: 'Air France 452, contact Departure 124.350, bon vol !'
+                    }
+                ]
+            },
+            {
+                id: 'lfbo_ils_goaround',
+                title: 'Approche ILS & Remise de gaz — Toulouse-Blagnac (LFBO)',
+                callsign: 'Easy 829 Papa',
+                callsignSpeech: 'Easy ait two niner Papa',
+                aircraft: 'Airbus A321 • Arrivée LFBO Piste 14 Droite',
+                badge: 'Approche & Go-Around',
+                steps: [
+                    {
+                        freq: '129.300 MHz (Toulouse Approche)',
+                        speaker: 'ATC',
+                        speakerName: 'Toulouse Approach',
+                        atcText: 'Easy 829 Papa, descend to altitude 3000 feet on QNH 1013, turn left heading 180.',
+                        atcSpeech: 'Easy ait two niner Papa, descend to altitude tree thousand feet on QNH one zero one tree, turn left heading one ait zero.',
+                        objective: 'Collationne l’altitude (3000 feet), le QNH (1013) et le cap (180).',
+                        requiredKeywords: [['3000', 'tree thousand'], ['1013', 'one zero one tree'], ['180', 'one ait zero']],
+                        chips: ['Descend 3000 feet', 'QNH 1013', 'Heading 180', 'Easy 829 Papa'],
+                        atcConfirmSpeech: 'Easy ait two niner Papa, read back correct.',
+                        atcConfirmText: 'Easy 829 Papa, read back correct.'
+                    },
+                    {
+                        freq: '129.300 MHz (Toulouse Approche)',
+                        speaker: 'ATC',
+                        speakerName: 'Toulouse Approach',
+                        atcText: 'Easy 829 Papa, turn right heading 115, cleared ILS Zulu approach Runway 14 Right, report established.',
+                        atcSpeech: 'Easy ait two niner Papa, turn right heading one one fife, cleared ILS Zulu approach Runway one fower Right, report established.',
+                        objective: 'Collationne le cap (115), l’approche (ILS Zulu) et la piste (14 Right).',
+                        requiredKeywords: [['115', 'one one fife'], ['zulu', 'ils'], ['14', 'one fower']],
+                        chips: ['Heading 115', 'ILS Zulu Runway 14 Right', 'Easy 829 Papa'],
+                        atcConfirmSpeech: 'Easy ait two niner Papa, contact Tower one one ait decimal one.',
+                        atcConfirmText: 'Easy 829 Papa, contact Tower 118.100.'
+                    },
+                    {
+                        freq: '118.100 MHz (Toulouse Tour)',
+                        speaker: 'ATC',
+                        speakerName: 'Toulouse Tower',
+                        atcText: 'Easy 829 Papa, windshear reported on short final, go around, I say again, go around, climb altitude 3000 feet!',
+                        atcSpeech: 'Easy ait two niner Papa, windshear reported on short final, go around, I say again, go around, climb altitude tree thousand feet!',
+                        objective: 'Annonce immédiatement la remise de gaz (Going around) et la montée vers 3000 pieds.',
+                        requiredKeywords: [['go around', 'going around', 'remise'], ['3000', 'tree thousand']],
+                        chips: ['Going around', 'Climbing 3000 feet', 'Easy 829 Papa'],
+                        atcConfirmSpeech: 'Easy ait two niner Papa, roger, turn left heading 320 for second approach.',
+                        atcConfirmText: 'Easy 829 Papa, roger, turn left heading 320 for second approach.'
+                    },
+                    {
+                        freq: '118.100 MHz (Toulouse Tour)',
+                        speaker: 'ATC',
+                        speakerName: 'Toulouse Tower',
+                        atcText: 'Easy 829 Papa, wind 150 degrees 10 knots, cleared to land Runway 14 Right.',
+                        atcSpeech: 'Easy ait two niner Papa, wind one fife zero degrees one zero knots, cleared to land Runway one fower Right.',
+                        objective: 'Collationne l’autorisation d’atterrissage (cleared to land), la piste 14 Right et ton indicatif.',
+                        requiredKeywords: [['land', 'atterrissage'], ['14', 'one fower'], ['829', 'easy']],
+                        chips: ['Cleared to land', 'Runway 14 Right', 'Easy 829 Papa'],
+                        atcConfirmSpeech: 'Easy ait two niner Papa, vacate left via Bravo fower, welcome to Toulouse!',
+                        atcConfirmText: 'Easy 829 Papa, vacate left via Bravo 4, welcome to Toulouse!'
+                    }
+                ]
+            },
+            {
+                id: 'lfci_auto_info',
+                title: 'Intégration & Trafic — Aérodrome d’Albi (LFCI)',
+                callsign: 'Foxtrot Golf India X-ray Bravo',
+                callsignSpeech: 'Foxtrot Golf India X-ray Bravo',
+                aircraft: 'Robin DR400 • Tour de piste Piste 27 (Albi)',
+                badge: 'VFR & Coordination Pilotes',
+                steps: [
+                    {
+                        freq: '118.950 MHz (Albi Auto-info)',
+                        speaker: 'OTHER_PILOT',
+                        speakerName: 'F-HBLQ (Autre Pilote en circuit)',
+                        atcText: 'Albi trafic, Foxtrot Hotel Bravo Lima Quebec, en vent arrière main gauche piste 27 pour un toucher.',
+                        atcSpeech: 'Albi trafic, Foxtrot Hotel Bravo Lima Quebec, en vent arrière main gauche piste deux sept pour un toucher.',
+                        objective: 'Annonce ton indicatif (F-GIXB), ta position en verticale terrain à 2000 pieds et ton intégration piste 27.',
+                        requiredKeywords: [['gixb', 'india x-ray bravo', 'golf india'], ['2000', 'verticale'], ['27', 'deux sept']],
+                        chips: ['Albi trafic', 'F-GIXB', 'Verticale 2000 pieds', 'Intégration piste 27'],
+                        atcConfirmSpeech: 'Foxtrot Golf India X-ray Bravo, reçu de Foxtrot Hotel Bravo Lima Quebec, je suis en étape de base piste 27.',
+                        atcConfirmText: 'F-GIXB, reçu de F-HBLQ, je suis en étape de base piste 27.'
+                    },
+                    {
+                        freq: '118.950 MHz (Albi Auto-info)',
+                        speaker: 'OTHER_PILOT',
+                        speakerName: 'F-HBLQ (Autre Pilote)',
+                        atcText: 'Albi trafic, Foxtrot Hotel Bravo Lima Quebec, en finale piste 27 pour un complet, visuel sur le trafic en vent arrière.',
+                        atcSpeech: 'Albi trafic, Foxtrot Hotel Bravo Lima Quebec, en finale piste deux sept pour un complet.',
+                        objective: 'Collationne que tu as le visuel sur F-HBLQ en finale et que tu te reportes numéro 2 en vent arrière piste 27.',
+                        requiredKeywords: [['gixb', 'india x-ray bravo'], ['numéro 2', 'numero 2', 'visuel', 'vent arrière', 'vent arriere']],
+                        chips: ['F-GIXB', 'Visuel sur F-HBLQ', 'Numéro 2 vent arrière piste 27'],
+                        atcConfirmSpeech: 'Albi trafic, Foxtrot Hotel Bravo Lima Quebec, piste 27 dégagée via Charlie.',
+                        atcConfirmText: 'Albi trafic, F-HBLQ, piste 27 dégagée via Charlie.'
+                    },
+                    {
+                        freq: '118.950 MHz (Albi Auto-info)',
+                        speaker: 'OTHER_PILOT',
+                        speakerName: 'F-HBLQ (Au roulage)',
+                        atcText: 'La piste 27 est libre pour vous, Foxtrot Golf India X-ray Bravo.',
+                        atcSpeech: 'La piste deux sept est libre pour vous, Foxtrot Golf India X-ray Bravo.',
+                        objective: 'Annonce que tu es en finale piste 27 pour un atterrissage complet avec ton indicatif F-GIXB.',
+                        requiredKeywords: [['gixb', 'india x-ray bravo'], ['finale'], ['27', 'deux sept']],
+                        chips: ['Albi trafic', 'F-GIXB', 'En finale piste 27', 'Complet'],
+                        atcConfirmSpeech: 'Bien reçu Foxtrot Golf India X-ray Bravo, bon atterrissage à Albi !',
+                        atcConfirmText: 'Bien reçu F-GIXB, bon atterrissage à Albi !'
+                    }
+                ]
+            },
+            {
+                id: 'panpan_diversion',
+                title: 'Urgence Médicale PAN-PAN & Déroutement — Marseille Contrôle',
+                callsign: 'Lufthansa 94 Kilo',
+                callsignSpeech: 'Lufthansa niner fower Kilo',
+                aircraft: 'Boeing 737-800 • FL350 ➔ Déroutement Lyon (LFLL)',
+                badge: 'Urgence & Déroutement',
+                steps: [
+                    {
+                        freq: '132.850 MHz (Marseille Contrôle)',
+                        speaker: 'ATC',
+                        speakerName: 'Marseille Control',
+                        atcText: 'Lufthansa 94 Kilo, Marseille Control, go ahead with your message.',
+                        atcSpeech: 'Lufthansa niner fower Kilo, Marseille Control, go ahead with your message.',
+                        objective: 'Transmets un message d’urgence PAN PAN avec ton indicatif (Lufthansa 94 Kilo), urgence médicale et demande de déroutement vers Lyon.',
+                        requiredKeywords: [['pan pan', 'pan-pan'], ['94', 'lufthansa', 'kilo'], ['medical', 'médical', 'lyon', 'divert', 'déroutement']],
+                        chips: ['PAN PAN, PAN PAN, PAN PAN', 'Lufthansa 94 Kilo', 'Medical emergency', 'Request diversion to Lyon'],
+                        atcConfirmSpeech: 'Lufthansa niner fower Kilo, roger your PAN PAN, cleared direct Lyon, descend Flight Level 180, Squawk 7700 if required.',
+                        atcConfirmText: 'Lufthansa 94 Kilo, roger your PAN PAN, cleared direct Lyon, descend FL180.'
+                    },
+                    {
+                        freq: '132.850 MHz (Marseille Contrôle)',
+                        speaker: 'ATC',
+                        speakerName: 'Marseille Control',
+                        atcText: 'Lufthansa 94 Kilo, descend Flight Level 180, report souls on board and fuel remaining.',
+                        atcSpeech: 'Lufthansa niner fower Kilo, descend Flight Level one ait zero, report souls on board and fuel remaining.',
+                        objective: 'Collationne la descente vers FL180 et indique les personnes à bord (ex: 165 souls) et l’autonomie (ex: 2 hours fuel).',
+                        requiredKeywords: [['180', 'one ait zero'], ['soul', 'personne', 'pax', '165', 'fuel', 'hour', 'heure']],
+                        chips: ['Descending FL180', '165 souls on board', '2 hours fuel remaining', 'Lufthansa 94 Kilo'],
+                        atcConfirmSpeech: 'Lufthansa niner fower Kilo, copied, medical team standing by at Lyon, contact Lyon Approach one two fower decimal tree fife.',
+                        atcConfirmText: 'Lufthansa 94 Kilo, medical team standing by at Lyon, contact Lyon Approach 124.350.'
+                    },
+                    {
+                        freq: '124.350 MHz (Lyon Approche)',
+                        speaker: 'ATC',
+                        speakerName: 'Lyon Approach',
+                        atcText: 'Lufthansa 94 Kilo, priority landing approved, cleared ILS approach Runway 35 Left, QNH 1018.',
+                        atcSpeech: 'Lufthansa niner fower Kilo, priority landing approved, cleared ILS approach Runway tree fife Left, QNH one zero one ait.',
+                        objective: 'Collationne l’approche ILS piste 35 Left, le QNH 1018 et ton indicatif.',
+                        requiredKeywords: [['35', 'tree fife'], ['1018', 'one zero one ait'], ['94', 'lufthansa']],
+                        chips: ['Cleared ILS Runway 35 Left', 'QNH 1018', 'Lufthansa 94 Kilo'],
+                        atcConfirmSpeech: 'Lufthansa niner fower Kilo, read back correct, cleared to land Runway tree fife Left, wind calm.',
+                        atcConfirmText: 'Lufthansa 94 Kilo, cleared to land Runway 35 Left, ambulance ready on apron.'
+                    }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           4. MOTEUR AUDIO WEB AUDIO (EFFETS COCKPIT) & SYNTHÈSE VOCALE VHF
+           ========================================================================== */
+        let soundEnabled = true;
+        let vhfFilterEnabled = true;
+        let audioCtx = null;
+        let activeNoiseNode = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freqs, durations, type = 'sine', volume = 0.13) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                let t = ctx.currentTime;
+                freqs.forEach((f, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(f, t);
+                    gain.gain.setValueAtTime(volume, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + durations[idx]);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + durations[idx]);
+                    t += durations[idx] * 0.85;
+                });
+            } catch (e) {}
+        }
+
+        function sfxCorrect() { playTone([523.25, 659.25, 783.99], [0.09, 0.09, 0.2], 'triangle', 0.15); }
+        function sfxWrong() { playTone([210, 165], [0.13, 0.22], 'sawtooth', 0.11); }
+        function sfxClick() { playTone([480], [0.04], 'sine', 0.07); }
+        function sfxFanfare() { playTone([523.25, 659.25, 783.99, 1046.5], [0.11, 0.11, 0.11, 0.32], 'triangle', 0.16); }
+
+        // Effet "Squelch / Roger Beep" VHF réaliste + léger souffle bande passante radio
+        function playVhfSquelch(isStart = true) {
+            if (!soundEnabled || !vhfFilterEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(isStart ? 1350 : 980, ctx.currentTime);
+                gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.05);
+            } catch (e) {}
+        }
+
+        function startVhfStaticNoise() {
+            stopVhfStaticNoise();
+            if (!soundEnabled || !vhfFilterEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                const bufferSize = ctx.sampleRate * 2;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.018;
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                noise.loop = true;
+
+                // Filtre passe-bande aéronautique (300 Hz - 3000 Hz)
+                const bandpass = ctx.createBiquadFilter();
+                bandpass.type = 'bandpass';
+                bandpass.frequency.value = 1450;
+                bandpass.Q.value = 1.1;
+
+                noise.connect(bandpass);
+                bandpass.connect(ctx.destination);
+                noise.start();
+                activeNoiseNode = noise;
+            } catch (e) {}
+        }
+
+        function stopVhfStaticNoise() {
+            if (activeNoiseNode) {
+                try { activeNoiseNode.stop(); } catch (e) {}
+                activeNoiseNode = null;
+            }
+        }
+
+        // Lecture vocale aéronautique via Web Speech API
+        function speakRadioTransmission(textToSpeak, rate = 1.0, waveElementId = null, lang = 'en-US') {
+            if (!soundEnabled) return;
+            if (!('speechSynthesis' in window)) return;
+
+            window.speechSynthesis.cancel();
+            stopVhfStaticNoise();
+
+            const utter = new SpeechSynthesisUtterance(textToSpeak);
+            const voices = window.speechSynthesis.getVoices();
+            const preferredVoice = voices.find(v => v.lang.startsWith(lang.slice(0, 2)) && (v.name.includes('Daniel') || v.name.includes('Google') || v.name.includes('Natural')))
+                || voices.find(v => v.lang.startsWith(lang.slice(0, 2)));
+            if (preferredVoice) utter.voice = preferredVoice;
+
+            utter.lang = lang;
+            utter.rate = rate;
+            utter.pitch = vhfFilterEnabled ? 1.06 : 1.0;
+
+            const waveEl = waveElementId ? document.getElementById(waveElementId) : null;
+
+            utter.onstart = () => {
+                playVhfSquelch(true);
+                startVhfStaticNoise();
+                if (waveEl) waveEl.classList.remove('wave-paused');
+            };
+            utter.onend = () => {
+                stopVhfStaticNoise();
+                playVhfSquelch(false);
+                if (waveEl) waveEl.classList.add('wave-paused');
+            };
+            utter.onerror = () => {
+                stopVhfStaticNoise();
+                if (waveEl) waveEl.classList.add('wave-paused');
+            };
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            if (!soundEnabled && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                stopVhfStaticNoise();
+            }
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) sfxClick();
+        }
+
+        function syncVhfToggle(checked) {
+            vhfFilterEnabled = checked;
+            const t1 = document.getElementById('vhf-filter-toggle-1');
+            const t2 = document.getElementById('vhf-filter-toggle-2');
+            if (t1) t1.checked = checked;
+            if (t2) t2.checked = checked;
+            sfxClick();
+        }
+
+        /* ==========================================================================
+           5. PERSISTANCE LOCALSTORAGE (SÉANCES COMPLÉTÉES, XP, GRADE PILOTE)
+           ========================================================================== */
+        const STORAGE_KEY = 'otan_lingo_atc_profile_v1';
+
+        function loadProfile() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        completedSessions: parsed.completedSessions || 0,
+                        totalXp: parsed.totalXp || 0,
+                        missionsCompleted: parsed.missionsCompleted || 0,
+                        letterMastery: parsed.letterMastery || {}
+                    };
+                }
+            } catch (e) {}
+            return { completedSessions: 0, totalXp: 0, missionsCompleted: 0, letterMastery: {} };
+        }
+
+        function saveProfile(profile) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+            } catch (e) {}
+        }
+
+        function getPilotRank(sessions, xp) {
+            if (sessions >= 30 || xp >= 45000) return { icon: '👨‍✈️', title: 'Commandant Instructeur TRI' };
+            if (sessions >= 20 || xp >= 28000) return { icon: '🛫', title: 'Pilote de Ligne ATPL' };
+            if (sessions >= 10 || xp >= 12000) return { icon: '✈️', title: 'Pilote Commercial CPL' };
+            if (sessions >= 3 || xp >= 3000) return { icon: '🛩️', title: 'Pilote Privé PPL' };
+            return { icon: '🎓', title: 'Élève-Pilote BIA' };
+        }
+
+        function renderHomeDashboard() {
+            const profile = loadProfile();
+            const rank = getPilotRank(profile.completedSessions, profile.totalXp);
+
+            document.getElementById('header-rank-sub').textContent = rank.title;
+            document.getElementById('home-rank-icon').textContent = rank.icon;
+            document.getElementById('home-rank-name').textContent = rank.title;
+            document.getElementById('home-total-stats').textContent = `${profile.totalXp.toLocaleString('fr-FR')} XP cumulés`;
+            document.getElementById('total-sessions-count').textContent = profile.completedSessions;
+
+            // Progression dans le cycle actuel de 10 séances
+            const inCycle = profile.completedSessions % 10;
+            const justReachedMilestone = (profile.completedSessions > 0 && inCycle === 0);
+            const displayCount = justReachedMilestone ? 10 : inCycle;
+
+            document.getElementById('cycle-counter-text').textContent = `${displayCount} / 10`;
+
+            const segContainer = document.getElementById('cycle-segments');
+            segContainer.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const div = document.createElement('div');
+                const filled = i <= displayCount;
+                div.className = `h-2.5 rounded-full transition-all ${filled ? (i === 10 ? 'bg-[#CE82FF]' : 'bg-[#58CC02]') : 'bg-slate-700'}`;
+                segContainer.appendChild(div);
+            }
+
+            const btnMission = document.getElementById('btn-launch-mission-home');
+            if (justReachedMilestone) {
+                document.getElementById('cycle-subtitle').textContent = '🎉 Palier atteint ! Ta Mission Radio Pilote–ATC est prête !';
+                btnMission.innerHTML = '🎉 Lancer ma Mission Radio débloquée !';
+            } else {
+                const remaining = 10 - inCycle;
+                document.getElementById('cycle-subtitle').textContent = `Encore ${remaining} séance${remaining > 1 ? 's' : ''} avant le déblocage automatique (ou essaie librement ci-contre)`;
+                btnMission.innerHTML = '🎙️ Tester une Mission Radio maintenant';
+            }
+        }
+
+        /* ==========================================================================
+           6. GÉNÉRATION DES 25 QUESTIONS (50% VISUEL / 50% AUDIO VHF)
+           ========================================================================== */
+        let state = {
+            phase: 'HOME',
+            part1Questions: [],
+            part2Questions: [],
+            currentIndex: 0,
+            selectedOptionIndex: null,
+            awaitingNext: false,
+            p2AttemptsUsed: 0,
+            xp: 0,
+            streak: 0,
+            bestStreak: 0,
+            history: []
+        };
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function pickRandom(arr, n) { return shuffle(arr).slice(0, n); }
+
+        // Génère 10 questions pour la Partie 1 : 5 visuelles + 5 sonores VHF
+        function generatePart1Questions() {
+            const qs = [];
+            const audioSample = pickRandom(AVIATION_AUDIO_BANK, 5);
+
+            // 5 Questions Sonores ATC (QCM)
+            audioSample.forEach(item => {
+                const options = shuffle([item.transcript, ...item.distractors]);
+                qs.push({
+                    isAudio: true,
+                    category: `Audio ATC • ${item.category}`,
+                    prompt: 'Écoute la transmission radio VHF et sélectionne la bonne lecture :',
+                    speechText: item.speech,
+                    transcript: item.transcript,
+                    options,
+                    correctIndex: options.indexOf(item.transcript),
+                    correctText: item.transcript,
+                    explanation: item.explain
+                });
+            });
+
+            // 5 Questions Visuelles OTAN / ATC (QCM)
+            // 2 pièges orthographiques OACI
+            const traps = pickRandom(NATO_ALPHABET.filter(x => x.trap), 2);
+            const customDistractors = {
+                'A': ['Alpha', 'Alfah', 'Alpa'],
+                'J': ['Juliet', 'Juliette', 'Julliet'],
+                'Q': ['Québec', 'Quebek', 'Kébec'],
+                'X': ['Xray', 'Ex-ray', 'X-rey'],
+                'W': ['Whisky', 'Wiskey', 'Whiskee'],
+                'E': ['Écho', 'Ecko', 'Ekko'],
+                'F': ['Fox-trot', 'Foxtrott', 'Fokstrot'],
+                'S': ['Siera', 'Siéra', 'Cierra'],
+                'U': ['Uniforme', 'Youniform', 'Unifform'],
+                'Y': ['Yanky', 'Yankie', 'Yanké'],
+                'Z': ['Zoulou', 'Zulou', 'Zullu']
+            };
+            traps.forEach(t => {
+                const opts = shuffle([t.word, ...(customDistractors[t.letter] || ['Alpha', 'Bravo', 'Delta'])]);
+                qs.push({
+                    isAudio: false,
+                    category: 'Orthographe Officielle OACI',
+                    prompt: `Quelle est l'orthographe internationale exacte pour la lettre « ${t.letter} » ?`,
+                    highlight: t.letter,
+                    options: opts,
+                    correctIndex: opts.indexOf(t.word),
+                    correctText: t.word,
+                    explanation: `${t.letter} = ${t.word}. ${t.hint}`
+                });
+            });
+
+            // 2 décodages d'indicatifs radio 3 lettres
+            for (let i = 0; i < 2; i++) {
+                const trio = pickRandom(NATO_ALPHABET, 3);
+                const code = trio.map(x => x.letter).join('');
+                const phrase = trio.map(x => x.word).join(' - ');
+                const dist = new Set();
+                while (dist.size < 3) {
+                    const fake = pickRandom(NATO_ALPHABET, 3).map(x => x.letter).join('');
+                    if (fake !== code) dist.add(fake);
+                }
+                const opts = shuffle([code, ...dist]);
+                qs.push({
+                    isAudio: false,
+                    category: 'Décodage Indicatif',
+                    prompt: 'À quelle séquence de 3 lettres correspond cette épellation radio ?',
+                    highlight: phrase,
+                    options: opts,
+                    correctIndex: opts.indexOf(code),
+                    correctText: code,
+                    explanation: `${phrase} → ${code}.`
+                });
+            }
+
+            // 1 question chiffre OACI
+            const numItem = pickRandom(ICAO_NUMBERS.filter(n => ['3', '4', '5', '9'].includes(n.digit)), 1)[0];
+            const numOpts = shuffle([numItem.word, ...pickRandom(['Three', 'Five', 'Nine', 'Four', 'Niner', 'Fife', 'Tree'].filter(w => w !== numItem.word), 3)]);
+            qs.push({
+                isAudio: false,
+                category: 'Chiffres OACI',
+                prompt: `Comment prononce-t-on et écrit-on officiellement le chiffre « ${numItem.digit} » en radiotéléphonie OACI ?`,
+                highlight: numItem.digit,
+                options: numOpts,
+                correctIndex: numOpts.indexOf(numItem.word),
+                correctText: numItem.word,
+                explanation: `Le chiffre ${numItem.digit} se prononce « ${numItem.pron} » pour éviter toute confusion sur les fréquences HF/VHF.`
+            });
+
+            return shuffle(qs);
+        }
+
+        // Génère 15 questions pour la Partie 2 : 8 écritures OTAN visuelles + 7 transcriptions audio VHF
+        function generatePart2Questions() {
+            const qs = [];
+
+            // 8 Lettres OTAN à écrire de mémoire (priorité aux pièges OACI)
+            const priority = pickRandom(['A', 'J', 'Q', 'X', 'W', 'E', 'F', 'S', 'U', 'Y', 'Z'], 5);
+            const others = pickRandom(NATO_ALPHABET.map(x => x.letter).filter(l => !priority.includes(l)), 3);
+            shuffle([...priority, ...others]).forEach(letter => {
+                const item = NATO_MAP[letter];
+                qs.push({
+                    isAudio: false,
+                    kind: 'LETTER_WRITE',
+                    category: 'Écriture Alphabet OTAN',
+                    instruction: 'Écris le mot-code OTAN officiel pour la lettre :',
+                    visualPrompt: item.letter,
+                    expected: item.word,
+                    acceptableAnswers: [item.word],
+                    formatHint: 'Orthographe internationale OACI (ex: Alfa, Juliett, X-ray...)',
+                    explain: `${item.letter} = ${item.word} (${item.pron}). ${item.hint}`,
+                    letterRef: item.letter
+                });
+            });
+
+            // 7 Questions Sonores VHF à transcrire (Immatriculations, Squawks, QNH, Fréquences, FL)
+            const audioPool = shuffle(AVIATION_AUDIO_BANK.filter(item =>
+                ['CALLSIGN', 'FREQ_SQUAWK', 'NAV'].includes(item.type) &&
+                /^(F-[A-Z]{4}|[A-Z]{2}-[A-Z]{3}|[A-Z]{3}\d{3}|\d{4}|\d{3}\.\d{1,2}|FL\d{3}|HDG\d{3})$/.test(item.answerCode)
+            ));
+
+            audioPool.slice(0, 7).forEach(item => {
+                let instr = 'Écoute la radio et écris le code exact entendu :';
+                let hint = 'Format attendu : ';
+                if (item.answerCode.includes('-')) {
+                    instr = 'Écoute l’immatriculation épelée en OTAN et écris-la (avec tiret) :';
+                    hint += 'ex: F-GIXB';
+                } else if (item.answerCode.startsWith('FL')) {
+                    instr = 'Écoute le niveau de vol et écris-le (ex: FL350) :';
+                    hint += 'ex: FL350';
+                } else if (item.answerCode.startsWith('HDG')) {
+                    instr = 'Écoute le cap magnétique (3 chiffres, ex: 270) :';
+                    hint += '3 chiffres (ex: 270)';
+                } else if (item.answerCode.includes('.')) {
+                    instr = 'Écoute la fréquence VHF et écris-la (ex: 118.7) :';
+                    hint += 'ex: 128.15';
+                } else if (/^\d{4}$/.test(item.answerCode) && item.category.includes('Transpondeur')) {
+                    instr = 'Écoute le code transpondeur Squawk (4 chiffres) :';
+                    hint += '4 chiffres (ex: 4321)';
+                } else if (item.category.includes('Calage')) {
+                    instr = 'Écoute le calage altimétrique QNH (en hPa) :';
+                    hint += 'ex: 1024 ou 998';
+                } else {
+                    instr = 'Écoute l’indicatif compagnie et écris son code OACI (ex: AFR452) :';
+                    hint += 'ex: AFR452, BAW118';
+                }
+
+                const cleanTarget = item.answerCode.replace(/^HDG/, '');
+                const alts = [cleanTarget];
+                if (cleanTarget.startsWith('FL')) alts.push(cleanTarget.replace('FL', ''));
+                if (cleanTarget.includes('-')) alts.push(cleanTarget.replace('-', ''));
+
+                qs.push({
+                    isAudio: true,
+                    kind: 'AUDIO_TRANSCRIBE',
+                    category: `Décodage Radio • ${item.category}`,
+                    instruction: instr,
+                    speechText: item.speech,
+                    transcript: item.transcript,
+                    expected: cleanTarget,
+                    acceptableAnswers: alts,
+                    formatHint: hint,
+                    explain: `${item.transcript} → ${cleanTarget}. ${item.explain}`
+                });
+            });
+
+            return shuffle(qs);
+        }
+
+        function playCurrentQuestionAudio(rate = 1.0) {
+            if (state.phase === 'PART1') {
+                const q = state.part1Questions[state.currentIndex];
+                if (q && q.isAudio) speakRadioTransmission(q.speechText, rate, 'p1-wave', 'en-US');
+            } else if (state.phase === 'PART2') {
+                const q = state.part2Questions[state.currentIndex];
+                if (q && q.isAudio) speakRadioTransmission(q.speechText, rate, 'p2-wave', 'en-US');
+            }
+        }
+
+        /* ==========================================================================
+           7. NAVIGATION & DÉROULEMENT DES 2 PARTIES
+           ========================================================================== */
+        function showScreen(screenId) {
+            ['screen-home', 'screen-part1', 'screen-transition', 'screen-part2', 'screen-results', 'screen-mission'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            const isCourseActive = (screenId === 'screen-part1' || screenId === 'screen-part2');
+            const isMissionActive = (screenId === 'screen-mission');
+
+            document.getElementById('btn-quit').classList.toggle('hidden', !isCourseActive && !isMissionActive);
+            document.getElementById('header-brand').classList.toggle('hidden', isCourseActive || isMissionActive);
+            document.getElementById('progress-container').classList.toggle('hidden', !isCourseActive && !isMissionActive);
+            document.getElementById('action-footer').classList.toggle('hidden', !isCourseActive);
+        }
+
+        function updateTopStats() {
+            document.getElementById('streak-display').textContent = state.streak;
+            document.getElementById('xp-display').textContent = `${state.xp} XP`;
+
+            let completed = 0;
+            if (state.phase === 'PART1') {
+                completed = state.currentIndex + (state.awaitingNext ? 1 : 0);
+                document.getElementById('phase-label').textContent = 'PARTIE 1 • QCM & RADIO VHF';
+                document.getElementById('question-counter').textContent = `${state.currentIndex + 1} / 25`;
+            } else if (state.phase === 'PART2') {
+                completed = 10 + state.currentIndex + (state.awaitingNext ? 1 : 0);
+                document.getElementById('phase-label').textContent = 'PARTIE 2 • ÉCRITURE & VHF';
+                document.getElementById('question-counter').textContent = `${10 + state.currentIndex + 1} / 25`;
+            }
+            const pct = Math.max(4, Math.round((completed / 25) * 100));
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function resetFooter() {
+            const footer = document.getElementById('action-footer');
+            footer.className = 'sticky bottom-0 z-30 border-t-2 border-slate-200 bg-white transition-colors duration-200';
+            document.getElementById('feedback-content').classList.add('hidden');
+            document.getElementById('footer-spacer').classList.remove('hidden');
+
+            const btn = document.getElementById('btn-submit-action');
+            btn.textContent = 'Vérifier';
+            btn.className = 'duo-btn duo-btn-green w-full sm:w-auto px-9 py-3.5 rounded-2xl text-sm sm:text-base';
+            btn.disabled = true;
+        }
+
+        function showFooterFeedback(isSuccess, title, desc) {
+            const footer = document.getElementById('action-footer');
+            const icon = document.getElementById('feedback-icon');
+            const btn = document.getElementById('btn-submit-action');
+
+            document.getElementById('footer-spacer').classList.add('hidden');
+            document.getElementById('feedback-content').classList.remove('hidden');
+
+            if (isSuccess) {
+                footer.className = 'sticky bottom-0 z-30 border-t-2 border-[#A5ED6E] bg-[#D7FFB8] text-[#46A302] transition-colors duration-200';
+                icon.textContent = '✓';
+                icon.className = 'w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black bg-white text-[#58CC02] shadow-xs';
+                btn.className = 'duo-btn duo-btn-green w-full sm:w-auto px-9 py-3.5 rounded-2xl text-sm sm:text-base';
+            } else {
+                footer.className = 'sticky bottom-0 z-30 border-t-2 border-[#FFB2B2] bg-[#FFDFE0] text-[#EA2B2B] transition-colors duration-200';
+                icon.textContent = '✕';
+                icon.className = 'w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black bg-white text-[#FF4B4B] shadow-xs';
+                btn.className = 'duo-btn duo-btn-red w-full sm:w-auto px-9 py-3.5 rounded-2xl text-sm sm:text-base';
+            }
+
+            document.getElementById('feedback-title').textContent = title;
+            document.getElementById('feedback-desc').textContent = desc;
+            btn.textContent = 'Continuer';
+            btn.disabled = false;
+        }
+
+        function startSession() {
+            sfxClick();
+            state = {
+                phase: 'PART1',
+                part1Questions: generatePart1Questions(),
+                part2Questions: generatePart2Questions(),
+                currentIndex: 0,
+                selectedOptionIndex: null,
+                awaitingNext: false,
+                p2AttemptsUsed: 0,
+                xp: 0,
+                streak: 0,
+                bestStreak: 0,
+                history: []
+            };
+            showScreen('screen-part1');
+            renderPart1Question();
+        }
+
+        function renderPart1Question() {
+            state.selectedOptionIndex = null;
+            state.awaitingNext = false;
+            resetFooter();
+            updateTopStats();
+
+            const q = state.part1Questions[state.currentIndex];
+            document.getElementById('p1-category').textContent = q.category;
+            document.getElementById('p1-question').textContent = q.prompt;
+
+            const modeBadge = document.getElementById('p1-mode-badge');
+            const audioBox = document.getElementById('p1-audio-box');
+            const promptBox = document.getElementById('p1-prompt-box');
+            const transcriptReveal = document.getElementById('p1-transcript-reveal');
+
+            transcriptReveal.classList.add('hidden');
+            transcriptReveal.textContent = '';
+
+            if (q.isAudio) {
+                modeBadge.textContent = '📡 TRANSMISSION VHF';
+                modeBadge.className = 'bg-slate-800 text-[#1CB0F6] font-radio text-[11px] font-bold px-2.5 py-1 rounded-lg';
+                audioBox.classList.remove('hidden');
+                promptBox.classList.add('hidden');
+                setTimeout(() => playCurrentQuestionAudio(1.0), 250);
+            } else {
+                modeBadge.textContent = '🔤 VISUEL OACI';
+                modeBadge.className = 'bg-slate-200 text-slate-700 font-radio text-[11px] font-bold px-2.5 py-1 rounded-lg';
+                audioBox.classList.add('hidden');
+                promptBox.classList.remove('hidden');
+                document.getElementById('p1-prompt-highlight').textContent = q.highlight;
+            }
+
+            const optionsContainer = document.getElementById('p1-options');
+            optionsContainer.innerHTML = '';
+            q.options.forEach((optText, idx) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'option-card rounded-2xl p-3.5 sm:p-4 text-left flex items-center gap-3 font-extrabold text-sm sm:text-base text-slate-700';
+                card.innerHTML = `
+                    <span class="w-7 h-7 rounded-xl border-2 border-slate-200 flex-shrink-0 flex items-center justify-center text-xs font-black text-slate-400">
+                        ${idx + 1}
+                    </span>
+                    <span class="flex-1">${escapeHtml(optText)}</span>
+                `;
+                card.onclick = () => selectPart1Option(idx);
+                optionsContainer.appendChild(card);
+            });
+        }
+
+        function selectPart1Option(idx) {
+            if (state.awaitingNext) return;
+            sfxClick();
+            state.selectedOptionIndex = idx;
+            document.querySelectorAll('#p1-options .option-card').forEach((card, i) => {
+                card.classList.toggle('selected', i === idx);
+            });
+            document.getElementById('btn-submit-action').disabled = false;
+        }
+
+        function validatePart1Answer() {
+            const q = state.part1Questions[state.currentIndex];
+            const chosenIdx = state.selectedOptionIndex;
+            if (chosenIdx === null) return;
+
+            state.awaitingNext = true;
+            const isCorrect = (chosenIdx === q.correctIndex);
+
+            if (q.isAudio) {
+                const tr = document.getElementById('p1-transcript-reveal');
+                tr.classList.remove('hidden');
+                tr.textContent = `📻 Message ATC : « ${q.speechText} »`;
+            }
+
+            document.querySelectorAll('#p1-options .option-card').forEach((card, i) => {
+                card.classList.add('locked');
+                if (i === q.correctIndex) {
+                    card.classList.remove('selected');
+                    card.classList.add('correct');
+                } else if (i === chosenIdx && !isCorrect) {
+                    card.classList.remove('selected');
+                    card.classList.add('wrong', 'animate-shake');
+                }
+            });
+
+            let earnedXp = 0;
+            if (isCorrect) {
+                state.streak++;
+                if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+                earnedXp = 100 + Math.min(state.streak * 10, 50);
+                state.xp += earnedXp;
+                sfxCorrect();
+                showFooterFeedback(true, `Bien reçu ! +${earnedXp} XP`, q.explanation);
+            } else {
+                state.streak = 0;
+                sfxWrong();
+                showFooterFeedback(false, `Réponse attendue : ${q.correctText}`, q.explanation);
+            }
+
+            state.history.push({
+                num: state.currentIndex + 1,
+                typeLabel: q.isAudio ? '📻 QCM Audio' : '🔤 QCM Visuel',
+                questionLabel: q.isAudio ? q.transcript : (q.highlight || q.prompt),
+                userAnswer: q.options[chosenIdx],
+                expected: q.correctText,
+                attempts: 1,
+                success: isCorrect,
+                firstTry: isCorrect,
+                xp: earnedXp
+            });
+            updateTopStats();
+        }
+
+        function showTransitionScreen() {
+            state.phase = 'TRANSITION';
+            const p1Logs = state.history.filter(h => h.num <= 10);
+            const p1Correct = p1Logs.filter(h => h.success).length;
+            const p1Xp = p1Logs.reduce((acc, h) => acc + h.xp, 0);
+
+            document.getElementById('trans-score').textContent = `${p1Correct} / 10`;
+            document.getElementById('trans-accuracy').textContent = `${p1Correct * 10}%`;
+            document.getElementById('trans-xp').textContent = `+${p1Xp} XP`;
+            sfxFanfare();
+            showScreen('screen-transition');
+        }
+
+        function startPart2() {
+            sfxClick();
+            state.phase = 'PART2';
+            state.currentIndex = 0;
+            showScreen('screen-part2');
+            renderPart2Question();
+        }
+
+        function renderPart2Question() {
+            state.awaitingNext = false;
+            state.p2AttemptsUsed = 0;
+            resetFooter();
+            updateTopStats();
+
+            const q = state.part2Questions[state.currentIndex];
+            document.getElementById('p2-category-label').textContent = q.category;
+            document.getElementById('p2-instruction').textContent = q.instruction;
+            document.getElementById('p2-format-hint').textContent = q.formatHint;
+            document.getElementById('p2-hearts').textContent = '❤️❤️❤️';
+            document.getElementById('p2-potential-xp').textContent = '150 XP';
+
+            const visualBox = document.getElementById('p2-visual-prompt');
+            const audioBox = document.getElementById('p2-audio-prompt');
+            const trBox = document.getElementById('p2-transcript-reveal');
+            trBox.classList.add('hidden');
+            trBox.textContent = '';
+
+            if (q.isAudio) {
+                visualBox.classList.add('hidden');
+                audioBox.classList.remove('hidden');
+                setTimeout(() => playCurrentQuestionAudio(1.0), 250);
+            } else {
+                audioBox.classList.add('hidden');
+                visualBox.classList.remove('hidden');
+                visualBox.textContent = q.visualPrompt;
+            }
+
+            const input = document.getElementById('p2-input');
+            input.value = '';
+            input.disabled = false;
+            input.className = 'w-full text-center text-lg sm:text-2xl font-black text-slate-800 bg-slate-50 border-2 border-slate-300 focus:border-[#1CB0F6] focus:bg-white focus:outline-none rounded-2xl px-4 py-3.5 transition';
+            setTimeout(() => input.focus(), 60);
+
+            const hintBox = document.getElementById('p2-hint-box');
+            hintBox.classList.add('hidden');
+            hintBox.innerHTML = '';
+        }
+
+        function normalizeAnswer(str) {
+            return str.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s\-_]+/g, '');
+        }
+
+        function detectOaciTrap(q, rawInput) {
+            const clean = rawInput.trim().toLowerCase();
+            if (q.letterRef === 'A' && clean === 'alpha') return 'En norme OACI/OTAN, « Alfa » s’écrit avec un « f » (et non « ph »).';
+            if (q.letterRef === 'J' && (clean === 'juliet' || clean === 'juliette')) return 'En norme OACI/OTAN, « Juliett » prend deux « t » finaux.';
+            if (q.letterRef === 'Q' && clean === 'québec') return 'En norme internationale OACI, « Quebec » s’écrit sans accent aigu.';
+            if (q.letterRef === 'W' && clean === 'whisky') return 'L’orthographe officielle OTAN comporte un « e » avant le « y ».';
+            if (q.letterRef === 'U' && clean === 'uniforme') return 'Pas de « e » final en norme OTAN.';
+            if (q.letterRef === 'Z' && clean === 'zoulou') return 'Le son « ou » s’écrit avec la lettre « u » en norme OTAN.';
+            return null;
+        }
+
+        function validatePart2Attempt() {
+            const inputEl = document.getElementById('p2-input');
+            const rawVal = inputEl.value.trim();
+            if (!rawVal) return;
+
+            const q = state.part2Questions[state.currentIndex];
+            const normUser = normalizeAnswer(rawVal);
+            const isMatch = q.acceptableAnswers.some(acc => normalizeAnswer(acc) === normUser);
+
+            if (isMatch) {
+                state.awaitingNext = true;
+                inputEl.disabled = true;
+                inputEl.value = q.expected;
+                inputEl.classList.add('border-[#58CC02]', 'bg-[#D7FFB8]', 'text-[#46A302]');
+
+                if (q.isAudio) {
+                    const tr = document.getElementById('p2-transcript-reveal');
+                    tr.classList.remove('hidden');
+                    tr.textContent = `📻 Transmission : « ${q.speechText} »`;
+                }
+
+                const attemptNum = state.p2AttemptsUsed + 1;
+                const baseXp = { 1: 150, 2: 90, 3: 45 }[attemptNum];
+                let earnedXp = baseXp;
+                if (attemptNum === 1) {
+                    state.streak++;
+                    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+                    earnedXp += Math.min(state.streak * 10, 50);
+                } else {
+                    state.streak = 0;
+                }
+
+                state.xp += earnedXp;
+                sfxCorrect();
+                showFooterFeedback(
+                    true,
+                    attemptNum === 1 ? `Collationnement parfait ! +${earnedXp} XP` : `Trouvé au ${attemptNum}e essai ! +${earnedXp} XP`,
+                    q.explain
+                );
+
+                state.history.push({
+                    num: 10 + state.currentIndex + 1,
+                    typeLabel: q.isAudio ? '📻 Écriture VHF' : '⌨️ Écriture OTAN',
+                    questionLabel: q.isAudio ? q.transcript : `Lettre ${q.visualPrompt}`,
+                    userAnswer: rawVal,
+                    expected: q.expected,
+                    attempts: attemptNum,
+                    success: true,
+                    firstTry: attemptNum === 1,
+                    xp: earnedXp,
+                    letterRef: q.letterRef || null
+                });
+                updateTopStats();
+            } else {
+                state.p2AttemptsUsed++;
+                sfxWrong();
+
+                const card = document.getElementById('p2-card');
+                card.classList.remove('animate-shake');
+                void card.offsetWidth;
+                card.classList.add('animate-shake');
+
+                const heartsLeft = 3 - state.p2AttemptsUsed;
+                document.getElementById('p2-hearts').textContent = '❤️'.repeat(heartsLeft) + '🤍'.repeat(state.p2AttemptsUsed);
+
+                if (heartsLeft > 0) {
+                    document.getElementById('p2-potential-xp').textContent = heartsLeft === 2 ? '90 XP' : '45 XP';
+                    const trapMsg = detectOaciTrap(q, rawVal);
+                    const hintBox = document.getElementById('p2-hint-box');
+                    hintBox.classList.remove('hidden');
+
+                    const progHint = state.p2AttemptsUsed === 1
+                        ? `Indice 1 : Commence par <strong>« ${q.expected[0]} »</strong> (${q.expected.length} caractères).`
+                        : `Indice 2 : Débute par <strong>« ${q.expected.slice(0, 2)}... »</strong> et se termine par <strong>« ...${q.expected.slice(-1)} »</strong>.`;
+
+                    if (trapMsg) {
+                        hintBox.className = 'mt-4 max-w-md mx-auto rounded-2xl p-3.5 text-xs sm:text-sm font-bold text-left border-2 bg-amber-50 border-amber-300 text-amber-800';
+                        hintBox.innerHTML = `<div class="mb-1">⚠️ ${trapMsg}</div><div>${progHint}</div>`;
+                    } else {
+                        hintBox.className = 'mt-4 max-w-md mx-auto rounded-2xl p-3.5 text-xs sm:text-sm font-bold text-left border-2 bg-red-50 border-red-200 text-red-700';
+                        hintBox.innerHTML = `<div class="mb-1">❌ « ${escapeHtml(rawVal)} » ne correspond pas.</div><div>💡 ${progHint}</div>`;
+                    }
+                    inputEl.value = '';
+                    inputEl.focus();
+                    document.getElementById('btn-submit-action').disabled = true;
+                } else {
+                    state.awaitingNext = true;
+                    state.streak = 0;
+                    inputEl.disabled = true;
+                    inputEl.classList.add('border-[#FF4B4B]', 'bg-[#FFDFE0]', 'text-[#EA2B2B]');
+
+                    if (q.isAudio) {
+                        const tr = document.getElementById('p2-transcript-reveal');
+                        tr.classList.remove('hidden');
+                        tr.textContent = `📻 Transmission : « ${q.speechText} »`;
+                    }
+
+                    showFooterFeedback(false, `3 cœurs perdus — Réponse : ${q.expected}`, q.explain);
+
+                    state.history.push({
+                        num: 10 + state.currentIndex + 1,
+                        typeLabel: q.isAudio ? '📻 Écriture VHF' : '⌨️ Écriture OTAN',
+                        questionLabel: q.isAudio ? q.transcript : `Lettre ${q.visualPrompt}`,
+                        userAnswer: rawVal,
+                        expected: q.expected,
+                        attempts: 3,
+                        success: false,
+                        firstTry: false,
+                        xp: 0,
+                        letterRef: q.letterRef || null
+                    });
+                    updateTopStats();
+                }
+            }
+        }
+
+        function handlePrimaryAction() {
+            if (state.phase === 'PART1') {
+                if (!state.awaitingNext) validatePart1Answer();
+                else {
+                    sfxClick();
+                    state.currentIndex++;
+                    if (state.currentIndex < 10) renderPart1Question();
+                    else showTransitionScreen();
+                }
+            } else if (state.phase === 'PART2') {
+                if (!state.awaitingNext) validatePart2Attempt();
+                else {
+                    sfxClick();
+                    state.currentIndex++;
+                    if (state.currentIndex < 15) renderPart2Question();
+                    else showFinalResults();
+                }
+            }
+        }
+
+        document.getElementById('p2-input').addEventListener('input', (e) => {
+            if (state.phase === 'PART2' && !state.awaitingNext) {
+                document.getElementById('btn-submit-action').disabled = e.target.value.trim().length === 0;
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (state.phase === 'PART1' && !state.awaitingNext && ['1', '2', '3', '4'].includes(e.key)) {
+                selectPart1Option(parseInt(e.key, 10) - 1);
+            }
+            if ((e.key === 'r' || e.key === 'R') && document.activeElement.tagName !== 'INPUT') {
+                if (state.phase === 'PART1' || state.phase === 'PART2') playCurrentQuestionAudio(1.0);
+            }
+            if (e.key === 'Enter') {
+                if (state.phase === 'MISSION' && document.activeElement.id === 'mission-pilot-input') {
+                    e.preventDefault();
+                    submitPilotTransmission();
+                    return;
+                }
+                const btn = document.getElementById('btn-submit-action');
+                if ((state.phase === 'PART1' || state.phase === 'PART2') && !btn.disabled) {
+                    e.preventDefault();
+                    handlePrimaryAction();
+                }
+            }
+        });
+
+        /* ==========================================================================
+           8. FIN DE SÉANCE & DÉBLOCAGE MISSION TOUTES LES 10 SÉANCES
+           ========================================================================== */
+        function showFinalResults() {
+            state.phase = 'RESULTS';
+
+            // Mise à jour du profil persistant et de la maîtrise par lettre A-Z
+            const profile = loadProfile();
+            profile.completedSessions += 1;
+            profile.totalXp += state.xp;
+            state.history.forEach(item => {
+                if (item.letterRef) {
+                    const prev = profile.letterMastery[item.letterRef] || 0;
+                    profile.letterMastery[item.letterRef] = item.success ? Math.min(prev + 1, 5) : Math.max(prev - 1, 0);
+                }
+            });
+            saveProfile(profile);
+
+            const unlockedMission = (profile.completedSessions % 10 === 0);
+            document.getElementById('res-mission-unlocked-banner').classList.toggle('hidden', !unlockedMission);
+
+            showScreen('screen-results');
+            sfxFanfare();
+            launchConfetti();
+
+            const totalSuccess = state.history.filter(h => h.success).length;
+            const totalFirst = state.history.filter(h => h.firstTry).length;
+            const globalRate = Math.round((totalSuccess / 25) * 100);
+            const firstRate = Math.round((totalFirst / 25) * 100);
+
+            document.getElementById('res-total-xp').textContent = `${state.xp} XP`;
+            document.getElementById('res-global-rate').textContent = `${globalRate}%`;
+            document.getElementById('res-first-try-rate').textContent = `${firstRate}%`;
+            document.getElementById('res-best-streak').textContent = `${state.bestStreak} 🔥`;
+
+            const tbody = document.getElementById('res-table-body');
+            tbody.innerHTML = state.history.map(r => `
+                <tr class="${r.success ? 'hover:bg-green-50/40' : 'bg-red-50/40'}">
+                    <td class="py-2 px-2 font-black text-slate-400">${r.num}</td>
+                    <td class="py-2 px-2 text-xs font-extrabold text-slate-500">${r.typeLabel}</td>
+                    <td class="py-2 px-2 font-bold text-slate-800">${escapeHtml(r.questionLabel)}</td>
+                    <td class="py-2 px-2 ${r.success ? 'text-green-600 font-bold' : 'text-red-500 line-through'}">${escapeHtml(r.userAnswer)}</td>
+                    <td class="py-2 px-2 font-extrabold text-slate-800">${escapeHtml(r.expected)}</td>
+                    <td class="py-2 px-2 text-center">
+                        <span class="px-2 py-0.5 rounded-lg text-xs font-black ${r.success ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                            ${r.success ? `${r.attempts}/3` : 'Échec'}
+                        </span>
+                    </td>
+                    <td class="py-2 px-2 text-right font-black text-amber-500">+${r.xp}</td>
+                </tr>
+            `).join('');
+        }
+
+        /* ==========================================================================
+           9. SIMULATION ÉCHANGE VOCAL PILOTE DE LIGNE <-> CONTRÔLEUR ATC
+           ========================================================================== */
+        let missionState = {
+            scenario: null,
+            stepIndex: 0,
+            recognition: null,
+            isListening: false
+        };
+
+        function openMissionSelector() {
+            sfxClick();
+            const list = document.getElementById('mission-cards-list');
+            list.innerHTML = MISSION_SCENARIOS.map(sc => `
+                <div class="border-2 border-slate-200 hover:border-[#CE82FF] rounded-2xl p-4 flex flex-col justify-between bg-slate-50 transition">
+                    <div>
+                        <span class="bg-slate-900 text-[#CE82FF] font-radio text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                            ${sc.badge}
+                        </span>
+                        <h4 class="font-black text-slate-800 text-base mt-2">${sc.title}</h4>
+                        <p class="text-xs font-bold text-slate-500 mt-1">${sc.aircraft}</p>
+                        <p class="font-radio text-xs font-extrabold text-[#1CB0F6] mt-2">Indicatif : ${sc.callsign}</p>
+                    </div>
+                    <button onclick="startMission('${sc.id}')" class="duo-btn duo-btn-purple w-full py-2.5 rounded-xl text-xs mt-4">
+                        🎧 Prendre la fréquence
+                    </button>
+                </div>
+            `).join('');
+            document.getElementById('modal-missions').classList.remove('hidden');
+        }
+
+        function closeMissionSelector() {
+            document.getElementById('modal-missions').classList.add('hidden');
+        }
+
+        function startMission(scenarioId) {
+            closeMissionSelector();
+            sfxClick();
+            const sc = MISSION_SCENARIOS.find(s => s.id === scenarioId) || MISSION_SCENARIOS[0];
+            missionState = { scenario: sc, stepIndex: 0, recognition: null, isListening: false };
+            state.phase = 'MISSION';
+
+            document.getElementById('mission-callsign-badge').textContent = sc.callsign.toUpperCase();
+            document.getElementById('mission-title').textContent = sc.title;
+            document.getElementById('mission-chat-log').innerHTML = '';
+
+            showScreen('screen-mission');
+            renderMissionStep();
+        }
+
+        function renderMissionStep() {
+            const sc = missionState.scenario;
+            const step = sc.steps[missionState.stepIndex];
+
+            document.getElementById('mission-step-badge').textContent = `Échange ${missionState.stepIndex + 1} / ${sc.steps.length}`;
+            document.getElementById('mission-freq').textContent = step.freq;
+            document.getElementById('mission-objective').textContent = step.objective;
+
+            document.getElementById('phase-label').textContent = 'MISSION VOCALE PILOTE–ATC';
+            document.getElementById('question-counter').textContent = `${missionState.stepIndex + 1} / ${sc.steps.length}`;
+            document.getElementById('progress-bar').style.width = `${Math.round(((missionState.stepIndex + 1) / sc.steps.length) * 100)}%`;
+
+            // Bulle ATC / Autre pilote
+            appendRadioBubble(step.speaker, step.speakerName, step.atcText);
+
+            // Boutons d'aide phraséologie rapide
+            const chipsBox = document.getElementById('mission-quick-chips');
+            chipsBox.innerHTML = step.chips.map(chip => `
+                <button type="button" onclick="appendChipToPilotInput('${chip.replace(/'/g, "\\'")}')" class="font-radio text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-2.5 py-1 rounded-lg transition">
+                    + ${chip}
+                </button>
+            `).join('');
+
+            const input = document.getElementById('mission-pilot-input');
+            input.value = '';
+            input.focus();
+
+            const lang = sc.id === 'lfci_auto_info' ? 'fr-FR' : 'en-US';
+            setTimeout(() => speakRadioTransmission(step.atcSpeech, 0.98, null, lang), 300);
+        }
+
+        function replayMissionAtcAudio() {
+            const sc = missionState.scenario;
+            const step = sc.steps[missionState.stepIndex];
+            const lang = sc.id === 'lfci_auto_info' ? 'fr-FR' : 'en-US';
+            speakRadioTransmission(step.atcSpeech, 0.95, null, lang);
+        }
+
+        function appendChipToPilotInput(text) {
+            sfxClick();
+            const input = document.getElementById('mission-pilot-input');
+            input.value = input.value.trim() ? `${input.value.trim()}, ${text}` : text;
+            input.focus();
+        }
+
+        function appendRadioBubble(role, sender, message) {
+            const log = document.getElementById('mission-chat-log');
+            const div = document.createElement('div');
+            if (role === 'PILOT') {
+                div.className = 'flex flex-col items-end animate-pop';
+                div.innerHTML = `
+                    <span class="text-[11px] font-radio font-bold text-[#58CC02] mb-1">✈️ ${escapeHtml(sender)} (Toi)</span>
+                    <div class="bg-[#D7FFB8] border-2 border-[#58CC02] text-slate-800 font-radio text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl rounded-tr-xs max-w-[85%]">
+                        ${escapeHtml(message)}
+                    </div>
+                `;
+            } else if (role === 'OTHER_PILOT') {
+                div.className = 'flex flex-col items-start animate-pop';
+                div.innerHTML = `
+                    <span class="text-[11px] font-radio font-bold text-amber-600 mb-1">🛩️ ${escapeHtml(sender)}</span>
+                    <div class="bg-amber-50 border-2 border-amber-200 text-slate-800 font-radio text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl rounded-tl-xs max-w-[85%]">
+                        ${escapeHtml(message)}
+                    </div>
+                `;
+            } else {
+                div.className = 'flex flex-col items-start animate-pop';
+                div.innerHTML = `
+                    <span class="text-[11px] font-radio font-bold text-[#1899D6] mb-1">🗼 ${escapeHtml(sender)}</span>
+                    <div class="bg-[#F0FAFF] border-2 border-[#1CB0F6] text-slate-800 font-radio text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl rounded-tl-xs max-w-[85%]">
+                        ${escapeHtml(message)}
+                    </div>
+                `;
+            }
+            log.appendChild(div);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // Reconnaissance vocale Push-To-Talk (PTT)
+        function togglePushToTalk() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                appendRadioBubble('ATC', 'Système Cockpit', 'La reconnaissance vocale micro n’est pas supportée par ce navigateur. Utilise la saisie radio ou les jetons rapides ci-dessous.');
+                return;
+            }
+
+            const btn = document.getElementById('btn-ptt');
+            const label = document.getElementById('ptt-label');
+
+            if (missionState.isListening && missionState.recognition) {
+                missionState.recognition.stop();
+                return;
+            }
+
+            const rec = new SpeechRec();
+            rec.lang = missionState.scenario.id === 'lfci_auto_info' ? 'fr-FR' : 'en-US';
+            rec.interimResults = true;
+            rec.maxAlternatives = 1;
+
+            rec.onstart = () => {
+                playVhfSquelch(true);
+                missionState.isListening = true;
+                btn.classList.add('ptt-active');
+                label.textContent = 'Écoute...';
+            };
+            rec.onresult = (event) => {
+                const transcript = Array.from(event.results).map(r => r[0].transcript).join('');
+                document.getElementById('mission-pilot-input').value = transcript;
+            };
+            rec.onend = () => {
+                playVhfSquelch(false);
+                missionState.isListening = false;
+                btn.classList.remove('ptt-active');
+                label.textContent = 'PTT Vocal';
+            };
+            rec.onerror = () => {
+                missionState.isListening = false;
+                btn.classList.remove('ptt-active');
+                label.textContent = 'PTT Vocal';
+            };
+
+            missionState.recognition = rec;
+            rec.start();
+        }
+
+        function submitPilotTransmission() {
+            const input = document.getElementById('mission-pilot-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const sc = missionState.scenario;
+            const step = sc.steps[missionState.stepIndex];
+            const lowerMsg = msg.toLowerCase();
+
+            // Vérifie si tous les groupes de mots-clés obligatoires du collationnement sont présents
+            const missingGroups = step.requiredKeywords.filter(group =>
+                !group.some(kw => lowerMsg.includes(kw.toLowerCase()))
+            );
+
+            appendRadioBubble('PILOT', sc.callsign, msg);
+            input.value = '';
+
+            const lang = sc.id === 'lfci_auto_info' ? 'fr-FR' : 'en-US';
+
+            if (missingGroups.length === 0) {
+                sfxCorrect();
+                state.xp += 200;
+                updateTopStats();
+                appendRadioBubble('ATC', step.speakerName, step.atcConfirmText);
+                speakRadioTransmission(step.atcConfirmSpeech, 1.0, null, lang);
+
+                missionState.stepIndex++;
+                if (missionState.stepIndex < sc.steps.length) {
+                    setTimeout(() => renderMissionStep(), 2400);
+                } else {
+                    const profile = loadProfile();
+                    profile.missionsCompleted += 1;
+                    profile.totalXp += 1000;
+                    saveProfile(profile);
+                    sfxFanfare();
+                    launchConfetti();
+                    setTimeout(() => {
+                        appendRadioBubble('ATC', '🏆 Mission Accomplie (+1000 XP)', 'Tous les collationnements ont été validés selon les procédures OACI !');
+                    }, 1800);
+                }
+            } else {
+                sfxWrong();
+                const hintWords = missingGroups.map(g => g[0].toUpperCase()).join(', ');
+                const reply = `Negative ${sc.callsign}, check your readback (missing: ${hintWords}), say again.`;
+                appendRadioBubble('ATC', step.speakerName, reply);
+                speakRadioTransmission(reply, 1.0, null, lang);
+            }
+        }
+
+        /* ==========================================================================
+           10. MODALES MÉMO & QUITTER + CONFETTIS
+           ========================================================================== */
+        function openCheatsheet() {
+            sfxClick();
+            document.getElementById('cheatsheet-numbers').innerHTML = ICAO_NUMBERS.map(n => `
+                <button type="button" onclick="speakRadioTransmission('${n.word}', 0.9, null, 'en-US')" class="border-2 border-slate-200 hover:border-[#1CB0F6] bg-slate-50 rounded-xl p-2 text-left transition">
+                    <div class="font-radio font-black text-[#1899D6] text-sm">${n.digit} ➔ ${n.word}</div>
+                    <div class="text-[11px] font-bold text-slate-400">${n.pron}</div>
+                </button>
+            `).join('');
+
+            document.getElementById('cheatsheet-grid').innerHTML = NATO_ALPHABET.map(item => `
+                <button type="button" onclick="speakRadioTransmission('${item.word}', 0.9, null, 'en-US')" class="border-2 ${item.trap ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-slate-50'} hover:border-[#58CC02] rounded-xl p-2.5 flex items-center gap-2.5 text-left transition">
+                    <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-black text-[#1899D6]">${item.letter}</span>
+                    <div>
+                        <div class="font-black text-slate-800 text-xs sm:text-sm">${item.word} 🔊</div>
+                        <div class="text-[11px] font-bold text-slate-400">${item.pron}</div>
+                    </div>
+                </button>
+            `).join('');
+            document.getElementById('modal-cheatsheet').classList.remove('hidden');
+        }
+
+        function closeCheatsheet() {
+            sfxClick();
+            document.getElementById('modal-cheatsheet').classList.add('hidden');
+        }
+
+        function confirmQuit() {
+            sfxClick();
+            document.getElementById('modal-quit').classList.remove('hidden');
+        }
+
+        function closeQuitModal() {
+            sfxClick();
+            document.getElementById('modal-quit').classList.add('hidden');
+        }
+
+        function resetToHome() {
+            closeQuitModal();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            stopVhfStaticNoise();
+            state.phase = 'HOME';
+            state.xp = 0;
+            state.streak = 0;
+            updateTopStats();
+            renderHomeDashboard();
+            showScreen('screen-home');
+        }
+
+        function launchConfetti() {
+            const colors = ['#58CC02', '#1CB0F6', '#FFC800', '#FF4B4B', '#CE82FF'];
+            for (let i = 0; i < 45; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti-piece rounded-sm';
+                conf.style.left = `${Math.random() * 100}vw`;
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = `${2 + Math.random() * 2}s`;
+                conf.style.animationDelay = `${Math.random() * 0.4}s`;
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4500);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        /* ==========================================================================
+           11. PWA MOBILE : GÉNÉRATION ICÔNE 512x512, MANIFESTE & DÉVERROUILLAGE AUDIO
+           ========================================================================== */
+        let deferredInstallPrompt = null;
+        let mobileAudioUnlocked = false;
+
+        function generateAppIconDataUrl() {
+            const size = 512;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Fond cockpit nuit radar
+            const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+            bgGrad.addColorStop(0, '#0f172a');
+            bgGrad.addColorStop(1, '#1e293b');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            const cx = size / 2;
+            const cy = size / 2 - 22;
+
+            // Faisceau radar conique vert/cyan
+            const sweepGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 195);
+            sweepGrad.addColorStop(0, 'rgba(88, 204, 2, 0.55)');
+            sweepGrad.addColorStop(1, 'rgba(28, 176, 246, 0.04)');
+            ctx.fillStyle = sweepGrad;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, 190, -Math.PI * 0.65, -Math.PI * 0.15);
+            ctx.closePath();
+            ctx.fill();
+
+            // Cercles concentriques radar
+            [65, 125, 185].forEach((r, idx) => {
+                ctx.strokeStyle = idx === 2 ? '#1CB0F6' : 'rgba(28, 176, 246, 0.42)';
+                ctx.lineWidth = idx === 2 ? 6 : 3;
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // Axes croisés radar
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(cx - 195, cy);
+            ctx.lineTo(cx + 195, cy);
+            ctx.moveTo(cx, cy - 195);
+            ctx.lineTo(cx, cy + 195);
+            ctx.stroke();
+
+            // Ligne de balayage active
+            ctx.strokeStyle = '#58CC02';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(-Math.PI * 0.15) * 185, cy + Math.sin(-Math.PI * 0.15) * 185);
+            ctx.stroke();
+
+            // Plot avion au centre
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Badge inférieur OTAN ATC
+            ctx.fillStyle = '#1CB0F6';
+            ctx.beginPath();
+            ctx.roundRect(96, 405, 320, 66, 20);
+            ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '900 38px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('OTAN ATC', size / 2, 440);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function setupPwaAssets() {
+            try {
+                const iconUrl = generateAppIconDataUrl();
+                document.getElementById('dynamic-apple-icon').href = iconUrl;
+                document.getElementById('dynamic-favicon').href = iconUrl;
+                const previewImg = document.getElementById('install-preview-icon');
+                if (previewImg) previewImg.src = iconUrl;
+
+                const manifestObj = {
+                    name: 'OTAN Lingo ATC — Entraînement Radio & Alphabet',
+                    short_name: 'OTAN ATC',
+                    description: 'Entraînement interactif à l’alphabet phonétique OTAN et à la phraséologie radio aéronautique.',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    orientation: 'portrait',
+                    background_color: '#0f172a',
+                    theme_color: '#0f172a',
+                    icons: [
+                        { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+            } catch (e) {}
+        }
+
+        function unlockMobileAudio() {
+            if (mobileAudioUnlocked) return;
+            mobileAudioUnlocked = true;
+            try {
+                const ctx = getAudioCtx();
+                if (ctx && ctx.state === 'suspended') ctx.resume();
+                if ('speechSynthesis' in window) {
+                    const silent = new SpeechSynthesisUtterance('');
+                    silent.volume = 0;
+                    window.speechSynthesis.speak(silent);
+                }
+            } catch (e) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const nativeBox = document.getElementById('native-install-box');
+            if (nativeBox) nativeBox.classList.remove('hidden');
+        });
+
+        async function triggerNativeInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            document.getElementById('native-install-box').classList.add('hidden');
+            closeInstallModal();
+        }
+
+        function openInstallModal() {
+            sfxClick();
+            document.getElementById('modal-install').classList.remove('hidden');
+        }
+
+        function closeInstallModal() {
+            sfxClick();
+            document.getElementById('modal-install').classList.add('hidden');
+        }
+
+        function downloadStandaloneApp() {
+            sfxClick();
+            const copyrightHeader = '<!-- © 2026 - Tous droits réservés. Reproduction ou réutilisation interdite sans autorisation. -->\n';
+            const fullHtml = copyrightHeader + '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // Adaptation fluide au clavier virtuel sur mobile (Partie 2)
+        document.getElementById('p2-input').addEventListener('focus', () => {
+            setTimeout(() => {
+                document.getElementById('p2-input').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 250);
+        });
+
+        // Initialisation au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            setupPwaAssets();
+            document.addEventListener('touchstart', unlockMobileAudio, { once: true, passive: true });
+            document.addEventListener('click', unlockMobileAudio, { once: true });
+            renderHomeDashboard();
+            showScreen('screen-home');
+        });
+    </script>
+</body>
+</html>
