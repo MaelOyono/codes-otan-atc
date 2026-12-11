@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="app-version" content="3.3.0">
+    <meta name="app-version" content="3.4.0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>OTAN ATC — Entraînement Alphabet Militaire & Radio Aérienne OACI</title>
 
@@ -1584,11 +1584,11 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         // =========================================================================
         // 0. CONFIGURATION SUPABASE, ADMIN, BOUTIQUE STRIPE & VERSION
         // =========================================================================
-        const APP_VERSION = '3.3.0';
+        const APP_VERSION = '3.4.0';
         const SESSION_TOTAL_QUESTIONS = 25; // BLOQUÉ À 25 QUESTIONS PAR SÉANCE (10 QCM + 10 ÉCRITS + 5 ORAUX)
         const ADMIN_EMAIL = 'otan.atc@gmail.com';
-        const DEFAULT_SUPABASE_URL = 'https://gtppvcnrmqcqbucjbhaw.supabase.co';
-        const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_aJjof3RGU-e8bd2zdw0Nzw_7uTUu7fS';
+        const SUPABASE_URL = 'https://ubmgnvcvgcvlqjtwkoxg.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVibWdudmN2Z2N2bHFqdHdrb3hnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMTcyNTMsImV4cCI6MjA5MDU5MzI1M30.t_aN4_5vU1jN2bT8T9H9sZ7d9fG3vX8wQ1kL4mP6rS0';
 
         const STRIPE_PAYMENT_LINKS = {
             monthly: {
@@ -1609,268 +1609,332 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             }
         };
 
-        const LANG_STORAGE_KEY = 'otan_atc_lang_v3';
-        let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || (navigator.language && navigator.language.toLowerCase().startsWith('en') ? 'en' : 'fr');
-        document.documentElement.lang = currentLang;
+        // =========================================================================
+        // 1. DICTIONNAIRE OFFICIEL OACI DOC 9432 (ALPHABET OTAN & CHIFFRES)
+        // =========================================================================
+        const NATO_MAP = {
+            A: { word: 'Alfa', spoken: 'AL-FAH', hintFr: 'S\'écrit ALFA avec un « f » (jamais Alpha).', hintEn: 'Spelled ALFA with an "f" (never Alpha).' },
+            B: { word: 'Bravo', spoken: 'BRAH-VOH', hintFr: 'B = Bravo.', hintEn: 'B = Bravo.' },
+            C: { word: 'Charlie', spoken: 'CHAR-LEE', hintFr: 'C = Charlie.', hintEn: 'C = Charlie.' },
+            D: { word: 'Delta', spoken: 'DELL-TAH', hintFr: 'D = Delta.', hintEn: 'D = Delta.' },
+            E: { word: 'Echo', spoken: 'ECK-OH', hintFr: 'E = Echo.', hintEn: 'E = Echo.' },
+            F: { word: 'Foxtrot', spoken: 'FOKS-TROT', hintFr: 'F = Foxtrot.', hintEn: 'F = Foxtrot.' },
+            G: { word: 'Golf', spoken: 'GOLF', hintFr: 'G = Golf.', hintEn: 'G = Golf.' },
+            H: { word: 'Hotel', spoken: 'HOH-TELL', hintFr: 'H = Hotel (sans accent circonflexe).', hintEn: 'H = Hotel.' },
+            I: { word: 'India', spoken: 'IN-DEE-AH', hintFr: 'I = India.', hintEn: 'I = India.' },
+            J: { word: 'Juliett', spoken: 'JEW-LEE-ETT', hintFr: 'S\'écrit JULIETT avec deux « t » finaux.', hintEn: 'Spelled JULIETT with two final "t"s.' },
+            K: { word: 'Kilo', spoken: 'KEY-LOH', hintFr: 'K = Kilo.', hintEn: 'K = Kilo.' },
+            L: { word: 'Lima', spoken: 'LEE-MAH', hintFr: 'L = Lima.', hintEn: 'L = Lima.' },
+            M: { word: 'Mike', spoken: 'MIKE', hintFr: 'M = Mike.', hintEn: 'M = Mike.' },
+            N: { word: 'November', spoken: 'NO-VEM-BER', hintFr: 'N = November.', hintEn: 'N = November.' },
+            O: { word: 'Oscar', spoken: 'OSS-CAH', hintFr: 'O = Oscar.', hintEn: 'O = Oscar.' },
+            P: { word: 'Papa', spoken: 'PAH-PAH', hintFr: 'P = Papa.', hintEn: 'P = Papa.' },
+            Q: { word: 'Quebec', spoken: 'KEH-BECK', hintFr: 'Q = Quebec (sans accent aigu).', hintEn: 'Q = Quebec.' },
+            R: { word: 'Romeo', spoken: 'ROW-ME-OH', hintFr: 'R = Romeo.', hintEn: 'R = Romeo.' },
+            S: { word: 'Sierra', spoken: 'SEE-AIR-RAH', hintFr: 'S = Sierra (deux « r »).', hintEn: 'S = Sierra (double "r").' },
+            T: { word: 'Tango', spoken: 'TANG-GO', hintFr: 'T = Tango.', hintEn: 'T = Tango.' },
+            U: { word: 'Uniform', spoken: 'YOU-NEE-FORM', hintFr: 'U = Uniform (sans « e » final).', hintEn: 'U = Uniform.' },
+            V: { word: 'Victor', spoken: 'VIK-TAH', hintFr: 'V = Victor.', hintEn: 'V = Victor.' },
+            W: { word: 'Whiskey', spoken: 'WISS-KEY', hintFr: 'W = Whiskey (avec un « e » avant le « y »).', hintEn: 'W = Whiskey.' },
+            X: { word: 'X-ray', spoken: 'ECKS-RAY', hintFr: 'X = X-ray (avec un trait d\'union).', hintEn: 'X = X-ray (with hyphen).' },
+            Y: { word: 'Yankee', spoken: 'YANG-KEY', hintFr: 'Y = Yankee (deux « e »).', hintEn: 'Y = Yankee (double "e").' },
+            Z: { word: 'Zulu', spoken: 'ZOO-LOO', hintFr: 'Z = Zulu.', hintEn: 'Z = Zulu.' }
+        };
+        const LETTERS = Object.keys(NATO_MAP);
+
+        const ICAO_NUMBERS = {
+            '0': { display: 'ZEE-RO', spoken: 'zero', accepted: ['zeero', 'zero'], ruleFr: '0 se prononce ZEE-RO en radio OACI.', ruleEn: '0 is pronounced ZEE-RO in ICAO radio.' },
+            '1': { display: 'WUN', spoken: 'wun', accepted: ['wun', 'one'], ruleFr: '1 s\'écrit WUN en phonétique OACI.', ruleEn: '1 is spelled WUN in ICAO phonetics.' },
+            '2': { display: 'TOO', spoken: 'too', accepted: ['too', 'two'], ruleFr: '2 s\'écrit TOO en phonétique OACI.', ruleEn: '2 is spelled TOO in ICAO phonetics.' },
+            '3': { display: 'TREE', spoken: 'tree', accepted: ['tree', 'three'], ruleFr: '3 s\'écrit TREE (sans « h ») en phonétique OACI.', ruleEn: '3 is spelled TREE (without "h") in ICAO phonetics.' },
+            '4': { display: 'FOW-ER', spoken: 'fower', accepted: ['fower', 'four'], ruleFr: '4 s\'écrit FOW-ER (2 syllabes) en phonétique OACI.', ruleEn: '4 is spelled FOW-ER (2 syllables) in ICAO phonetics.' },
+            '5': { display: 'FIFE', spoken: 'fife', accepted: ['fife', 'five'], ruleFr: '5 s\'écrit FIFE en phonétique OACI.', ruleEn: '5 is spelled FIFE in ICAO phonetics.' },
+            '6': { display: 'SIX', spoken: 'six', accepted: ['six'], ruleFr: '6 s\'écrit SIX.', ruleEn: '6 is spelled SIX.' },
+            '7': { display: 'SEV-EN', spoken: 'seven', accepted: ['seven'], ruleFr: '7 s\'écrit SEV-EN.', ruleEn: '7 is spelled SEV-EN.' },
+            '8': { display: 'AIT', spoken: 'ait', accepted: ['ait', 'eight'], ruleFr: '8 s\'écrit AIT en phonétique OACI.', ruleEn: '8 is spelled AIT in ICAO phonetics.' },
+            '9': { display: 'NIN-ER', spoken: 'niner', accepted: ['niner', 'nine'], ruleFr: '9 s\'écrit NIN-ER (2 syllabes) en phonétique OACI.', ruleEn: '9 is spelled NIN-ER (2 syllables) in ICAO phonetics.' },
+            '.': { display: 'DAY-SEE-MAL', spoken: 'decimal', accepted: ['dayseemal', 'decimal'], ruleFr: 'Le point décimal se dit DAY-SEE-MAL.', ruleEn: 'The decimal point is spoken DAY-SEE-MAL.' }
+        };
+
+        // =========================================================================
+        // 2. GESTION LANGUE (FR/EN), ÉTAT GLOBAL & ACCÈS UTILISATEUR / ADMIN
+        // =========================================================================
+        const STATE_KEY = 'otan_atc_state_v3';
+        let currentLang = localStorage.getItem('otan_atc_lang') || 'fr';
 
         function t(fr, en) {
             return currentLang === 'en' ? en : fr;
         }
 
-        function changeAppLanguage(newLang) {
-            if (newLang !== 'fr' && newLang !== 'en') return;
-            localStorage.setItem(LANG_STORAGE_KEY, newLang);
-            window.location.reload();
+        function changeAppLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'fr';
+            localStorage.setItem('otan_atc_lang', currentLang);
+            applyStaticTranslations();
+            updateAccountUI();
+            updateAllHomeCounters();
         }
 
         function getTodayIsoDate() {
             return new Date().toISOString().slice(0, 10);
         }
 
-        // =========================================================================
-        // 1. DICTIONNAIRE OFFICIEL OTAN (26 LETTRES) & CHIFFRES OACI DOC 9432
-        // =========================================================================
-        const NATO_MAP = {
-            A: { word: 'Alfa', spoken: 'Al-fah', hintFr: "Officiellement 'Alfa' avec un 'f' (pas 'Alpha') pour éviter la confusion 'ph'.", hintEn: "Officially 'Alfa' with an 'f' (not 'Alpha') so non-English speakers pronounce it clearly." },
-            B: { word: 'Bravo', spoken: 'Brah-voh', hintFr: "Mot-code international pour B : 'Bravo'.", hintEn: "International codeword for B: 'Bravo'." },
-            C: { word: 'Charlie', spoken: 'Char-lee', hintFr: "Mot-code international pour C : 'Charlie'.", hintEn: "International codeword for C: 'Charlie'." },
-            D: { word: 'Delta', spoken: 'Dell-tah', hintFr: "Mot-code international pour D : 'Delta'.", hintEn: "International codeword for D: 'Delta'." },
-            E: { word: 'Echo', spoken: 'Eck-oh', hintFr: "Mot-code international pour E : 'Echo'.", hintEn: "International codeword for E: 'Echo'." },
-            F: { word: 'Foxtrot', spoken: 'Foks-trot', hintFr: "Mot-code international pour F : 'Foxtrot' (en un seul mot).", hintEn: "International codeword for F: 'Foxtrot' (single word)." },
-            G: { word: 'Golf', spoken: 'Golf', hintFr: "Mot-code international pour G : 'Golf'.", hintEn: "International codeword for G: 'Golf'." },
-            H: { word: 'Hotel', spoken: 'Hoh-tell', hintFr: "Mot-code international pour H : 'Hotel' (sans accent circonflexe).", hintEn: "International codeword for H: 'Hotel'." },
-            I: { word: 'India', spoken: 'In-dee-ah', hintFr: "Mot-code international pour I : 'India'.", hintEn: "International codeword for I: 'India'." },
-            J: { word: 'Juliett', spoken: 'Joo-lee-ett', hintFr: "Officiellement 'Juliett' avec deux 't' pour que le 't' final soit prononcé.", hintEn: "Officially 'Juliett' with double 't' so French speakers pronounce the final 't'." },
-            K: { word: 'Kilo', spoken: 'Key-loh', hintFr: "Mot-code international pour K : 'Kilo'.", hintEn: "International codeword for K: 'Kilo'." },
-            L: { word: 'Lima', spoken: 'Lee-mah', hintFr: "Mot-code international pour L : 'Lima'.", hintEn: "International codeword for L: 'Lima'." },
-            M: { word: 'Mike', spoken: 'Mike', hintFr: "Mot-code international pour M : 'Mike'.", hintEn: "International codeword for M: 'Mike'." },
-            N: { word: 'November', spoken: 'No-vem-ber', hintFr: "En anglais radio : 'November' (pas 'Novembre').", hintEn: "International codeword for N: 'November'." },
-            O: { word: 'Oscar', spoken: 'Oss-cah', hintFr: "Mot-code international pour O : 'Oscar'.", hintEn: "International codeword for O: 'Oscar'." },
-            P: { word: 'Papa', spoken: 'Pah-pah', hintFr: "Mot-code international pour P : 'Papa'.", hintEn: "International codeword for P: 'Papa'." },
-            Q: { word: 'Quebec', spoken: 'Keh-beck', hintFr: "Officiellement 'Quebec' sans accent aigu.", hintEn: "Officially 'Quebec' without accent." },
-            R: { word: 'Romeo', spoken: 'Row-me-oh', hintFr: "Officiellement 'Romeo' sans accent aigu.", hintEn: "Officially 'Romeo' without accent." },
-            S: { word: 'Sierra', spoken: 'See-air-rah', hintFr: "Mot-code international pour S : 'Sierra' (deux 'r').", hintEn: "International codeword for S: 'Sierra' (double 'r')." },
-            T: { word: 'Tango', spoken: 'Tang-go', hintFr: "Mot-code international pour T : 'Tango'.", hintEn: "International codeword for T: 'Tango'." },
-            U: { word: 'Uniform', spoken: 'You-nee-form', hintFr: "En anglais radio : 'Uniform' (sans 'e' final).", hintEn: "International codeword for U: 'Uniform'." },
-            V: { word: 'Victor', spoken: 'Vik-tah', hintFr: "Mot-code international pour V : 'Victor'.", hintEn: "International codeword for V: 'Victor'." },
-            W: { word: 'Whiskey', spoken: 'Wiss-key', hintFr: "Officiellement 'Whiskey' avec un 'e' avant le 'y'.", hintEn: "Officially 'Whiskey' with 'ey' ending." },
-            X: { word: 'X-ray', spoken: 'Ecks-ray', hintFr: "S'écrit avec un trait d'union : 'X-ray'.", hintEn: "Written with a hyphen: 'X-ray'." },
-            Y: { word: 'Yankee', spoken: 'Yang-key', hintFr: "Mot-code international pour Y : 'Yankee' (deux 'e').", hintEn: "International codeword for Y: 'Yankee' (double 'e')." },
-            Z: { word: 'Zulu', spoken: 'Zoo-loo', hintFr: "Officiellement 'Zulu' (pas 'Zoulou').", hintEn: "Officially 'Zulu'." }
+        let appState = {
+            totalXp: 0,
+            totalSessions: 0,
+            cycleSessions: 0,
+            bestStreak: 0,
+            currentStreak: 0,
+            dailyDate: getTodayIsoDate(),
+            dailyCount: 0,
+            itemStats: {},
+            entitlements: {
+                no_ads: false,
+                unlimited_sessions: false,
+                unlimited_missions: false,
+                custom_accents: false,
+                plan_type: 'free'
+            }
         };
 
-        const LETTERS = Object.keys(NATO_MAP);
+        let supabaseClient = null;
+        let currentUser = null;
+        let currentAuthTab = 'login';
+        let pendingMfaFactorId = null;
+        let pendingEnrollFactorId = null;
 
-        const ICAO_NUMBERS = {
-            '0': { display: 'ZEE-RO', spoken: 'zero', accepted: ['zeero', 'zero'], ruleFr: "0 s'écrit en phonétique OACI : ZEE-RO (ou ZEERO).", ruleEn: "0 is written in ICAO phonetics: ZEE-RO (or ZEERO)." },
-            '1': { display: 'WUN', spoken: 'wun', accepted: ['wun'], ruleFr: "1 s'écrit en phonétique OACI : WUN (jamais 'one').", ruleEn: "1 is written in ICAO phonetics: WUN (never 'one')." },
-            '2': { display: 'TOO', spoken: 'too', accepted: ['too'], ruleFr: "2 s'écrit en phonétique OACI : TOO.", ruleEn: "2 is written in ICAO phonetics: TOO." },
-            '3': { display: 'TREE', spoken: 'tree', accepted: ['tree'], ruleFr: "3 s'écrit en phonétique OACI : TREE (sans 'th').", ruleEn: "3 is written in ICAO phonetics: TREE (no 'th')." },
-            '4': { display: 'FOW-ER', spoken: 'fower', accepted: ['fower'], ruleFr: "4 s'écrit en phonétique OACI : FOW-ER (ou FOWER).", ruleEn: "4 is written in ICAO phonetics: FOW-ER (or FOWER)." },
-            '5': { display: 'FIFE', spoken: 'fife', accepted: ['fife'], ruleFr: "5 s'écrit en phonétique OACI : FIFE (avec un 'f' final).", ruleEn: "5 is written in ICAO phonetics: FIFE (with final 'f')." },
-            '6': { display: 'SIX', spoken: 'six', accepted: ['six'], ruleFr: "6 s'écrit en phonétique OACI : SIX.", ruleEn: "6 is written in ICAO phonetics: SIX." },
-            '7': { display: 'SEV-EN', spoken: 'seven', accepted: ['seven'], ruleFr: "7 s'écrit en phonétique OACI : SEV-EN (ou SEVEN).", ruleEn: "7 is written in ICAO phonetics: SEV-EN (or SEVEN)." },
-            '8': { display: 'AIT', spoken: 'ait', accepted: ['ait'], ruleFr: "8 s'écrit en phonétique OACI : AIT.", ruleEn: "8 is written in ICAO phonetics: AIT." },
-            '9': { display: 'NIN-ER', spoken: 'niner', accepted: ['niner'], ruleFr: "9 s'écrit en phonétique OACI : NIN-ER (ou NINER).", ruleEn: "9 is written in ICAO phonetics: NIN-ER (or NINER)." },
-            '.': { display: 'DAY-SEE-MAL', spoken: 'decimal', accepted: ['dayseemal', 'decimal'], ruleFr: "La virgule/point des fréquences s'écrit DAY-SEE-MAL.", ruleEn: "Frequency decimal point is written DAY-SEE-MAL." },
-            '100': { display: 'HUN-DRED', spoken: 'hundred', accepted: ['hundred'], ruleFr: "Centaine ronde : HUN-DRED.", ruleEn: "Exact hundreds: HUN-DRED." },
-            '1000': { display: 'TOU-SAND', spoken: 'tousand', accepted: ['tousand'], ruleFr: "Millier rond : TOU-SAND.", ruleEn: "Exact thousands: TOU-SAND." }
-        };
+        function isAdminUser() {
+            return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
+        }
+
+        function hasNoAds() {
+            return isAdminUser() || Boolean(appState.entitlements?.no_ads);
+        }
+
+        function hasUnlimitedSessions() {
+            return isAdminUser() || Boolean(appState.entitlements?.unlimited_sessions);
+        }
+
+        function hasUnlimitedMissions() {
+            return isAdminUser() || Boolean(appState.entitlements?.unlimited_missions);
+        }
+
+        function hasCustomAccentsOption() {
+            return isAdminUser() || Boolean(appState.entitlements?.custom_accents);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STATE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        entitlements: { ...appState.entitlements, ...(parsed.entitlements || {}) }
+                    };
+                }
+            } catch (e) {}
+            if (appState.dailyDate !== getTodayIsoDate()) {
+                appState.dailyDate = getTodayIsoDate();
+                appState.dailyCount = 0;
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+            if (currentUser) {
+                syncProgressToCloud();
+            }
+        }
+
+        function recordItemAttempt(key, isOk) {
+            if (!key) return;
+            const k = String(key).toUpperCase();
+            if (!appState.itemStats[k]) appState.itemStats[k] = { ok: 0, total: 0 };
+            appState.itemStats[k].total += 1;
+            if (isOk) appState.itemStats[k].ok += 1;
+        }
 
         // =========================================================================
-        // 2. 8 ACCENTS INTERNATIONAUX & FIR + MULTI-ACCENTS PERSONNALISABLE
+        // 3. PROFILS D'ACCENTS INTERNATIONAUX & SYNTHÈSE VOCALE VHF (WEB AUDIO)
         // =========================================================================
         const ACCENT_PROFILES = [
-            { id: 'auto', flag: '🌍', shortCode: 'AUTO', nameFr: 'Multi-Accents Aléatoire (Tous)', nameEn: 'Random Multi-Accents (All)', fir: 'WORLDWIDE FIR', lang: 'en-GB', rate: 0.94, pitch: 1.0, descFr: 'Alterne automatiquement entre les 8 accents internationaux en fréquence.', descEn: 'Automatically rotates across all 8 international ATC accents.' },
-            { id: 'custom', flag: '🎛️', shortCode: 'CUSTOM', nameFr: 'Sélection Multi-Accents sur mesure (Option Pass)', nameEn: 'Custom Multi-Accent Selection (Pass Option)', fir: 'CUSTOM FIR POOL', lang: 'en-GB', rate: 0.94, pitch: 1.0, descFr: 'Alterne uniquement entre les accents que tu as cochés ci-dessous.', descEn: 'Rotates exclusively across the accents you checked below.' },
-            { id: 'en-GB', flag: '🇬🇧', shortCode: 'UK', nameFr: 'Britannique — London Control (EGTT)', nameEn: 'British — London Control (EGTT)', fir: 'LONDON CONTROL', lang: 'en-GB', rate: 0.96, pitch: 0.98, descFr: 'Accent britannique standard OACI très articulé.', descEn: 'Standard crisp British ICAO controller accent.' },
-            { id: 'en-US', flag: '🇺🇸', shortCode: 'US', nameFr: 'Américain — New York Center (KZNY)', nameEn: 'American — New York Center (KZNY)', fir: 'NEW YORK CENTER', lang: 'en-US', rate: 0.98, pitch: 0.95, descFr: 'Accent nord-américain rapide typique des approches FAA.', descEn: 'Fast-paced North American FAA approach accent.' },
-            { id: 'fr-FR', flag: '🇫🇷', shortCode: 'FR', nameFr: 'Français — Toulouse / Paris ACC (LFFF)', nameEn: 'French — Toulouse / Paris ACC (LFFF)', fir: 'PARIS CONTROL', lang: 'fr-FR', rate: 0.93, pitch: 1.0, descFr: 'Accent francophone en phraséologie anglaise internationale.', descEn: 'French controller accent speaking international ICAO English.' },
-            { id: 'de-DE', flag: '🇩🇪', shortCode: 'DE', nameFr: 'Allemand — Frankfurt Radar (EDGG)', nameEn: 'German — Frankfurt Radar (EDGG)', fir: 'LANGEN RADAR', lang: 'de-DE', rate: 0.94, pitch: 0.94, descFr: 'Accent germanique sec et précis.', descEn: 'Crisp, precise German radar controller accent.' },
-            { id: 'es-ES', flag: '🇪🇸', shortCode: 'ES', nameFr: 'Espagnol — Madrid Control (LECM)', nameEn: 'Spanish — Madrid Control (LECM)', fir: 'MADRID CONTROL', lang: 'es-ES', rate: 0.95, pitch: 1.02, descFr: 'Accent ibérique méditerranéen.', descEn: 'Iberian Mediterranean ATC accent.' },
-            { id: 'it-IT', flag: '🇮🇹', shortCode: 'IT', nameFr: 'Italien — Roma Radar (LIRR)', nameEn: 'Italian — Roma Radar (LIRR)', fir: 'ROMA RADAR', lang: 'it-IT', rate: 0.95, pitch: 1.03, descFr: 'Accent italien chantant en fréquence européenne.', descEn: 'Expressive Italian European FIR accent.' },
-            { id: 'en-AU', flag: '🇦🇺', shortCode: 'AU', nameFr: 'Australien — Melbourne Center (YMMM)', nameEn: 'Australian — Melbourne Center (YMMM)', fir: 'MELBOURNE CENTER', lang: 'en-AU', rate: 0.95, pitch: 0.97, descFr: 'Accent australien Pacifique Sud.', descEn: 'Australian South Pacific ATC accent.' },
-            { id: 'en-IN', flag: '🇮🇳', shortCode: 'IN', nameFr: 'Indien — Mumbai Control (VABF)', nameEn: 'Indian — Mumbai Control (VABF)', fir: 'MUMBAI CONTROL', lang: 'en-IN', rate: 0.92, pitch: 1.02, descFr: 'Accent d\'Asie du Sud-Est fréquent sur long-courrier.', descEn: 'South Asian accent common on international long-haul routes.' }
+            { id: 'auto', flag: '🌍', shortCode: 'AUTO', fir: 'INTERNATIONAL FIR', lang: 'en-GB', pitch: 1.0, rate: 0.96, nameFr: 'Rotation Automatique Internationale', nameEn: 'Automatic International Rotation', descFr: 'Alterne automatiquement entre tous les secteurs FIR mondiaux.', descEn: 'Automatically rotates across all international FIR sectors.' },
+            { id: 'custom', flag: '🎛️', shortCode: 'MIX', fir: 'CUSTOM MULTI-FIR', lang: 'en-GB', pitch: 1.0, rate: 0.96, nameFr: 'Ma Sélection Multi-Accents', nameEn: 'My Custom Multi-Accent Mix', descFr: 'Utilise uniquement les accents cochés dans ta sélection.', descEn: 'Uses only the accents checked in your custom mix.' },
+            { id: 'en-GB', flag: '🇬🇧', shortCode: 'UK', fir: 'LONDON CONTROL', lang: 'en-GB', pitch: 0.98, rate: 0.98, nameFr: 'Britannique — London Control (EGLL)', nameEn: 'British — London Control (EGLL)', descFr: 'Accent britannique standard OACI.', descEn: 'Standard British ICAO controller accent.' },
+            { id: 'en-US', flag: '🇺🇸', shortCode: 'US', fir: 'NEW YORK CENTER', lang: 'en-US', pitch: 0.94, rate: 1.02, nameFr: 'Américain — New York Center (KJFK)', nameEn: 'American — New York Center (KJFK)', descFr: 'Phonation FAA / OACI nord-américaine.', descEn: 'North American FAA / ICAO controller accent.' },
+            { id: 'fr-FR', flag: '🇫🇷', shortCode: 'FR', fir: 'TOULOUSE / PARIS FIR', lang: 'fr-FR', pitch: 1.02, rate: 0.95, nameFr: 'Français — Toulouse & Paris FIR (LFBO/LFPG)', nameEn: 'French — Toulouse & Paris FIR (LFBO/LFPG)', descFr: 'Anglais aéronautique avec accent francophone.', descEn: 'Aviation English with French controller accent.' },
+            { id: 'de-DE', flag: '🇩🇪', shortCode: 'DE', fir: 'FRANKFURT RADAR', lang: 'de-DE', pitch: 0.95, rate: 0.97, nameFr: 'Allemand — Frankfurt Radar (EDDF)', nameEn: 'German — Frankfurt Radar (EDDF)', descFr: 'Contrôle aérien d\'Europe centrale.', descEn: 'Central European ATC accent.' },
+            { id: 'es-ES', flag: '🇪🇸', shortCode: 'ES', fir: 'MADRID CONTROL', lang: 'es-ES', pitch: 1.04, rate: 0.96, nameFr: 'Espagnol — Madrid Control (LEMD)', nameEn: 'Spanish — Madrid Control (LEMD)', descFr: 'Secteur ibérique et Méditerranée ouest.', descEn: 'Iberian & Western Mediterranean FIR accent.' },
+            { id: 'it-IT', flag: '🇮🇹', shortCode: 'IT', fir: 'ROMA RADAR', lang: 'it-IT', pitch: 1.05, rate: 0.96, nameFr: 'Italien — Roma Radar (LIRF)', nameEn: 'Italian — Roma Radar (LIRF)', descFr: 'Contrôle aérien méditerranéen.', descEn: 'Italian Mediterranean ATC accent.' },
+            { id: 'en-AU', flag: '🇦🇺', shortCode: 'AU', fir: 'MELBOURNE CENTER', lang: 'en-AU', pitch: 0.97, rate: 1.0, nameFr: 'Australien — Melbourne Center (YMML)', nameEn: 'Australian — Melbourne Center (YMML)', descFr: 'Secteur Pacifique Sud.', descEn: 'South Pacific FIR controller accent.' },
+            { id: 'en-IN', flag: '🇮🇳', shortCode: 'IN', fir: 'MUMBAI CONTROL', lang: 'en-IN', pitch: 1.06, rate: 0.98, nameFr: 'Indien — Mumbai Control (VABB)', nameEn: 'Indian — Mumbai Control (VABB)', descFr: 'Secteur Asie du Sud.', descEn: 'South Asian FIR controller accent.' }
         ];
 
-        const REAL_ACCENTS_ONLY = ACCENT_PROFILES.filter(p => p.id !== 'auto' && p.id !== 'custom');
         let selectedAccentId = localStorage.getItem('otan_atc_accent') || 'auto';
         let customCheckedAccents = ['en-GB', 'en-US', 'fr-FR'];
         try {
-            const savedCustom = JSON.parse(localStorage.getItem('otan_atc_custom_accents') || 'null');
-            if (Array.isArray(savedCustom) && savedCustom.length > 0) {
-                customCheckedAccents = savedCustom.filter(id => REAL_ACCENTS_ONLY.some(a => a.id === id));
-            }
+            const savedMix = JSON.parse(localStorage.getItem('otan_atc_custom_accents') || 'null');
+            if (Array.isArray(savedMix) && savedMix.length > 0) customCheckedAccents = savedMix;
         } catch (e) {}
+
+        let soundEnabled = true;
+        let vhfFilterEnabled = true;
+        let audioCtx = null;
 
         function getActiveAccentConfig() {
             return ACCENT_PROFILES.find(p => p.id === selectedAccentId) || ACCENT_PROFILES[0];
         }
 
         function resolveAccentProfile(forcedId = null) {
+            const realProfiles = ACCENT_PROFILES.filter(p => p.id !== 'auto' && p.id !== 'custom');
             if (forcedId && forcedId !== 'auto' && forcedId !== 'custom') {
-                return ACCENT_PROFILES.find(p => p.id === forcedId) || REAL_ACCENTS_ONLY[0];
+                return realProfiles.find(p => p.id === forcedId) || realProfiles[0];
             }
-            if (selectedAccentId === 'custom' && hasCustomAccentsOption()) {
-                const pool = REAL_ACCENTS_ONLY.filter(a => customCheckedAccents.includes(a.id));
-                const activePool = pool.length > 0 ? pool : REAL_ACCENTS_ONLY;
-                return activePool[Math.floor(Math.random() * activePool.length)];
+            if (selectedAccentId === 'custom' && hasCustomAccentsOption() && customCheckedAccents.length > 0) {
+                const pickId = customCheckedAccents[Math.floor(Math.random() * customCheckedAccents.length)];
+                return realProfiles.find(p => p.id === pickId) || realProfiles[0];
             }
             if (selectedAccentId !== 'auto' && selectedAccentId !== 'custom') {
-                return ACCENT_PROFILES.find(p => p.id === selectedAccentId) || REAL_ACCENTS_ONLY[0];
+                return realProfiles.find(p => p.id === selectedAccentId) || realProfiles[0];
             }
-            return REAL_ACCENTS_ONLY[Math.floor(Math.random() * REAL_ACCENTS_ONLY.length)];
+            return realProfiles[Math.floor(Math.random() * realProfiles.length)];
         }
 
-        // =========================================================================
-        // 3. MOTEUR DE TRANSPOSITION PHONÉTIQUE OACI STRICT (ZÉRO LETTRE ÉPELÉE À L'ANGLAISE)
-        // =========================================================================
-        const ATC_ALLOWED_PLAIN_WORDS = new Set([
-            'QNH', 'ATIS', 'MAYDAY', 'PAN', 'FIRE', 'FUEL', 'WIND', 'GATE',
-            'LEFT', 'RIGHT', 'HOLD', 'FL', 'ILS', 'VHF', 'ATC', 'OK', 'ROGER',
-            'WILCO', 'STAND', 'TOWER', 'GROUND', 'CENTER', 'RADAR', 'APPROACH'
-        ]);
-
-        function spellLettersNato(lettersStr, separator = ' ') {
-            return lettersStr
-                .toUpperCase()
-                .split('')
-                .map(ch => NATO_MAP[ch]?.word || ch)
-                .join(separator);
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (!soundEnabled) stopAllAudioPlayback();
         }
 
-        function spellDigitsIcao(digitsStr, separator = ' ', isDisplay = true) {
-            return digitsStr
-                .split('')
-                .map(d => (isDisplay ? ICAO_NUMBERS[d]?.display : ICAO_NUMBERS[d]?.spoken) || d)
-                .join(separator);
+        function syncVhfToggle(checked) {
+            vhfFilterEnabled = Boolean(checked);
+            const t1 = document.getElementById('vhf-filter-toggle-1');
+            const t2 = document.getElementById('vhf-filter-toggle-2');
+            if (t1) t1.checked = vhfFilterEnabled;
+            if (t2) t2.checked = vhfFilterEnabled;
         }
 
         function convertToStrictIcaoDisplay(rawText) {
-            let out = String(rawText || '');
-
-            // 1. Pistes avec suffixe L/R/C (ex: 27R -> TOO SEV-EN Romeo)
-            out = out.replace(/\b(\d{2})([LRC])\b/g, (_, num, side) => {
-                return `${spellDigitsIcao(num, ' ', true)} ${NATO_MAP[side]?.word || side}`;
-            });
-
-            // 2. Postes / Portes alphanumériques (ex: B14 -> Bravo WUN FOW-ER, C09 -> Charlie ZEE-RO NIN-ER)
-            out = out.replace(/\b([A-Z])(\d{1,3})\b/g, (_, letter, digits) => {
-                return `${NATO_MAP[letter]?.word || letter} ${spellDigitsIcao(digits, ' ', true)}`;
-            });
-
-            // 3. Indicatifs compagnies (ex: AFR242 -> [Alfa Foxtrot Romeo TOO FOW-ER TOO])
-            out = out.replace(/\b([A-Z]{2,3})(\d{1,4})\b/g, (_, prefix, digits) => {
-                return `[${spellLettersNato(prefix, ' ')} ${spellDigitsIcao(digits, ' ', true)}]`;
-            });
-
-            // 4. Immatriculations avec tiret (ex: F-GTRB -> [Foxtrot Golf Tango Romeo Bravo])
-            out = out.replace(/\b([A-Z])-([A-Z]{2,5})\b/g, (_, first, rest) => {
-                return `[${spellLettersNato(first + rest, ' ')}]`;
-            });
-
-            // 5. Codes OACI 4 lettres (ex: LFBO -> [Lima Foxtrot Bravo Oscar])
-            out = out.replace(/\b([A-Z]{4})\b/g, (match) => {
-                if (ATC_ALLOWED_PLAIN_WORDS.has(match)) return match;
-                return `[${spellLettersNato(match, ' ')}]`;
-            });
-
-            // 6. Fréquences décimales (ex: 124.750 -> WUN TOO FOW-ER DAY-SEE-MAL SEV-EN FIFE ZEE-RO)
-            out = out.replace(/\b(\d{3})\.(\d{1,3})\b/g, (_, whole, dec) => {
-                return `${spellDigitsIcao(whole, ' ', true)} DAY-SEE-MAL ${spellDigitsIcao(dec, ' ', true)}`;
-            });
-
-            // 7. Niveaux de vol (ex: FL080 -> Flight Level ZEE-RO AIT ZEE-RO)
-            out = out.replace(/\bFL(\d{2,3})\b/gi, (_, fl) => {
-                return `Flight Level ${spellDigitsIcao(fl, ' ', true)}`;
-            });
-
-            // 8. Nombres restants
-            out = out.replace(/\b(\d{1,4})\b/g, (num) => {
-                if (num.length === 4 && num.endsWith('000') && num !== '0000') {
-                    return `${ICAO_NUMBERS[num[0]]?.display || num[0]} TOU-SAND`;
-                }
-                return spellDigitsIcao(num, ' ', true);
-            });
-
-            // 9. Lettres majuscules isolées restantes (ex: A -> Alfa)
-            out = out.replace(/\b([A-Z])\b/g, (letter) => {
-                return NATO_MAP[letter]?.word || letter;
-            });
-
-            return out;
+            return String(rawText || '').replace(/[0-9.]/g, ch => {
+                if (ICAO_NUMBERS[ch]) return ` ${ICAO_NUMBERS[ch].display} `;
+                return ch;
+            }).replace(/\s+/g, ' ').trim();
         }
 
-        function convertToStrictIcaoSpeech(rawText) {
-            let out = String(rawText || '').trim();
+        function convertToTtsPhoneticText(rawText) {
+            return String(rawText || '').replace(/[0-9.]/g, ch => {
+                if (ICAO_NUMBERS[ch]) return ` ${ICAO_NUMBERS[ch].spoken} `;
+                return ch;
+            }).replace(/\s+/g, ' ').trim();
+        }
 
-            // Si c'est une lettre isolée unique (ex: "C"), retourner directement son mot-code OTAN ("Charlie")
-            if (/^[A-Za-z]$/.test(out)) {
-                return NATO_MAP[out.toUpperCase()]?.word || out;
+        function stopAllAudioPlayback() {
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            } catch (e) {}
+            ['p1-wave', 'p2-wave'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('wave-paused');
+            });
+        }
+
+        function playVhfSquelchBurst() {
+            if (!soundEnabled || !vhfFilterEnabled) return;
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const bufferSize = Math.floor(audioCtx.sampleRate * 0.065);
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.05;
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                const bandpass = audioCtx.createBiquadFilter();
+                bandpass.type = 'bandpass';
+                bandpass.frequency.value = 1600;
+                bandpass.Q.value = 1.4;
+                noise.connect(bandpass);
+                bandpass.connect(audioCtx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        function speakRadioTransmission(rawText, profile, rateMult = 1.0, waveId = null) {
+            if (!soundEnabled) return;
+            stopAllAudioPlayback();
+            playVhfSquelchBurst();
+            const waveEl = waveId ? document.getElementById(waveId) : null;
+            if (waveEl) waveEl.classList.remove('wave-paused');
+
+            if (!('speechSynthesis' in window)) {
+                if (waveEl) waveEl.classList.add('wave-paused');
+                return;
             }
 
-            // 1. Pistes avec suffixe L/R/C (ex: 27R -> too, seven, Romeo)
-            out = out.replace(/\b(\d{2})([LRC])\b/g, (_, num, side) => {
-                return `${spellDigitsIcao(num, ', ', false)}, ${NATO_MAP[side]?.word || side}`;
-            });
+            const utter = new SpeechSynthesisUtterance(convertToTtsPhoneticText(rawText));
+            const prof = profile || resolveAccentProfile();
+            utter.lang = prof.lang || 'en-GB';
+            utter.pitch = prof.pitch || 1.0;
+            utter.rate = (prof.rate || 0.96) * rateMult;
 
-            // 2. Postes / Portes alphanumériques (ex: B14 -> Bravo, wun, fower)
-            out = out.replace(/\b([A-Z])(\d{1,3})\b/g, (_, letter, digits) => {
-                return `${NATO_MAP[letter]?.word || letter}, ${spellDigitsIcao(digits, ', ', false)}`;
-            });
+            const voices = window.speechSynthesis.getVoices();
+            if (voices && voices.length > 0) {
+                const exact = voices.find(v => v.lang && v.lang.toLowerCase() === utter.lang.toLowerCase());
+                const prefix = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(utter.lang.slice(0, 2).toLowerCase()));
+                if (exact) utter.voice = exact;
+                else if (prefix) utter.voice = prefix;
+            }
 
-            // 3. Indicatifs compagnies (ex: AFR242 -> Alfa, Foxtrot, Romeo, too, fower, too)
-            out = out.replace(/\b([A-Z]{2,3})(\d{1,4})\b/g, (_, prefix, digits) => {
-                return `${spellLettersNato(prefix, ', ')}, ${spellDigitsIcao(digits, ', ', false)}`;
-            });
+            utter.onend = () => {
+                playVhfSquelchBurst();
+                if (waveEl) waveEl.classList.add('wave-paused');
+            };
+            utter.onerror = () => {
+                if (waveEl) waveEl.classList.add('wave-paused');
+            };
+            window.speechSynthesis.speak(utter);
+        }
 
-            // 4. Immatriculations avec tiret (ex: F-GTRB -> Foxtrot, Golf, Tango, Romeo, Bravo)
-            out = out.replace(/\b([A-Z])-([A-Z]{2,5})\b/g, (_, first, rest) => {
-                return spellLettersNato(first + rest, ', ');
-            });
-
-            // 5. Codes OACI 4 lettres (ex: LFBO -> Lima, Foxtrot, Bravo, Oscar)
-            out = out.replace(/\b([A-Z]{4})\b/g, (match) => {
-                if (ATC_ALLOWED_PLAIN_WORDS.has(match)) return match;
-                return spellLettersNato(match, ', ');
-            });
-
-            // 6. Fréquences décimales (ex: 124.750 -> wun, too, fower, decimal, seven, fife, zero)
-            out = out.replace(/\b(\d{3})\.(\d{1,3})\b/g, (_, whole, dec) => {
-                return `${spellDigitsIcao(whole, ', ', false)}, decimal, ${spellDigitsIcao(dec, ', ', false)}`;
-            });
-
-            // 7. Niveaux de vol (ex: FL080 -> Flight Level, zero, ait, zero)
-            out = out.replace(/\bFL(\d{2,3})\b/gi, (_, fl) => {
-                return `Flight Level, ${spellDigitsIcao(fl, ', ', false)}`;
-            });
-
-            // 8. Nombres restants
-            out = out.replace(/\b(\d{1,4})\b/g, (num) => {
-                if (num.length === 4 && num.endsWith('000') && num !== '0000') {
-                    return `${ICAO_NUMBERS[num[0]]?.spoken || num[0]} thousand`;
+        function playToneFeedback(type) {
+            if (!soundEnabled) return;
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type === 'success' ? 'triangle' : 'sawtooth';
+                osc.frequency.setValueAtTime(type === 'success' ? 587.33 : 196.0, audioCtx.currentTime);
+                if (type === 'success') {
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.14);
                 }
-                return spellDigitsIcao(num, ', ', false);
-            });
-
-            // 9. Lettres majuscules isolées restantes (ex: "holding point A" -> "holding point Alfa")
-            out = out.replace(/\b([A-Z])\b/g, (letter) => {
-                return NATO_MAP[letter]?.word || letter;
-            });
-
-            return out;
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.23);
+            } catch (e) {}
         }
 
         // =========================================================================
-        // 4. RÉPERTOIRE DE 2 150+ TRANSMISSIONS & QUESTIONS UNIQUES
+        // 4. RÉPERTOIRE DE 2 150+ TRANSMISSIONS & QUESTIONS UNIQUES (SANS PARENTHÈSES)
         // =========================================================================
         const CURATED_TRANSMISSIONS = [
             { raw: 'AFR242, descend FL080, QNH 1013', theme: 'flight', catFr: 'Descente & Calage QNH', catEn: 'Descent & QNH Setting', askFr: 'Identifie le niveau de vol et le QNH transmis :', askEn: 'Identify the flight level and QNH transmitted:', ansFr: 'Niveau 080 — QNH 1013', ansEn: 'Flight Level 080 — QNH 1013', distFr: ['Niveau 180 — QNH 1013', 'Niveau 080 — QNH 1031', 'Niveau 060 — QNH 1003'], distEn: ['Flight Level 180 — QNH 1013', 'Flight Level 080 — QNH 1031', 'Flight Level 060 — QNH 1003'] },
             { raw: 'BAW918, contact London 124.750, squawk 4521', theme: 'flight', catFr: 'Fréquence & Transpondeur', catEn: 'Frequency & Squawk', askFr: 'Quelle fréquence et quel code squawk sont donnés ?', askEn: 'Which frequency and squawk code are assigned?', ansFr: 'Fréquence 124.750 — Squawk 4521', ansEn: 'Frequency 124.750 — Squawk 4521', distFr: ['Fréquence 124.570 — Squawk 4521', 'Fréquence 134.750 — Squawk 4251', 'Fréquence 124.750 — Squawk 5421'], distEn: ['Frequency 124.570 — Squawk 4521', 'Frequency 134.750 — Squawk 4251', 'Frequency 124.750 — Squawk 5421'] },
             { raw: 'MAYDAY MAYDAY MAYDAY, F-GTRB, engine fire, request immediate landing runway 27R', theme: 'distress', catFr: 'Appel de Détresse Mayday', catEn: 'Mayday Distress Call', askFr: 'Quelle est la nature de l\'urgence et la piste demandée ?', askEn: 'What is the emergency and requested runway?', ansFr: 'Feu moteur — Atterrissage immédiat piste 27R', ansEn: 'Engine fire — Immediate landing runway 27R', distFr: ['Panne radio — Piste 27L', 'Feu moteur — Piste 09R', 'Urgence médicale — Piste 27R'], distEn: ['Radio failure — Runway 27L', 'Engine fire — Runway 09R', 'Medical emergency — Runway 27R'] },
-            { raw: 'PAN PAN, PAN PAN, DLH404, passenger medical emergency, request priority approach', theme: 'distress', catFr: 'Appel d\'Urgence Pan-Pan', catEn: 'Pan-Pan Urgency Call', askFr: 'Quel message d\'urgence transmet Lufthansa 404 ?', askEn: 'What urgency call is Lufthansa 404 transmitting?', ansFr: 'PAN-PAN — Urgence médicale passager (approche prioritaire)', ansEn: 'PAN-PAN — Passenger medical emergency (priority approach)', distFr: ['MAYDAY — Perte hydraulique', 'PAN-PAN — Manque de carburant', 'Clairance de roulage poste A12'], distEn: ['MAYDAY — Hydraulic failure', 'PAN-PAN — Low fuel state', 'Taxi clearance stand A12'] },
+            { raw: 'PAN PAN, PAN PAN, DLH404, passenger medical emergency, request priority approach', theme: 'distress', catFr: 'Appel d\'Urgence Pan-Pan', catEn: 'Pan-Pan Urgency Call', askFr: 'Quel message d\'urgence transmet Lufthansa 404 ?', askEn: 'What urgency call is Lufthansa 404 transmitting?', ansFr: 'PAN-PAN — Urgence médicale passager', ansEn: 'PAN-PAN — Passenger medical emergency', distFr: ['MAYDAY — Perte hydraulique', 'PAN-PAN — Manque de carburant', 'Clairance de roulage poste A12'], distEn: ['MAYDAY — Hydraulic failure', 'PAN-PAN — Low fuel state', 'Taxi clearance stand A12'] },
             { raw: 'Ground, EZY512, stand B14, request refuel truck for 6500 kilograms', theme: 'refuel', catFr: 'Demande Ravitaillement', catEn: 'Refuel Request', askFr: 'Que demande EasyJet 512 au contrôle sol ?', askEn: 'What does EasyJet 512 request from Ground?', ansFr: 'Camion avitailleur pour 6 500 kg au poste B14', ansEn: 'Refuel truck for 6,500 kg at stand B14', distFr: ['Camion avitailleur pour 5 600 kg au poste B14', 'Repoussage au poste B14', 'Dégivrage au poste B41'], distEn: ['Refuel truck for 5,600 kg at stand B14', 'Pushback from stand B14', 'De-icing at stand B41'] },
-            { raw: 'Ground, RYR834, gate C09, request boarding clearance, 182 passengers on board', theme: 'boarding', catFr: 'Demande Embarquement', catEn: 'Boarding Request', askFr: 'Quelle autorisation demande Ryanair 834 ?', askEn: 'What clearance does Ryanair 834 request?', ansFr: 'Autorisation d\'embarquement porte C09 (182 passagers)', ansEn: 'Boarding clearance at gate C09 (182 passengers)', distFr: ['Autorisation de décollage piste 09', 'Ravitaillement porte C09', 'Repoussage porte C19'], distEn: ['Takeoff clearance runway 09', 'Refueling at gate C09', 'Pushback from gate C19'] },
+            { raw: 'Ground, RYR834, gate C09, request boarding clearance, 182 passengers on board', theme: 'boarding', catFr: 'Demande Embarquement', catEn: 'Boarding Request', askFr: 'Quelle autorisation demande Ryanair 834 ?', askEn: 'What clearance does Ryanair 834 request?', ansFr: 'Autorisation d\'embarquement porte C09 — 182 passagers', ansEn: 'Boarding clearance at gate C09 — 182 passengers', distFr: ['Autorisation de décollage piste 09', 'Ravitaillement porte C09', 'Repoussage porte C19'], distEn: ['Takeoff clearance runway 09', 'Refueling at gate C09', 'Pushback from gate C19'] },
             { raw: 'Tower, AAL119, holding point Alfa runway 25L, ready for departure', theme: 'takeoff', catFr: 'Demande Décollage', catEn: 'Runway & Takeoff Request', askFr: 'Où se trouve American 119 et quelle est sa demande ?', askEn: 'Where is American 119 and what is its request?', ansFr: 'Point d\'arrêt Alfa piste 25L — Prêt au départ', ansEn: 'Holding point Alfa runway 25L — Ready for departure', distFr: ['Point d\'arrêt Bravo piste 25R', 'En finale piste 25L', 'Au poste Alfa — Demande roulage'], distEn: ['Holding point Bravo runway 25R', 'On final runway 25L', 'At stand Alfa — Request taxi'] }
         ];
 
@@ -1896,6 +1960,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 const twy1 = taxiways[i % taxiways.length];
                 const twy2 = taxiways[(i + 7) % taxiways.length];
                 const qnh = 995 + (i % 38);
+                const altAtis = atisLetters[(i * 5 + 3) % atisLetters.length];
                 list.push({
                     id: `taxi_${i}`,
                     raw: `${cs}, stand ${gate}, information ${atis}, request taxi to runway ${rwy} via ${twy1} and ${twy2}, QNH ${qnh}`,
@@ -1904,17 +1969,17 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                     catEn: 'Taxi Request & Clearance',
                     askFr: `Identifie l'indicatif, la piste et le QNH de cette transmission :`,
                     askEn: `Identify the callsign, runway, and QNH in this transmission:`,
-                    ansFr: `${cs} — Piste ${rwy}, QNH ${qnh} (ATIS ${atis})`,
-                    ansEn: `${cs} — Runway ${rwy}, QNH ${qnh} (ATIS ${atis})`,
+                    ansFr: `${cs} — Piste ${rwy}, QNH ${qnh}, ATIS ${atis}`,
+                    ansEn: `${cs} — Runway ${rwy}, QNH ${qnh}, ATIS ${atis}`,
                     distFr: [
-                        `${cs} — Piste ${runways[(i + 3) % runways.length]}, QNH ${qnh + 10}`,
-                        `${callsigns[(i + 2) % callsigns.length]} — Piste ${rwy}, QNH ${qnh - 6}`,
-                        `${cs} — Piste ${runways[(i + 5) % runways.length]}, QNH ${qnh}`
+                        `${cs} — Piste ${runways[(i + 3) % runways.length]}, QNH ${qnh + 10}, ATIS ${atis}`,
+                        `${callsigns[(i + 2) % callsigns.length]} — Piste ${rwy}, QNH ${qnh - 6}, ATIS ${altAtis}`,
+                        `${cs} — Piste ${runways[(i + 5) % runways.length]}, QNH ${qnh}, ATIS ${altAtis}`
                     ],
                     distEn: [
-                        `${cs} — Runway ${runways[(i + 3) % runways.length]}, QNH ${qnh + 10}`,
-                        `${callsigns[(i + 2) % callsigns.length]} — Runway ${rwy}, QNH ${qnh - 6}`,
-                        `${cs} — Runway ${runways[(i + 5) % runways.length]}, QNH ${qnh}`
+                        `${cs} — Runway ${runways[(i + 3) % runways.length]}, QNH ${qnh + 10}, ATIS ${atis}`,
+                        `${callsigns[(i + 2) % callsigns.length]} — Runway ${rwy}, QNH ${qnh - 6}, ATIS ${altAtis}`,
+                        `${cs} — Runway ${runways[(i + 5) % runways.length]}, QNH ${qnh}, ATIS ${altAtis}`
                     ]
                 });
             }
@@ -1998,6 +2063,10 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 const freqDec = ['050', '125', '150', '225', '350', '475', '525', '600', '725', '850', '905', '975'][i % 12];
                 const isMayday = i % 3 === 0;
                 const sq = `${(i % 6) + 1}${(i % 7) + 1}${(i % 5) + 2}${(i % 6) + 1}`;
+                const modeTagFr = isMayday ? ' — Appel MAYDAY' : ` — Squawk ${sq}`;
+                const modeTagEn = isMayday ? ' — MAYDAY Call' : ` — Squawk ${sq}`;
+                const altModeFr = isMayday ? ` — Squawk ${sq}` : ' — Appel MAYDAY';
+                const altModeEn = isMayday ? ` — Squawk ${sq}` : ' — MAYDAY Call';
                 list.push({
                     id: `flt_${i}`,
                     raw: isMayday
@@ -2006,19 +2075,19 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                     theme: isMayday ? 'distress' : 'flight',
                     catFr: isMayday ? 'Appel de Détresse Mayday' : 'Niveau de Vol & Fréquence',
                     catEn: isMayday ? 'Mayday Distress Call' : 'Flight Level & Frequency',
-                    askFr: `Relève le niveau de vol (FL) et la fréquence radio :`,
-                    askEn: `Identify the flight level (FL) and radio frequency:`,
-                    ansFr: `FL${fl} — Fréquence ${freqWhole}.${freqDec}${isMayday ? ' (MAYDAY)' : ''}`,
-                    ansEn: `FL${fl} — Frequency ${freqWhole}.${freqDec}${isMayday ? ' (MAYDAY)' : ''}`,
+                    askFr: `Relève le niveau de vol, la fréquence et le statut de la transmission :`,
+                    askEn: `Identify the flight level, frequency, and transmission status:`,
+                    ansFr: `FL${fl} — Fréquence ${freqWhole}.${freqDec}${modeTagFr}`,
+                    ansEn: `FL${fl} — Frequency ${freqWhole}.${freqDec}${modeTagEn}`,
                     distFr: [
-                        `FL${fl + 20} — Fréquence ${freqWhole}.${freqDec}`,
-                        `FL${fl} — Fréquence ${freqWhole + 1}.${freqDec}`,
-                        `FL${fl - 10} — Fréquence 121.500`
+                        `FL${fl + 20} — Fréquence ${freqWhole}.${freqDec}${modeTagFr}`,
+                        `FL${fl} — Fréquence ${freqWhole + 1}.${freqDec}${altModeFr}`,
+                        `FL${fl - 10} — Fréquence 121.500${altModeFr}`
                     ],
                     distEn: [
-                        `FL${fl + 20} — Frequency ${freqWhole}.${freqDec}`,
-                        `FL${fl} — Frequency ${freqWhole + 1}.${freqDec}`,
-                        `FL${fl - 10} — Frequency 121.500`
+                        `FL${fl + 20} — Frequency ${freqWhole}.${freqDec}${modeTagEn}`,
+                        `FL${fl} — Frequency ${freqWhole + 1}.${freqDec}${altModeEn}`,
+                        `FL${fl - 10} — Frequency 121.500${altModeEn}`
                     ]
                 });
             }
@@ -2032,27 +2101,29 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             ];
             for (let i = 0; i < 430; i++) {
                 const ap = airports[i % airports.length];
+                const altAp = airports[(i + 2) % airports.length];
                 const reg = `${LETTERS[i % 26]}-${LETTERS[(i * 3 + 2) % 26]}${LETTERS[(i * 5 + 7) % 26]}${LETTERS[(i * 7 + 11) % 26]}${LETTERS[(i * 11 + 15) % 26]}`;
-                const spelled = reg.replace('-', '').split('').map(l => NATO_MAP[l].word).join(' ');
+                const altReg1 = `${reg.slice(0, -1)}${LETTERS[(i + 4) % 26]}`;
+                const altReg2 = `${LETTERS[(i + 1) % 26]}-${LETTERS[(i * 3 + 5) % 26]}${LETTERS[(i * 5 + 9) % 26]}${LETTERS[(i * 7 + 13) % 26]}Z`;
                 list.push({
                     id: `csg_${i}`,
                     raw: `${reg}, cleared direct ${ap.code}, squawk 2${(i % 6) + 1}${(i % 5) + 2}${(i % 4) + 3}`,
                     theme: 'callsign',
                     catFr: 'Indicatif & Route OACI',
                     catEn: 'Callsign & ICAO Route',
-                    askFr: `Quel indicatif et quel terrain (${ap.city}) sont épelés ?`,
-                    askEn: `Which callsign and airfield (${ap.city}) are spelled?`,
-                    ansFr: `${reg} (${spelled}) → ${ap.code}`,
-                    ansEn: `${reg} (${spelled}) → ${ap.code}`,
+                    askFr: `Quel indicatif et quel terrain sont épelés dans cette clairance ?`,
+                    askEn: `Which callsign and airfield are spelled in this clearance?`,
+                    ansFr: `${reg} → ${ap.code} — ${ap.city}`,
+                    ansEn: `${reg} → ${ap.code} — ${ap.city}`,
                     distFr: [
-                        `${reg.slice(0, -1)}Z → ${ap.code}`,
-                        `${reg} → ${airports[(i + 2) % airports.length].code}`,
-                        `F-${LETTERS[(i + 1) % 26]}XRA → ${ap.code}`
+                        `${altReg1} → ${ap.code} — ${ap.city}`,
+                        `${reg} → ${altAp.code} — ${altAp.city}`,
+                        `${altReg2} → ${altAp.code} — ${altAp.city}`
                     ],
                     distEn: [
-                        `${reg.slice(0, -1)}Z → ${ap.code}`,
-                        `${reg} → ${airports[(i + 2) % airports.length].code}`,
-                        `F-${LETTERS[(i + 1) % 26]}XRA → ${ap.code}`
+                        `${altReg1} → ${ap.code} — ${ap.city}`,
+                        `${reg} → ${altAp.code} — ${altAp.city}`,
+                        `${altReg2} → ${altAp.code} — ${altAp.city}`
                     ]
                 });
             }
@@ -2085,503 +2156,520 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         // =========================================================================
-        // 5. CATÉGORIES DE MISSIONS VOCALES PILOTE <-> CONTRÔLEUR ATC + TIRAGE ALÉATOIRE
+        // 5. 210+ MISSIONS VOCALES PILOTE <-> CONTRÔLEUR ATC (6 ÉCHANGES / 3-4 MIN)
         // =========================================================================
         const MISSION_CATEGORIES = [
-            { id: 'all', icon: '🎲', nameFr: 'Toutes Catégories (Aléatoire)', nameEn: 'All Categories (Random)', descFr: 'Tire au sort parmi tous les scénarios ATC.', descEn: 'Randomly selects from all ATC scenarios.' },
-            { id: 'distress', icon: '🚨', nameFr: 'Détresse & Urgence (Mayday / Pan-Pan)', nameEn: 'Distress & Emergency (Mayday / Pan-Pan)', descFr: 'Feu moteur, dépressurisation, urgence médicale, déroutement.', descEn: 'Engine fire, depressurization, medical emergency, diversion.' },
-            { id: 'landing', icon: '🛬', nameFr: 'Atterrissage & Approche ILS', nameEn: 'Landing & ILS Approach', descFr: 'Vecteurs radar, calage QNH, remise de gaz et autorisation d\'atterrir.', descEn: 'Radar vectors, QNH setting, go-around, and landing clearance.' },
-            { id: 'takeoff', icon: '🛫', nameFr: 'Décollage & Alignement Piste', nameEn: 'Takeoff & Runway Line-Up', descFr: 'Point d\'arrêt, alignement piste, vent et clairance de décollage.', descEn: 'Holding point, line-up, surface wind, and takeoff clearance.' },
-            { id: 'taxi', icon: '🚕', nameFr: 'Roulage & Clairance Sol (Taxi)', nameEn: 'Taxi Request & Ground Routing', descFr: 'Itinéraire voies de circulation, traversée de piste et QNH.', descEn: 'Taxiway routing, runway crossing, and QNH readback.' },
-            { id: 'refuel', icon: '⛽', nameFr: 'Ravitaillement Carburant (Refuel)', nameEn: 'Fuel & Refuel Request', descFr: 'Demande de camion avitailleur, quantité en kg et sécurité.', descEn: 'Refuel truck request, fuel uplift in kg, and stand safety.' },
-            { id: 'boarding', icon: '🧳', nameFr: 'Embarquement & Repoussage (Boarding)', nameEn: 'Boarding & Gate Pushback', descFr: 'Autorisation d\'embarquement passagers, porte et repoussage.', descEn: 'Passenger boarding clearance, gate assignment, and pushback.' }
+            { id: 'all', icon: '🎲', nameFr: 'Toutes Catégories (Aléatoire)', nameEn: 'All Categories (Random)', descFr: 'Tire au sort parmi plus de 210 scénarios complets de 3 à 4 min.', descEn: 'Randomly selects from 210+ full 3-4 minute ATC scenarios.' },
+            { id: 'distress', icon: '🚨', nameFr: 'Détresse & Urgence (Mayday / Pan-Pan)', nameEn: 'Distress & Emergency (Mayday / Pan-Pan)', descFr: 'Feu moteur, dépressurisation, urgence médicale, déroutement complet.', descEn: 'Engine fire, depressurization, medical emergency, full diversion.' },
+            { id: 'landing', icon: '🛬', nameFr: 'Atterrissage & Approche ILS', nameEn: 'Landing & ILS Approach', descFr: 'Arrivée STAR, vecteurs radar, interception ILS, QNH et atterrissage.', descEn: 'STAR arrival, radar vectors, ILS capture, QNH, and landing.' },
+            { id: 'takeoff', icon: '🛫', nameFr: 'Décollage & Départ IFR', nameEn: 'Takeoff & IFR Departure', descFr: 'Point d\'arrêt, alignement piste, clairance décollage et montée SID.', descEn: 'Holding point, line-up, takeoff clearance, and SID initial climb.' },
+            { id: 'taxi', icon: '🚕', nameFr: 'Roulage & Clairance Sol (Taxi)', nameEn: 'Taxi Request & Ground Routing', descFr: 'Mise en route, itinéraire taxiways, traversée de piste et fréquence tour.', descEn: 'Startup, taxiway routing, runway crossing, and tower handoff.' },
+            { id: 'refuel', icon: '⛽', nameFr: 'Ravitaillement Carburant (Refuel)', nameEn: 'Fuel & Refuel Operations', descFr: 'Demande avitailleur, quantité en kg, sécurité feux et fin d\'avitaillement.', descEn: 'Refuel truck request, uplift in kg, beacon safety, and completion.' },
+            { id: 'boarding', icon: '🧳', nameFr: 'Embarquement & Repoussage (Boarding)', nameEn: 'Boarding & Gate Pushback', descFr: 'Clairance embarquement, clôture passagers, repoussage et roulage.', descEn: 'Boarding clearance, passenger count, pushback, and taxi.' }
         ];
 
-        const ATC_MISSIONS = [
-            // --- DÉTRESSE ---
-            {
-                id: 'm_mayday_fire',
-                category: 'distress',
-                titleFr: 'Mayday — Feu Moteur & Déroutement Immédiat',
-                titleEn: 'Mayday — Engine Fire & Immediate Diversion',
-                callsign: 'BAW702',
-                callsignNato: 'Bravo Alfa Whiskey Sev-en Zee-ro Too',
-                accentId: 'en-GB',
-                steps: [
-                    {
-                        atcRaw: 'BAW702, London Mayday, roger engine fire, turn left heading 180, descend 3000 feet, vectors runway 09L',
-                        objFr: 'Collationne le cap 180, la descente 3000 pieds et la piste 09L.',
-                        objEn: 'Read back heading 180, descend 3000 feet, and runway 09L.',
-                        requiredTokens: ['180', '09'],
-                        altTokens: ['left', 'three', 'thousand', 'nine'],
-                        sampleReadback: 'Left heading 180, descending 3000 feet, runway 09L, BAW702',
-                        tokensHelper: ['Left heading 180', 'Descending 3000 feet', 'Runway 09L', 'BAW702']
-                    },
-                    {
-                        atcRaw: 'BAW702, emergency services standing by, runway 09L cleared to land, wind 090 degrees 14 knots',
-                        objFr: 'Collationne l\'autorisation d\'atterrissage d\'urgence piste 09L.',
-                        objEn: 'Read back emergency landing clearance runway 09L.',
-                        requiredTokens: ['land', '09'],
-                        altTokens: ['cleared', 'nine', 'left'],
-                        sampleReadback: 'Cleared to land runway 09L, BAW702',
-                        tokensHelper: ['Cleared to land', 'Runway 09L', 'BAW702']
-                    }
-                ]
-            },
-            {
-                id: 'm_panpan_medical',
-                category: 'distress',
-                titleFr: 'Pan-Pan — Urgence Médicale Passager',
-                titleEn: 'Pan-Pan — Passenger Medical Urgency',
-                callsign: 'AFR619',
-                callsignNato: 'Alfa Foxtrot Romeo Six Wun Nin-er',
-                accentId: 'fr-FR',
-                steps: [
-                    {
-                        atcRaw: 'AFR619, Paris Control, roger Pan-Pan medical, cleared direct LFPG, descend FL070, QNH 1015',
-                        objFr: 'Collationne la directe LFPG, la descente FL070 et le QNH 1015.',
-                        objEn: 'Read back direct LFPG, descend FL070, and QNH 1015.',
-                        requiredTokens: ['070', '1015'],
-                        altTokens: ['direct', 'seven', 'zero', 'five'],
-                        sampleReadback: 'Direct LFPG, descending FL070, QNH 1015, AFR619',
-                        tokensHelper: ['Direct LFPG', 'Descending FL070', 'QNH 1015', 'AFR619']
-                    }
-                ]
-            },
-            // --- ATTERRISSAGE ---
-            {
-                id: 'm_landing_ils',
-                category: 'landing',
-                titleFr: 'Approche ILS & Autorisation d\'Atterrissage',
-                titleEn: 'ILS Approach & Landing Clearance',
-                callsign: 'F-GTRB',
-                callsignNato: 'Foxtrot Golf Tango Romeo Bravo',
-                accentId: 'en-GB',
-                steps: [
-                    {
-                        atcRaw: 'F-GTRB, London Approach, descend FL080, QNH 1013, report established runway 27R',
-                        objFr: 'Collationne la descente niveau 080, le QNH 1013 et ton indicatif.',
-                        objEn: 'Read back descent FL080, QNH 1013, and your callsign.',
-                        requiredTokens: ['080', '1013'],
-                        altTokens: ['eight', 'zero', 'one', 'three'],
-                        sampleReadback: 'Descending FL080, QNH 1013, Foxtrot Golf Tango Romeo Bravo',
-                        tokensHelper: ['Descending FL080', 'QNH 1013', 'Runway 27R', 'Foxtrot Golf Tango Romeo Bravo']
-                    },
-                    {
-                        atcRaw: 'F-GTRB, wind 260 degrees 12 knots, runway 27R, cleared to land',
-                        objFr: 'Collationne l\'autorisation d\'atterrissage piste 27R avec ton indicatif.',
-                        objEn: 'Read back cleared to land runway 27R with your callsign.',
-                        requiredTokens: ['land', '27'],
-                        altTokens: ['two', 'seven', 'right'],
-                        sampleReadback: 'Cleared to land runway 27R, Foxtrot Golf Tango Romeo Bravo',
-                        tokensHelper: ['Cleared to land', 'Runway 27R', 'Foxtrot Golf Tango Romeo Bravo']
-                    }
-                ]
-            },
-            {
-                id: 'm_landing_crosswind',
-                category: 'landing',
-                titleFr: 'Approche Vent Traversier & Piste 14L',
-                titleEn: 'Crosswind Approach & Runway 14L',
-                callsign: 'DLH416',
-                callsignNato: 'Delta Lima Hotel FOW-ER WUN SIX',
-                accentId: 'de-DE',
-                steps: [
-                    {
-                        atcRaw: 'DLH416, Frankfurt Tower, wind 210 degrees 18 knots, runway 14L, cleared to land, QNH 1008',
-                        objFr: 'Collationne l\'atterrissage piste 14L et le QNH 1008.',
-                        objEn: 'Read back landing clearance runway 14L and QNH 1008.',
-                        requiredTokens: ['14', '1008'],
-                        altTokens: ['land', 'one', 'four', 'eight'],
-                        sampleReadback: 'Cleared to land runway 14L, QNH 1008, DLH416',
-                        tokensHelper: ['Cleared to land', 'Runway 14L', 'QNH 1008', 'DLH416']
-                    }
-                ]
-            },
-            // --- DÉCOLLAGE ---
-            {
-                id: 'm_takeoff_standard',
-                category: 'takeoff',
-                titleFr: 'Alignement & Décollage Piste 25L',
-                titleEn: 'Line-Up & Takeoff Clearance Runway 25L',
-                callsign: 'AAL119',
-                callsignNato: 'Alfa Alfa Lima WUN WUN NIN-ER',
-                accentId: 'en-US',
-                steps: [
-                    {
-                        atcRaw: 'AAL119, New York Tower, via Alfa line up and wait runway 25L',
-                        objFr: 'Collationne l\'alignement et l\'attente piste 25L via Alfa.',
-                        objEn: 'Read back line up and wait runway 25L via Alfa.',
-                        requiredTokens: ['25', 'alfa'],
-                        altTokens: ['line', 'wait', 'two', 'five'],
-                        sampleReadback: 'Line up and wait runway 25L via Alfa, AAL119',
-                        tokensHelper: ['Line up and wait', 'Runway 25L', 'Via Alfa', 'AAL119']
-                    },
-                    {
-                        atcRaw: 'AAL119, wind 240 degrees 10 knots, runway 25L, cleared for takeoff',
-                        objFr: 'Collationne l\'autorisation de décollage piste 25L.',
-                        objEn: 'Read back cleared for takeoff runway 25L.',
-                        requiredTokens: ['takeoff', '25'],
-                        altTokens: ['cleared', 'two', 'five', 'left'],
-                        sampleReadback: 'Cleared for takeoff runway 25L, AAL119',
-                        tokensHelper: ['Cleared for takeoff', 'Runway 25L', 'AAL119']
-                    }
-                ]
-            },
-            // --- ROULAGE (TAXI) ---
-            {
-                id: 'm_taxi_routing',
-                category: 'taxi',
-                titleFr: 'Clairance de Roulage & Traversée de Piste',
-                titleEn: 'Taxi Routing & Runway Crossing',
-                callsign: 'IBE615',
-                callsignNato: 'India Bravo Echo SIX WUN FIFE',
-                accentId: 'es-ES',
-                steps: [
-                    {
-                        atcRaw: 'IBE615, Madrid Ground, taxi to holding point runway 32R via Charlie and Delta, QNH 1022',
-                        objFr: 'Collationne le roulage vers piste 32R via Charlie et Delta, QNH 1022.',
-                        objEn: 'Read back taxi to runway 32R via Charlie and Delta, QNH 1022.',
-                        requiredTokens: ['32', '1022'],
-                        altTokens: ['charlie', 'delta', 'taxi'],
-                        sampleReadback: 'Taxi holding point runway 32R via Charlie and Delta, QNH 1022, IBE615',
-                        tokensHelper: ['Taxi runway 32R', 'Via Charlie and Delta', 'QNH 1022', 'IBE615']
-                    }
-                ]
-            },
-            // --- RAVITAILLEMENT (REFUEL) ---
-            {
-                id: 'm_refuel_ops',
-                category: 'refuel',
-                titleFr: 'Demande Avitailleur & Sécurité Carburant',
-                titleEn: 'Refuel Truck Request & Fuel Safety',
-                callsign: 'EZY512',
-                callsignNato: 'Echo Zulu Yankee FIFE WUN TOO',
-                accentId: 'en-GB',
-                steps: [
-                    {
-                        atcRaw: 'EZY512, Ground, refuel truck dispatched to stand B14 for 6500 kilograms, keep anti-collision beacons off',
-                        objFr: 'Confirme le poste B14, les 6500 kg et les feux anticollision coupés.',
-                        objEn: 'Confirm stand B14, 6500 kg uplift, and beacons off.',
-                        requiredTokens: ['14', '6500'],
-                        altTokens: ['bravo', 'six', 'five', 'beacons'],
-                        sampleReadback: 'Stand B14, 6500 kilograms, beacons off, EZY512',
-                        tokensHelper: ['Stand B14', '6500 kilograms', 'Beacons off', 'EZY512']
-                    }
-                ]
-            },
-            // --- EMBARQUEMENT & REPOUSSAGE (BOARDING) ---
-            {
-                id: 'm_boarding_pushback',
-                category: 'boarding',
-                titleFr: 'Embarquement Porte K12 & Repoussage Sol',
-                titleEn: 'Boarding Gate K12 & Ground Pushback',
-                callsign: 'AFR418',
-                callsignNato: 'Alfa Foxtrot Romeo FOW-ER WUN AIT',
-                accentId: 'fr-FR',
-                steps: [
-                    {
-                        atcRaw: 'AFR418, Paris Ground, boarding approved stand K12, QNH 1021, report ready for pushback',
-                        objFr: 'Confirme l\'embarquement poste K12 et le QNH 1021.',
-                        objEn: 'Confirm boarding stand K12 and QNH 1021.',
-                        requiredTokens: ['1021', '12'],
-                        altTokens: ['kilo', 'one', 'two', 'boarding'],
-                        sampleReadback: 'Boarding approved stand K12, QNH 1021, AFR418',
-                        tokensHelper: ['Boarding approved', 'Stand K12', 'QNH 1021', 'AFR418']
-                    },
-                    {
-                        atcRaw: 'AFR418, pushback and start approved facing west, taxi runway 26R via Bravo',
-                        objFr: 'Collationne le repoussage et le roulage piste 26R via Bravo.',
-                        objEn: 'Read back pushback and taxi to runway 26R via Bravo.',
-                        requiredTokens: ['26', 'bravo'],
-                        altTokens: ['pushback', 'taxi', 'two', 'six'],
-                        sampleReadback: 'Pushback approved, taxi runway 26R via Bravo, AFR418',
-                        tokensHelper: ['Pushback approved', 'Runway 26R', 'Via Bravo', 'AFR418']
-                    }
-                ]
+        function buildAtcMissions200Plus() {
+            const missions = [];
+            const fleet = [
+                { cs: 'AFR242', nato: 'Alfa Foxtrot Romeo TOO FOW-ER TOO', accent: 'fr-FR', hub: 'Paris CDG', icao: 'LFPG' },
+                { cs: 'BAW702', nato: 'Bravo Alfa Whiskey SEV-EN ZEE-RO TOO', accent: 'en-GB', hub: 'London Heathrow', icao: 'EGLL' },
+                { cs: 'DLH416', nato: 'Delta Lima Hotel FOW-ER WUN SIX', accent: 'de-DE', hub: 'Frankfurt', icao: 'EDDF' },
+                { cs: 'AAL119', nato: 'Alfa Alfa Lima WUN WUN NIN-ER', accent: 'en-US', hub: 'New York JFK', icao: 'KJFK' },
+                { cs: 'IBE615', nato: 'India Bravo Echo SIX WUN FIFE', accent: 'es-ES', hub: 'Madrid Barajas', icao: 'LEMD' },
+                { cs: 'AZA331', nato: 'Alfa Zulu Alfa TREE TREE WUN', accent: 'it-IT', hub: 'Roma Fiumicino', icao: 'LIRF' },
+                { cs: 'QFA012', nato: 'Quebec Foxtrot Alfa ZEE-RO WUN TOO', accent: 'en-AU', hub: 'Melbourne', icao: 'YMML' },
+                { cs: 'AIC143', nato: 'Alfa India Charlie WUN FOW-ER TREE', accent: 'en-IN', hub: 'Mumbai', icao: 'VABB' },
+                { cs: 'F-GTRB', nato: 'Foxtrot Golf Tango Romeo Bravo', accent: 'fr-FR', hub: 'Toulouse Blagnac', icao: 'LFBO' },
+                { cs: 'G-EZTA', nato: 'Golf Echo Zulu Tango Alfa', accent: 'en-GB', hub: 'London Gatwick', icao: 'EGKK' },
+                { cs: 'D-AIWC', nato: 'Delta Alfa India Whiskey Charlie', accent: 'de-DE', hub: 'Munich', icao: 'EDDM' },
+                { cs: 'EC-MNB', nato: 'Echo Charlie Mike November Bravo', accent: 'es-ES', hub: 'Barcelona', icao: 'LEBL' }
+            ];
+            const runways = ['04L', '07C', '09R', '14L', '18C', '22L', '25R', '27L', '32R', '36L'];
+            const stands = ['A08', 'B14', 'C09', 'D21', 'E05', 'F17', 'G11', 'H04', 'K12', 'M03'];
+            const twyPairs = [
+                ['Alfa', 'Bravo'], ['Charlie', 'Delta'], ['Echo', 'Foxtrot'], ['Golf', 'Hotel'],
+                ['Juliett', 'Kilo'], ['Lima', 'Mike'], ['November', 'Oscar'], ['Papa', 'Quebec'],
+                ['Romeo', 'Sierra'], ['Tango', 'Uniform']
+            ];
+
+            // 1. 36 SCÉNARIOS COMPLETS : DÉTRESSE & URGENCE (6 ÉCHANGES CHACUN = 3-4 MIN)
+            const distressTemplates = [
+                { type: 'engine fire', fr: 'Feu moteur droit', en: 'Right engine fire', call: 'MAYDAY' },
+                { type: 'cabin depressurization', fr: 'Dépressurisation cabine', en: 'Cabin depressurization', call: 'MAYDAY' },
+                { type: 'dual hydraulic failure', fr: 'Double panne hydraulique', en: 'Dual hydraulic failure', call: 'MAYDAY' },
+                { type: 'passenger cardiac emergency', fr: 'Urgence cardiaque passager', en: 'Passenger cardiac emergency', call: 'PAN PAN' },
+                { type: 'minimum fuel state', fr: 'Niveau carburant critique', en: 'Minimum fuel urgency', call: 'PAN PAN' },
+                { type: 'windshield crack', fr: 'Fissure pare-brise cockpit', en: 'Cockpit windshield crack', call: 'PAN PAN' }
+            ];
+            for (let i = 0; i < 36; i++) {
+                const f = fleet[i % fleet.length];
+                const d = distressTemplates[i % distressTemplates.length];
+                const rwy = runways[(i * 3) % runways.length];
+                const flInit = 240 + ((i % 8) * 10);
+                const flDesc = 70 + ((i % 5) * 10);
+                const hdg = String(((i * 25) % 330) + 10).padStart(3, '0');
+                const qnh = 998 + (i % 26);
+                const sq = `7700`;
+                const twy = twyPairs[i % twyPairs.length][0];
+                missions.push({
+                    id: `m_distress_${i}`,
+                    category: 'distress',
+                    titleFr: `${d.call} — ${d.fr} vers ${f.hub}`,
+                    titleEn: `${d.call} — ${d.en} to ${f.hub}`,
+                    callsign: f.cs,
+                    callsignNato: f.nato,
+                    accentId: f.accent,
+                    steps: [
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Control, roger ${d.call} ${d.type}, squawk ${sq}, turn left heading ${hdg}`,
+                            objFr: `Collationne le transpondeur ${sq} et le cap gauche ${hdg}.`,
+                            objEn: `Read back squawk ${sq} and left heading ${hdg}.`,
+                            requiredTokens: ['7700', hdg],
+                            altTokens: ['squawk', 'heading', 'left'],
+                            sampleReadback: `Squawk 7700, left heading ${hdg}, ${f.cs}`,
+                            tokensHelper: ['Squawk 7700', `Left heading ${hdg}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, emergency descent approved from FL${flInit} to FL${flDesc}, report souls on board and fuel remaining`,
+                            objFr: `Collationne la descente d'urgence vers FL${flDesc} et précise les personnes à bord.`,
+                            objEn: `Read back emergency descent to FL${flDesc} and report souls on board.`,
+                            requiredTokens: [String(flDesc), 'souls'],
+                            altTokens: ['descending', 'passengers', 'fuel'],
+                            sampleReadback: `Descending FL${flDesc}, 164 souls on board, ${f.cs}`,
+                            tokensHelper: [`Descending FL${flDesc}`, '164 souls on board', f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, cleared direct ${f.icao}, descend altitude 3000 feet, QNH ${qnh}`,
+                            objFr: `Collationne la directe ${f.icao}, l'altitude 3000 pieds et le QNH ${qnh}.`,
+                            objEn: `Read back direct ${f.icao}, altitude 3000 feet, and QNH ${qnh}.`,
+                            requiredTokens: ['3000', String(qnh)],
+                            altTokens: ['direct', 'qnh', 'feet'],
+                            sampleReadback: `Direct ${f.icao}, descending 3000 feet, QNH ${qnh}, ${f.cs}`,
+                            tokensHelper: [`Direct ${f.icao}`, 'Descending 3000 feet', `QNH ${qnh}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, turn right heading 270, intercept ILS runway ${rwy}, contact Tower 118.700`,
+                            objFr: `Collationne l'interception ILS piste ${rwy} et le passage Tour sur 118.700.`,
+                            objEn: `Read back ILS runway ${rwy} intercept and Tower frequency 118.700.`,
+                            requiredTokens: [rwy.slice(0, 2), '118'],
+                            altTokens: ['ils', 'tower', 'heading'],
+                            sampleReadback: `Intercepting ILS runway ${rwy}, Tower 118.700, ${f.cs}`,
+                            tokensHelper: [`ILS runway ${rwy}`, 'Tower 118.700', f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Tower, fire trucks standing by, wind 250 degrees 14 knots, runway ${rwy} cleared to land`,
+                            objFr: `Collationne l'autorisation d'atterrissage d'urgence piste ${rwy}.`,
+                            objEn: `Read back emergency landing clearance runway ${rwy}.`,
+                            requiredTokens: ['land', rwy.slice(0, 2)],
+                            altTokens: ['cleared', 'runway'],
+                            sampleReadback: `Cleared to land runway ${rwy}, ${f.cs}`,
+                            tokensHelper: ['Cleared to land', `Runway ${rwy}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, vacate runway via ${twy} and stop immediately for emergency inspection`,
+                            objFr: `Confirme le dégagement de piste via ${twy} et l'arrêt immédiat.`,
+                            objEn: `Confirm vacating runway via ${twy} and immediate stop.`,
+                            requiredTokens: [twy.toLowerCase(), 'stop'],
+                            altTokens: ['vacating', 'runway'],
+                            sampleReadback: `Vacating via ${twy}, stopping immediately, ${f.cs}`,
+                            tokensHelper: [`Vacating via ${twy}`, 'Stopping immediately', f.cs]
+                        }
+                    ]
+                });
             }
-        ];
+
+            // 2. 36 SCÉNARIOS COMPLETS : ATTERRISSAGE & APPROCHE ILS (6 ÉCHANGES CHACUN)
+            for (let i = 0; i < 36; i++) {
+                const f = fleet[(i + 2) % fleet.length];
+                const rwy = runways[(i * 2 + 1) % runways.length];
+                const qnh = 1002 + (i % 25);
+                const spd = 180 - ((i % 4) * 10);
+                const hdg = String(((i * 20) % 320) + 20).padStart(3, '0');
+                const twy = twyPairs[(i + 1) % twyPairs.length][0];
+                const stand = stands[i % stands.length];
+                missions.push({
+                    id: `m_landing_${i}`,
+                    category: 'landing',
+                    titleFr: `Approche ILS & Atterrissage Piste ${rwy} — ${f.hub}`,
+                    titleEn: `ILS Approach & Landing Runway ${rwy} — ${f.hub}`,
+                    callsign: f.cs,
+                    callsignNato: f.nato,
+                    accentId: f.accent,
+                    steps: [
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Approach, identified, descend FL110, reduce speed ${spd} knots`,
+                            objFr: `Collationne la descente niveau 110 et la réduction de vitesse à ${spd} nœuds.`,
+                            objEn: `Read back descent FL110 and speed reduction to ${spd} knots.`,
+                            requiredTokens: ['110', String(spd)],
+                            altTokens: ['descend', 'speed', 'knots'],
+                            sampleReadback: `Descending FL110, speed ${spd} knots, ${f.cs}`,
+                            tokensHelper: ['Descending FL110', `Speed ${spd} knots`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, descend altitude 4000 feet, QNH ${qnh}, fly heading ${hdg}`,
+                            objFr: `Collationne l'altitude 4000 pieds, le QNH ${qnh} et le cap ${hdg}.`,
+                            objEn: `Read back altitude 4000 feet, QNH ${qnh}, and heading ${hdg}.`,
+                            requiredTokens: ['4000', String(qnh)],
+                            altTokens: [hdg, 'qnh', 'feet'],
+                            sampleReadback: `Descending 4000 feet, QNH ${qnh}, heading ${hdg}, ${f.cs}`,
+                            tokensHelper: ['Descending 4000 feet', `QNH ${qnh}`, `Heading ${hdg}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, cleared ILS approach runway ${rwy}, report established on the localizer`,
+                            objFr: `Collationne l'autorisation d'approche ILS piste ${rwy}.`,
+                            objEn: `Read back cleared ILS approach runway ${rwy}.`,
+                            requiredTokens: ['ils', rwy.slice(0, 2)],
+                            altTokens: ['cleared', 'approach', 'runway'],
+                            sampleReadback: `Cleared ILS approach runway ${rwy}, ${f.cs}`,
+                            tokensHelper: [`Cleared ILS approach runway ${rwy}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, established localizer, contact ${f.hub} Tower 119.250`,
+                            objFr: `Collationne le passage avec la Tour sur la fréquence 119.250.`,
+                            objEn: `Read back Tower handoff frequency 119.250.`,
+                            requiredTokens: ['119', '250'],
+                            altTokens: ['tower', 'contact'],
+                            sampleReadback: `Contacting Tower 119.250, ${f.cs}`,
+                            tokensHelper: ['Tower 119.250', f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Tower, wind 240 degrees 11 knots, runway ${rwy}, cleared to land`,
+                            objFr: `Collationne l'autorisation d'atterrissage piste ${rwy}.`,
+                            objEn: `Read back cleared to land runway ${rwy}.`,
+                            requiredTokens: ['land', rwy.slice(0, 2)],
+                            altTokens: ['cleared', 'runway'],
+                            sampleReadback: `Cleared to land runway ${rwy}, ${f.cs}`,
+                            tokensHelper: ['Cleared to land', `Runway ${rwy}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, vacate left via ${twy}, contact Ground 121.800 for stand ${stand}`,
+                            objFr: `Collationne le dégagement via ${twy} et la fréquence Sol 121.800.`,
+                            objEn: `Read back vacating via ${twy} and Ground 121.800.`,
+                            requiredTokens: [twy.toLowerCase(), '121'],
+                            altTokens: ['ground', 'vacate', stand.toLowerCase()],
+                            sampleReadback: `Vacating via ${twy}, Ground 121.800, ${f.cs}`,
+                            tokensHelper: [`Vacating via ${twy}`, 'Ground 121.800', f.cs]
+                        }
+                    ]
+                });
+            }
+
+            // 3. 36 SCÉNARIOS COMPLETS : DÉCOLLAGE & DÉPART IFR (6 ÉCHANGES CHACUN)
+            for (let i = 0; i < 36; i++) {
+                const f = fleet[(i + 4) % fleet.length];
+                const rwy = runways[(i * 4 + 2) % runways.length];
+                const twy = twyPairs[(i + 2) % twyPairs.length][0];
+                const flClimb = 120 + ((i % 7) * 20);
+                const sq = `3${(i % 6) + 1}${(i % 5) + 2}${(i % 7) + 1}`;
+                const freqDep = `124.${15 + (i % 70)}`;
+                missions.push({
+                    id: `m_takeoff_${i}`,
+                    category: 'takeoff',
+                    titleFr: `Départ IFR & Décollage Piste ${rwy} — ${f.hub}`,
+                    titleEn: `IFR Departure & Takeoff Runway ${rwy} — ${f.hub}`,
+                    callsign: f.cs,
+                    callsignNato: f.nato,
+                    accentId: f.accent,
+                    steps: [
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Delivery, cleared to destination via SID Alfa 4, climb FL${flClimb}, squawk ${sq}`,
+                            objFr: `Collationne la montée initiale FL${flClimb} et le squawk ${sq}.`,
+                            objEn: `Read back initial climb FL${flClimb} and squawk ${sq}.`,
+                            requiredTokens: [String(flClimb), sq],
+                            altTokens: ['cleared', 'squawk', 'climb'],
+                            sampleReadback: `Cleared via SID Alfa 4, climb FL${flClimb}, squawk ${sq}, ${f.cs}`,
+                            tokensHelper: [`Climb FL${flClimb}`, `Squawk ${sq}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, contact ${f.hub} Tower on 118.450 approaching holding point ${twy}`,
+                            objFr: `Collationne le passage avec la Tour sur 118.450 au point d'arrêt ${twy}.`,
+                            objEn: `Read back Tower 118.450 at holding point ${twy}.`,
+                            requiredTokens: ['118', twy.toLowerCase()],
+                            altTokens: ['tower', 'holding'],
+                            sampleReadback: `Tower 118.450 holding point ${twy}, ${f.cs}`,
+                            tokensHelper: ['Tower 118.450', `Holding point ${twy}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Tower, hold short of runway ${rwy}, landing traffic on short final`,
+                            objFr: `Collationne l'attente avant la piste ${rwy}.`,
+                            objEn: `Read back hold short of runway ${rwy}.`,
+                            requiredTokens: ['hold', rwy.slice(0, 2)],
+                            altTokens: ['short', 'runway'],
+                            sampleReadback: `Holding short runway ${rwy}, ${f.cs}`,
+                            tokensHelper: [`Holding short runway ${rwy}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, via ${twy} line up and wait runway ${rwy}`,
+                            objFr: `Collationne l'alignement et l'attente piste ${rwy} via ${twy}.`,
+                            objEn: `Read back line up and wait runway ${rwy} via ${twy}.`,
+                            requiredTokens: ['line', rwy.slice(0, 2)],
+                            altTokens: [twy.toLowerCase(), 'wait'],
+                            sampleReadback: `Line up and wait runway ${rwy} via ${twy}, ${f.cs}`,
+                            tokensHelper: ['Line up and wait', `Runway ${rwy}`, `Via ${twy}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, wind 280 degrees 15 knots, runway ${rwy}, cleared for takeoff`,
+                            objFr: `Collationne l'autorisation de décollage piste ${rwy}.`,
+                            objEn: `Read back cleared for takeoff runway ${rwy}.`,
+                            requiredTokens: ['takeoff', rwy.slice(0, 2)],
+                            altTokens: ['cleared', 'runway'],
+                            sampleReadback: `Cleared for takeoff runway ${rwy}, ${f.cs}`,
+                            tokensHelper: ['Cleared for takeoff', `Runway ${rwy}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, airborne, contact Departure on ${freqDep}, good day`,
+                            objFr: `Collationne le passage avec les Départs sur ${freqDep}.`,
+                            objEn: `Read back Departure frequency ${freqDep}.`,
+                            requiredTokens: ['124', 'departure'],
+                            altTokens: [freqDep, 'contact'],
+                            sampleReadback: `Contacting Departure ${freqDep}, ${f.cs}`,
+                            tokensHelper: [`Departure ${freqDep}`, f.cs]
+                        }
+                    ]
+                });
+            }
+
+            // 4. 34 SCÉNARIOS COMPLETS : ROULAGE & CLAIRANCE SOL (6 ÉCHANGES CHACUN)
+            for (let i = 0; i < 34; i++) {
+                const f = fleet[(i + 6) % fleet.length];
+                const stand = stands[(i + 1) % stands.length];
+                const rwy = runways[(i * 3 + 2) % runways.length];
+                const [twy1, twy2] = twyPairs[(i + 3) % twyPairs.length];
+                const qnh = 1005 + (i % 22);
+                missions.push({
+                    id: `m_taxi_${i}`,
+                    category: 'taxi',
+                    titleFr: `Roulage Sol & Traversée de Piste — ${f.hub}`,
+                    titleEn: `Ground Taxi Routing & Runway Crossing — ${f.hub}`,
+                    callsign: f.cs,
+                    callsignNato: f.nato,
+                    accentId: f.accent,
+                    steps: [
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Ground, startup approved, information Bravo current, QNH ${qnh}`,
+                            objFr: `Collationne la mise en route approuvée et le QNH ${qnh}.`,
+                            objEn: `Read back startup approved and QNH ${qnh}.`,
+                            requiredTokens: ['startup', String(qnh)],
+                            altTokens: ['approved', 'qnh', 'bravo'],
+                            sampleReadback: `Startup approved, QNH ${qnh}, ${f.cs}`,
+                            tokensHelper: ['Startup approved', `QNH ${qnh}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, taxi to holding point runway ${rwy} via ${twy1} and ${twy2}`,
+                            objFr: `Collationne le roulage vers piste ${rwy} via ${twy1} et ${twy2}.`,
+                            objEn: `Read back taxi to runway ${rwy} via ${twy1} and ${twy2}.`,
+                            requiredTokens: [rwy.slice(0, 2), twy1.toLowerCase()],
+                            altTokens: [twy2.toLowerCase(), 'taxi'],
+                            sampleReadback: `Taxi holding point runway ${rwy} via ${twy1} and ${twy2}, ${f.cs}`,
+                            tokensHelper: [`Taxi runway ${rwy}`, `Via ${twy1} and ${twy2}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, give way to company Boeing 737 passing left to right on ${twy2}`,
+                            objFr: `Confirme que tu cèdes le passage au trafic sur ${twy2}.`,
+                            objEn: `Confirm giving way to traffic on ${twy2}.`,
+                            requiredTokens: ['give', twy2.toLowerCase()],
+                            altTokens: ['way', 'traffic', 'hold'],
+                            sampleReadback: `Giving way to traffic on ${twy2}, ${f.cs}`,
+                            tokensHelper: [`Giving way on ${twy2}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, hold short of runway 09L at intersection ${twy2}`,
+                            objFr: `Collationne l'arrêt avant la piste 09L à l'intersection ${twy2}.`,
+                            objEn: `Read back hold short of runway 09L at ${twy2}.`,
+                            requiredTokens: ['hold', '09'],
+                            altTokens: ['short', twy2.toLowerCase()],
+                            sampleReadback: `Holding short runway 09L at ${twy2}, ${f.cs}`,
+                            tokensHelper: ['Holding short runway 09L', `At ${twy2}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, cross runway 09L without delay, report vacated`,
+                            objFr: `Collationne la traversée immédiate de la piste 09L.`,
+                            objEn: `Read back immediate crossing of runway 09L.`,
+                            requiredTokens: ['cross', '09'],
+                            altTokens: ['runway', 'vacated'],
+                            sampleReadback: `Crossing runway 09L, will report vacated, ${f.cs}`,
+                            tokensHelper: ['Crossing runway 09L', 'Report vacated', f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, runway vacated, continue via ${twy1} to stand ${stand}`,
+                            objFr: `Collationne la poursuite du roulage via ${twy1} vers le poste ${stand}.`,
+                            objEn: `Read back taxi via ${twy1} to stand ${stand}.`,
+                            requiredTokens: [twy1.toLowerCase(), stand.toLowerCase()],
+                            altTokens: ['stand', 'continue'],
+                            sampleReadback: `Continue via ${twy1} to stand ${stand}, ${f.cs}`,
+                            tokensHelper: [`Via ${twy1}`, `Stand ${stand}`, f.cs]
+                        }
+                    ]
+                });
+            }
+
+            // 5. 34 SCÉNARIOS COMPLETS : RAVITAILLEMENT CARBURANT (6 ÉCHANGES CHACUN)
+            for (let i = 0; i < 34; i++) {
+                const f = fleet[(i + 8) % fleet.length];
+                const stand = stands[(i + 2) % stands.length];
+                const fuelKg = (4 + (i % 20)) * 500;
+                const qnh = 1008 + (i % 18);
+                missions.push({
+                    id: `m_refuel_${i}`,
+                    category: 'refuel',
+                    titleFr: `Opérations Avitaillement ${fuelKg} kg — Poste ${stand}`,
+                    titleEn: `Refueling Operations ${fuelKg} kg — Stand ${stand}`,
+                    callsign: f.cs,
+                    callsignNato: f.nato,
+                    accentId: f.accent,
+                    steps: [
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Ground, confirm your stand number and fuel uplift required`,
+                            objFr: `Indique ton poste ${stand} et ta demande de ${fuelKg} kilogrammes.`,
+                            objEn: `Report stand ${stand} and request ${fuelKg} kilograms uplift.`,
+                            requiredTokens: [stand.toLowerCase(), String(fuelKg)],
+                            altTokens: ['stand', 'kilograms', 'fuel'],
+                            sampleReadback: `Stand ${stand}, request ${fuelKg} kilograms fuel, ${f.cs}`,
+                            tokensHelper: [`Stand ${stand}`, `${fuelKg} kilograms`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, refuel truck dispatched to stand ${stand}, switch off anti-collision beacons`,
+                            objFr: `Confirme que les feux anticollision sont éteints au poste ${stand}.`,
+                            objEn: `Confirm anti-collision beacons switched off at stand ${stand}.`,
+                            requiredTokens: ['beacons', 'off'],
+                            altTokens: [stand.toLowerCase(), 'switched'],
+                            sampleReadback: `Anti-collision beacons off, stand ${stand}, ${f.cs}`,
+                            tokensHelper: ['Beacons off', `Stand ${stand}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, confirm parking brake set and no passengers boarding during refueling`,
+                            objFr: `Confirme le frein de parc serré et aucun embarquement en cours.`,
+                            objEn: `Confirm parking brake set and no boarding in progress.`,
+                            requiredTokens: ['brake', 'set'],
+                            altTokens: ['parking', 'boarding', 'confirmed'],
+                            sampleReadback: `Parking brake set, no boarding in progress, ${f.cs}`,
+                            tokensHelper: ['Parking brake set', 'No boarding', f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, fuel bowser connected, delivering ${fuelKg} kilograms Jet A1`,
+                            objFr: `Accuse réception de la livraison de ${fuelKg} kg de carburant.`,
+                            objEn: `Acknowledge delivery of ${fuelKg} kg fuel uplift.`,
+                            requiredTokens: [String(fuelKg)],
+                            altTokens: ['roger', 'copied', 'fuel'],
+                            sampleReadback: `Roger, ${fuelKg} kilograms, ${f.cs}`,
+                            tokensHelper: [`Roger ${fuelKg} kilograms`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, refueling completed, fuel truck clear of stand ${stand}`,
+                            objFr: `Confirme la fin du ravitaillement et le dégagement du camion au poste ${stand}.`,
+                            objEn: `Confirm refueling complete and truck clear at stand ${stand}.`,
+                            requiredTokens: ['clear', stand.toLowerCase()],
+                            altTokens: ['refueling', 'completed'],
+                            sampleReadback: `Refueling completed, stand ${stand} clear, ${f.cs}`,
+                            tokensHelper: ['Refueling completed', `Stand ${stand} clear`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, QNH ${qnh}, report ready for boarding clearance`,
+                            objFr: `Collationne le QNH ${qnh} et indique que tu es prêt pour l'embarquement.`,
+                            objEn: `Read back QNH ${qnh} and report ready for boarding.`,
+                            requiredTokens: [String(qnh), 'boarding'],
+                            altTokens: ['ready', 'qnh'],
+                            sampleReadback: `QNH ${qnh}, ready for boarding, ${f.cs}`,
+                            tokensHelper: [`QNH ${qnh}`, 'Ready for boarding', f.cs]
+                        }
+                    ]
+                });
+            }
+
+            // 6. 34 SCÉNARIOS COMPLETS : EMBARQUEMENT & REPOUSSAGE (6 ÉCHANGES CHACUN)
+            for (let i = 0; i < 34; i++) {
+                const f = fleet[(i + 10) % fleet.length];
+                const stand = stands[(i + 3) % stands.length];
+                const pax = 120 + (i * 2);
+                const rwy = runways[(i * 2 + 3) % runways.length];
+                const twy = twyPairs[(i + 4) % twyPairs.length][0];
+                const qnh = 1010 + (i % 16);
+                missions.push({
+                    id: `m_boarding_${i}`,
+                    category: 'boarding',
+                    titleFr: `Embarquement ${pax} Passagers & Repoussage — Porte ${stand}`,
+                    titleEn: `Boarding ${pax} Passengers & Pushback — Gate ${stand}`,
+                    callsign: f.cs,
+                    callsignNato: f.nato,
+                    accentId: f.accent,
+                    steps: [
+                        {
+                            atcRaw: `${f.cs}, ${f.hub} Ground, boarding approved at gate ${stand}, report passenger count when complete`,
+                            objFr: `Collationne l'autorisation d'embarquement porte ${stand}.`,
+                            objEn: `Read back boarding approved at gate ${stand}.`,
+                            requiredTokens: ['boarding', stand.toLowerCase()],
+                            altTokens: ['approved', 'gate'],
+                            sampleReadback: `Boarding approved gate ${stand}, ${f.cs}`,
+                            tokensHelper: ['Boarding approved', `Gate ${stand}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, confirm doors closed and total persons on board`,
+                            objFr: `Confirme les portes fermées et annonce ${pax} passagers à bord.`,
+                            objEn: `Confirm doors closed and report ${pax} passengers on board.`,
+                            requiredTokens: [String(pax)],
+                            altTokens: ['doors', 'closed', 'passengers'],
+                            sampleReadback: `Doors closed, ${pax} passengers on board, ${f.cs}`,
+                            tokensHelper: ['Doors closed', `${pax} passengers`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, beacons on, pushback and start approved facing north, QNH ${qnh}`,
+                            objFr: `Collationne le repoussage approuvé face au nord et le QNH ${qnh}.`,
+                            objEn: `Read back pushback approved facing north and QNH ${qnh}.`,
+                            requiredTokens: ['pushback', String(qnh)],
+                            altTokens: ['approved', 'north'],
+                            sampleReadback: `Pushback approved facing north, QNH ${qnh}, ${f.cs}`,
+                            tokensHelper: ['Pushback approved', 'Facing north', `QNH ${qnh}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, pushback complete, set parking brake and disconnect tow bar`,
+                            objFr: `Confirme le frein de parc serré et la déconnexion de la barre.`,
+                            objEn: `Confirm parking brake set and tow bar disconnected.`,
+                            requiredTokens: ['brake'],
+                            altTokens: ['set', 'disconnect', 'complete'],
+                            sampleReadback: `Parking brake set, disconnecting tow bar, ${f.cs}`,
+                            tokensHelper: ['Parking brake set', 'Tow bar disconnected', f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, engines stabilized, taxi to runway ${rwy} via ${twy}`,
+                            objFr: `Collationne le roulage vers la piste ${rwy} via ${twy}.`,
+                            objEn: `Read back taxi to runway ${rwy} via ${twy}.`,
+                            requiredTokens: [rwy.slice(0, 2), twy.toLowerCase()],
+                            altTokens: ['taxi', 'runway'],
+                            sampleReadback: `Taxi runway ${rwy} via ${twy}, ${f.cs}`,
+                            tokensHelper: [`Taxi runway ${rwy}`, `Via ${twy}`, f.cs]
+                        },
+                        {
+                            atcRaw: `${f.cs}, approaching ${twy}, monitor Tower 118.700`,
+                            objFr: `Collationne la veille Tour sur 118.700.`,
+                            objEn: `Read back monitor Tower 118.700.`,
+                            requiredTokens: ['118', '700'],
+                            altTokens: ['tower', 'monitor'],
+                            sampleReadback: `Monitoring Tower 118.700, ${f.cs}`,
+                            tokensHelper: ['Monitor Tower 118.700', f.cs]
+                        }
+                    ]
+                });
+            }
+
+            return missions;
+        }
+
+        const ATC_MISSIONS = buildAtcMissions200Plus();
 
         // =========================================================================
-        // 6. MOTEUR AUDIO VHF COCKPIT HUMANISÉ (FILTRE 300-3400Hz + COMPRESSION)
+        // 6. INITIALISATION SUPABASE AUTH & SYNCHRONISATION CLOUD
         // =========================================================================
-        let soundEnabled = true;
-        let vhfFilterEnabled = true;
-        let audioCtx = null;
-        let currentPlayToken = 0;
-
-        function getAudioContext() {
-            if (!audioCtx) {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (Ctx) audioCtx = new Ctx();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
-            }
-            return audioCtx;
-        }
-
-        function stopAllAudioPlayback() {
-            currentPlayToken += 1;
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-            setWavePlaying('p1-wave', false);
-            setWavePlaying('p2-wave', false);
-        }
-
-        function playSquelchAndCarrier(durationSec = 1.6) {
-            if (!soundEnabled || !vhfFilterEnabled) return;
-            const ctx = getAudioContext();
-            if (!ctx) return;
-            try {
-                const now = ctx.currentTime;
-                const bufferSize = Math.floor(ctx.sampleRate * Math.min(durationSec, 4.5));
-                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                const data = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * 0.015;
-                }
-
-                const noise = ctx.createBufferSource();
-                noise.buffer = noiseBuffer;
-
-                const hp = ctx.createBiquadFilter();
-                hp.type = 'highpass';
-                hp.frequency.value = 300;
-
-                const lp = ctx.createBiquadFilter();
-                lp.type = 'lowpass';
-                lp.frequency.value = 3400;
-
-                const comp = ctx.createDynamicsCompressor();
-                comp.threshold.value = -24;
-                comp.ratio.value = 6;
-
-                const gain = ctx.createGain();
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.42, now + 0.03);
-                gain.gain.setValueAtTime(0.28, now + Math.max(0.1, durationSec - 0.08));
-                gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
-
-                noise.connect(hp);
-                hp.connect(lp);
-                lp.connect(comp);
-                comp.connect(gain);
-                gain.connect(ctx.destination);
-
-                noise.start(now);
-                noise.stop(now + durationSec);
-            } catch (e) {}
-        }
-
-        function pickBestNaturalVoice(targetLang) {
-            if (!('speechSynthesis' in window)) return null;
-            const voices = window.speechSynthesis.getVoices() || [];
-            if (!voices.length) return null;
-
-            const prefix = targetLang.split('-')[0].toLowerCase();
-            const matching = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
-            const pool = matching.length ? matching : voices;
-
-            const naturalKeywords = ['natural', 'neural', 'siri', 'enhanced', 'premium', 'daniel', 'thomas', 'samantha', 'karen', 'moira', 'oliver', 'aria', 'guy', 'jenny', 'claire', 'amelie'];
-            for (const kw of naturalKeywords) {
-                const found = pool.find(v => v.name.toLowerCase().includes(kw));
-                if (found) return found;
-            }
-            return pool.find(v => v.lang.toLowerCase() === targetLang.toLowerCase()) || pool[0];
-        }
-
-        function setWavePlaying(waveId, isPlaying) {
-            const el = document.getElementById(waveId);
-            if (!el) return;
-            if (isPlaying) el.classList.remove('wave-paused');
-            else el.classList.add('wave-paused');
-        }
-
-        function speakRadioTransmission(rawText, accentProfile, rateMultiplier = 1.0, waveId = null) {
-            if (!soundEnabled) return;
-            const token = ++currentPlayToken;
-            const spokenText = convertToStrictIcaoSpeech(rawText);
-            const estSeconds = Math.max(1.1, Math.min(4.5, spokenText.length * 0.055));
-            playSquelchAndCarrier(estSeconds);
-
-            if (!('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-
-            const utter = new SpeechSynthesisUtterance(spokenText);
-            const profile = accentProfile || resolveAccentProfile();
-            utter.lang = profile.lang || 'en-GB';
-            const voice = pickBestNaturalVoice(utter.lang);
-            if (voice) utter.voice = voice;
-            utter.rate = Math.max(0.68, Math.min(1.22, (profile.rate || 0.94) * rateMultiplier));
-            utter.pitch = profile.pitch || 1.0;
-
-            utter.onstart = () => {
-                if (token === currentPlayToken && waveId) setWavePlaying(waveId, true);
-            };
-            utter.onend = () => {
-                if (waveId) setWavePlaying(waveId, false);
-            };
-            utter.onerror = () => {
-                if (waveId) setWavePlaying(waveId, false);
-            };
-
-            setTimeout(() => {
-                if (token === currentPlayToken) {
-                    window.speechSynthesis.speak(utter);
-                }
-            }, 65);
-        }
-
-        function playToneFeedback(type) {
-            if (!soundEnabled) return;
-            const ctx = getAudioContext();
-            if (!ctx) return;
-            try {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                const now = ctx.currentTime;
-                if (type === 'success') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.setValueAtTime(659.25, now + 0.09);
-                    gain.gain.setValueAtTime(0.14, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.26);
-                } else {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(190, now);
-                    osc.frequency.linearRampToValueAtTime(140, now + 0.22);
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.25);
-                }
-            } catch (e) {}
-        }
-
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-            if (!soundEnabled) stopAllAudioPlayback();
-        }
-
-        function syncVhfToggle(checked) {
-            vhfFilterEnabled = checked;
-            const t1 = document.getElementById('vhf-filter-toggle-1');
-            const t2 = document.getElementById('vhf-filter-toggle-2');
-            if (t1) t1.checked = checked;
-            if (t2) t2.checked = checked;
-        }
-
-        // =========================================================================
-        // 7. ÉTAT GLOBAL, PERSISTANCE LOCALE & SYNCHRONISATION SUPABASE
-        // =========================================================================
-        const STATE_KEY = 'otan_atc_state_v3';
-        let appState = {
-            totalXp: 0,
-            totalSessions: 0,
-            cycleSessions: 0,
-            bestStreak: 0,
-            currentStreak: 0,
-            dailyDate: getTodayIsoDate(),
-            dailyCount: 0,
-            itemStats: {},
-            entitlements: {
-                no_ads: false,
-                unlimited_sessions: false,
-                unlimited_missions: false,
-                custom_accents: false,
-                plan_type: 'free'
-            }
-        };
-
-        let supabaseClient = null;
-        let currentUser = null;
-        let currentAuthTab = 'login';
-        let pendingMfaFactorId = null;
-        let pendingEnrollFactorId = null;
-
-        function isAdminUser() {
-            return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
-        }
-
-        function hasNoAds() {
-            return isAdminUser() || Boolean(appState.entitlements && appState.entitlements.no_ads);
-        }
-
-        function hasUnlimitedSessions() {
-            return isAdminUser() || Boolean(appState.entitlements && appState.entitlements.unlimited_sessions);
-        }
-
-        function hasUnlimitedMissions() {
-            return isAdminUser() || Boolean(appState.entitlements && appState.entitlements.unlimited_missions);
-        }
-
-        function hasCustomAccentsOption() {
-            return isAdminUser() || Boolean(appState.entitlements && appState.entitlements.custom_accents);
-        }
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STATE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    appState = {
-                        ...appState,
-                        ...parsed,
-                        entitlements: { ...appState.entitlements, ...(parsed.entitlements || {}) }
-                    };
-                }
-            } catch (e) {}
-
-            if (selectedAccentId === 'custom' && !hasCustomAccentsOption()) {
-                selectedAccentId = 'auto';
-                localStorage.setItem('otan_atc_accent', 'auto');
-            }
-
-            const today = getTodayIsoDate();
-            if (appState.dailyDate !== today) {
-                appState.dailyDate = today;
-                appState.dailyCount = 0;
-            }
-            if (appState.cycleSessions > 10) appState.cycleSessions = appState.cycleSessions % 10;
-            updateAllHomeCounters();
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STATE_KEY, JSON.stringify(appState));
-            } catch (e) {}
-            updateAllHomeCounters();
-            if (currentUser && supabaseClient) {
-                syncProgressToCloud();
-            }
-        }
-
-        function recordItemAttempt(key, isCorrect) {
-            if (!key) return;
-            const k = String(key).toUpperCase();
-            if (!appState.itemStats[k]) appState.itemStats[k] = { ok: 0, total: 0 };
-            appState.itemStats[k].total += 1;
-            if (isCorrect) appState.itemStats[k].ok += 1;
-        }
-
         async function initSupabase() {
-            if (!window.supabase || !DEFAULT_SUPABASE_URL || !DEFAULT_SUPABASE_ANON_KEY) return;
             try {
-                supabaseClient = window.supabase.createClient(DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY);
-                const { data } = await supabaseClient.auth.getSession();
-                if (data && data.session && data.session.user) {
-                    currentUser = data.session.user;
+                if (!window.supabase || !SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                currentUser = session ? session.user : null;
+                if (currentUser) {
                     await fetchCloudProgressAndEntitlements();
                 }
+
                 supabaseClient.auth.onAuthStateChange(async (event, session) => {
                     if (event === 'PASSWORD_RECOVERY') {
                         openAccountModal();
@@ -2773,10 +2861,10 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                     audioRaw: digit,
                     accentProfile: resolveAccentProfile(),
                     acceptedNormalized: numInfo.accepted,
-                    displayExpected: `${numInfo.display} (${digit})`,
+                    displayExpected: numInfo.display,
                     speechOnReview: digit,
                     hint: t(numInfo.ruleFr, numInfo.ruleEn),
-                    formatHint: t('Écris en lettres OACI (ex : WUN, TOO, TREE, FOW-ER, FIFE, AIT, NIN-ER)', 'Spell in ICAO letters (e.g. WUN, TOO, TREE, FOW-ER, FIFE, AIT, NIN-ER)'),
+                    formatHint: t('Écris en lettres OACI : WUN, TOO, TREE, FOW-ER, FIFE, AIT, NIN-ER', 'Spell in ICAO letters: WUN, TOO, TREE, FOW-ER, FIFE, AIT, NIN-ER'),
                     masteryKey: digit
                 });
             }
@@ -3238,17 +3326,29 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
                 if (elapsed < skipUnlockAt) {
                     const remSkip = skipUnlockAt - elapsed;
+                    skipBtn.disabled = true;
                     skipBtn.textContent = t(`⏳ Passer la pub dans ${remSkip}s...`, `⏳ Skip ad in ${remSkip}s...`);
                 } else {
                     skipBtn.disabled = false;
                     skipBtn.className = 'duo-btn duo-btn-green w-full py-3 rounded-xl text-xs sm:text-sm';
-                    skipBtn.textContent = t('⏭️ Passer la publicité maintenant', '⏭️ Skip Ad Now');
+                    skipBtn.textContent = t('⏭️ Passer la publicité et voir mes résultats', '⏭️ Skip ad and view my results');
                 }
 
                 if (elapsed >= totalDuration) {
+                    clearInterval(adInterval);
+                    adInterval = null;
                     finishAdAndShowResults();
                 }
             }, 1000);
+        }
+
+        function openStoreFromAd() {
+            if (adInterval) {
+                clearInterval(adInterval);
+                adInterval = null;
+            }
+            document.getElementById('modal-ad').classList.add('hidden');
+            openStoreModal();
         }
 
         function finishAdAndShowResults() {
@@ -3260,37 +3360,35 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             showResultsScreen();
         }
 
-        function openStoreFromAd() {
-            finishAdAndShowResults();
-            openStoreModal();
-        }
-
         function showResultsScreen() {
+            document.getElementById('progress-wrapper').classList.add('hidden');
+            document.getElementById('home-brand').classList.remove('hidden');
             hideAllScreens();
             document.getElementById('screen-results').classList.remove('hidden');
 
             const accPct = Math.round((sessionScore / SESSION_TOTAL_QUESTIONS) * 100);
+            document.getElementById('res-session-badge').textContent = t(
+                `Séance d'entraînement terminée • ${sessionScore}/${SESSION_TOTAL_QUESTIONS} Bonnes réponses`,
+                `Training session completed • ${sessionScore}/${SESSION_TOTAL_QUESTIONS} Correct`
+            );
             document.getElementById('res-total-xp').textContent = `+${sessionXp}`;
             document.getElementById('res-accuracy').textContent = `${accPct}%`;
             document.getElementById('res-best-streak').textContent = `${appState.bestStreak} 🔥`;
             document.getElementById('res-cycle-progress').textContent = `${appState.cycleSessions}/10`;
 
             const banner = document.getElementById('res-mission-unlocked-banner');
-            if (canLaunchMission()) {
-                banner.classList.remove('hidden');
-            } else {
-                banner.classList.add('hidden');
-            }
+            if (canLaunchMission()) banner.classList.remove('hidden');
+            else banner.classList.add('hidden');
 
             const list = document.getElementById('res-review-list');
             list.innerHTML = '';
             sessionAnswersLog.forEach(item => {
                 const row = document.createElement('div');
-                row.className = `rounded-xl p-3 border text-xs flex items-center justify-between gap-2 ${item.isCorrect ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-200' : 'bg-rose-950/30 border-rose-500/30 text-rose-200'}`;
+                row.className = `rounded-2xl p-3 border text-xs flex items-center justify-between gap-3 ${item.isCorrect ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200' : 'bg-rose-950/40 border-rose-500/40 text-rose-200'}`;
                 row.innerHTML = `
-                    <div class="truncate">
-                        <span class="font-radio font-black mr-1.5">#${item.num}</span>
-                        <span class="font-bold">${item.prompt}</span>
+                    <div class="min-w-0">
+                        <div class="font-bold text-slate-300 truncate">#${item.num} — ${item.prompt}</div>
+                        <div class="text-[11px] opacity-80">${t('Ta réponse :', 'Your answer:')} <strong>${item.userAns}</strong></div>
                     </div>
                     <div class="font-radio font-black whitespace-nowrap">
                         ${item.isCorrect ? '✓' : '✕'} ${item.correctAns}
