@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="app-version" content="3.4.4">
+    <meta name="app-version" content="3.5.0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>OTAN ATC — Entraînement Alphabet Militaire & Radio Aérienne OACI</title>
 
@@ -305,9 +305,6 @@
                         <h1 id="home-main-title" class="text-2xl sm:text-3xl font-black text-white">
                             OTAN <span class="text-[#1CB0F6]">ATC</span> — Cockpit Radio & Multi-Accents
                         </h1>
-                        <p id="home-main-subtitle" class="text-slate-400 font-semibold text-sm sm:text-base mt-1">
-                            Séances de 25 questions avec prononciation stricte <strong class="text-slate-200">Wun, Too, Tree, Fower, Fife, Ait, Niner</strong> et accents internationaux.
-                        </p>
                         <div id="home-admin-badge" class="hidden mt-2 inline-flex items-center gap-1.5 bg-amber-950/80 border border-amber-400/50 text-amber-300 font-radio font-bold text-xs px-3 py-1 rounded-full">
                             👑 MODE ADMINISTRATEUR — ACCÈS ILLIMITÉ
                         </div>
@@ -337,7 +334,7 @@
                                 </span>
                             </div>
                             <p id="home-cloud-summary" class="text-xs text-slate-400 font-semibold mt-0.5">
-                                Lettres apprises : <strong id="home-learned-letters" class="text-emerald-300">0/26</strong> • Chiffres appris : <strong id="home-learned-numbers" class="text-sky-300">0/10</strong> • Flamme record : <strong id="home-best-streak" class="text-orange-400">0 🔥</strong>
+                                Lettres apprises : <strong id="home-learned-letters" class="text-emerald-300">0/26</strong> • Chiffres & termes appris : <strong id="home-learned-numbers" class="text-sky-300">0/13</strong> • Flamme record : <strong id="home-best-streak" class="text-orange-400">0 🔥</strong>
                             </p>
                         </div>
                     </div>
@@ -356,9 +353,6 @@
                                     Entraînement Interculturel : Accents & Secteurs FIR
                                 </h3>
                             </div>
-                            <p id="home-accent-desc" class="text-xs text-slate-400 font-semibold mt-0.5">
-                                Voix neuronales + filtre VHF 300–3400 Hz : britanniques, américains, français, allemands, espagnols, italiens, australiens, indiens et japonais.
-                            </p>
                         </div>
                         <button onclick="openAccentModal()" class="duo-btn duo-btn-blue px-3.5 py-2 rounded-xl text-xs self-start sm:self-center flex-shrink-0">
                             🎛️ <span id="lbl-config-accent">Configurer Accent</span> (<span id="home-active-accent-label">Auto</span>)
@@ -376,7 +370,6 @@
                         <button onclick="previewAccentSample('it-IT')" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1 rounded-lg transition">🇮🇹 Roma</button>
                         <button onclick="previewAccentSample('en-AU')" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1 rounded-lg transition">🇦🇺 Melbourne</button>
                         <button onclick="previewAccentSample('en-IN')" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1 rounded-lg transition">🇮🇳 Mumbai</button>
-                        <button onclick="previewAccentSample('ja-JP')" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1 rounded-lg transition">🇯🇵 Tokyo</button>
                     </div>
                     <div id="accent-preview-status" class="hidden mt-2.5 font-radio text-xs text-[#58CC02] bg-slate-900 border border-slate-800 rounded-xl px-3 py-2"></div>
                 </div>
@@ -403,8 +396,8 @@
                     <div id="cycle-segments" class="grid grid-cols-10 gap-1.5 my-3"></div>
 
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-                        <div id="home-bank-summary" class="text-xs text-slate-400 font-semibold">
-                            Total séances complétées : <strong id="total-sessions-count" class="text-white">0</strong> • Banque audio : <strong class="text-[#1CB0F6]">2 150+ transmissions</strong>
+                        <div id="home-sessions-completed-line" class="text-xs text-slate-400 font-semibold">
+                            Total séances complétées : <strong id="total-sessions-count" class="text-white">0</strong>
                         </div>
                         <button id="btn-launch-mission-home" onclick="handleMissionLaunchClick()" class="duo-btn duo-btn-dark w-full sm:w-auto px-4 py-2 rounded-xl text-xs">
                             🔒 Encore 10 séances pour débloquer
@@ -421,7 +414,7 @@
                         </div>
                         <h2 id="home-p1-title" class="font-black text-white text-sm sm:text-base mb-1">QCM & Compréhension Radio VHF</h2>
                         <p id="home-p1-desc" class="text-xs text-slate-300 font-semibold">
-                            Audio VHF multi-accents en phonétique OACI pure + visuel (pièges Alfa, Juliett, Quebec, X-ray).
+                            Audio VHF multi-accents en phonétique OACI pure.
                         </p>
                     </div>
 
@@ -1228,8 +1221,8 @@
                     </div>
 
                     <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
-                        <h4 id="lbl-lb-numbers-title" class="text-xs font-black uppercase text-slate-300 mb-2.5">Chiffres OACI (0–9)</h4>
-                        <div id="lb-numbers-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+                        <h4 id="lbl-lb-numbers-title" class="text-xs font-black uppercase text-slate-300 mb-2.5">Chiffres & Termes OACI (0–9, Decimal, Hundred, Thousand)</h4>
+                        <div id="lb-numbers-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5"></div>
                     </div>
                 </div>
 
@@ -1428,7 +1421,10 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                     </div>
 
                     <div class="bg-slate-950 border-2 border-emerald-500/40 rounded-2xl p-4 space-y-2.5">
-                        <h4 class="font-black text-emerald-300 text-xs uppercase tracking-wider">2. Répertoire 2 150+ Questions & Déploiement GitHub</h4>
+                        <h4 class="font-black text-emerald-300 text-xs uppercase tracking-wider">2. Architecture Audio, Répertoire & Déploiement GitHub</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Voix neuronales + filtre VHF 300–3400 Hz : britanniques, américains, français, allemands, espagnols, italiens, australiens et indiens. Banque audio : <strong class="text-[#1CB0F6]">2 150+ transmissions</strong>.
+                        </p>
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
                                 <span class="text-slate-400 block text-[10px]">Répertoire unique :</span>
@@ -1436,7 +1432,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                             </div>
                             <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
                                 <span class="text-slate-400 block text-[10px]">Format Séance :</span>
-                                <strong class="text-[#1CB0F6] font-radio text-sm">v3.4.4 (25 Q fixes)</strong>
+                                <strong class="text-[#1CB0F6] font-radio text-sm">v3.5.0 (25 Q fixes)</strong>
                             </div>
                         </div>
                         <button onclick="downloadStandaloneHtml()" class="duo-btn duo-btn-green w-full py-2.5 rounded-xl text-xs">
@@ -1636,168 +1632,93 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         // =========================================================================
         // 0. CONFIGURATION SUPABASE, ADMIN, BOUTIQUE STRIPE & VERSION
         // =========================================================================
-        const APP_VERSION = '3.4.4';
+        const APP_VERSION = '3.5.0';
         const SESSION_TOTAL_QUESTIONS = 25; // 25 QUESTIONS PAR SÉANCE (10 QCM + 10 ÉCRITS + 5 ORAUX)
         const ADMIN_EMAIL = 'otan.atc@gmail.com';
-        const DEFAULT_SUPABASE_URL = 'https://gtppvcnrmqcqbucjbhaw.supabase.co';
-        const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_aJjof3RGU-e8bd2zdw0Nzw_7uTUu7fS';
-        const SUPABASE_URL = DEFAULT_SUPABASE_URL;
-        let SUPABASE_ANON_KEY = localStorage.getItem('otan_atc_sb_key') || DEFAULT_SUPABASE_ANON_KEY;
-
-        const STRIPE_PAYMENT_LINKS = {
-            monthly: { no_ads: '', unlimited_sessions: '', unlimited_missions: '', custom_accents: '', pack_duo: '', pack_full: '' },
-            lifetime: { no_ads: '', unlimited_sessions: '', unlimited_missions: '', custom_accents: '', pack_duo: '', pack_full: '' }
-        };
+        const SUPABASE_URL = 'https://gtppvcnrmqcqbucjbhaw.supabase.co';
+        let SUPABASE_ANON_KEY = localStorage.getItem('otan_atc_sb_anon_key') || '';
 
         const STORE_PRICING = {
             monthly: {
-                no_ads: { price: '1,99 €', orig: '', periodFr: '/ mois', periodEn: '/ mo' },
-                unlimited_sessions: { price: '2,99 €', orig: '', periodFr: '/ mois', periodEn: '/ mo' },
-                unlimited_missions: { price: '2,99 €', orig: '', periodFr: '/ mois', periodEn: '/ mo' },
-                custom_accents: { price: '1,69 €', orig: '', periodFr: '/ mois', periodEn: '/ mo' },
-                pack_duo: { price: '3,79 €', orig: '4,98 €', periodFr: '/ mois', periodEn: '/ mo' },
-                pack_full: { price: '5,99 €', orig: '9,66 €', periodFr: '/ mois', periodEn: '/ mo' }
+                pack_duo: { price: '3,79 €', periodFr: '/ mois', periodEn: '/ month', orig: '4,98 €' },
+                pack_full: { price: '5,99 €', periodFr: '/ mois', periodEn: '/ month', orig: '9,66 €' },
+                no_ads: { price: '1,99 €', periodFr: '/ mois', periodEn: '/ month' },
+                unlimited_sessions: { price: '2,99 €', periodFr: '/ mois', periodEn: '/ month' },
+                unlimited_missions: { price: '2,99 €', periodFr: '/ mois', periodEn: '/ month' },
+                custom_accents: { price: '1,69 €', periodFr: '/ mois', periodEn: '/ month' }
             },
             lifetime: {
-                no_ads: { price: '9,99 €', orig: '', periodFr: 'à vie', periodEn: 'lifetime' },
-                unlimited_sessions: { price: '14,99 €', orig: '', periodFr: 'à vie', periodEn: 'lifetime' },
-                unlimited_missions: { price: '14,99 €', orig: '', periodFr: 'à vie', periodEn: 'lifetime' },
-                custom_accents: { price: '8,99 €', orig: '', periodFr: 'à vie', periodEn: 'lifetime' },
-                pack_duo: { price: '18,99 €', orig: '24,98 €', periodFr: 'à vie', periodEn: 'lifetime' },
-                pack_full: { price: '34,99 €', orig: '56,43 €', periodFr: 'à vie', periodEn: 'lifetime' }
+                pack_duo: { price: '18,99 €', periodFr: 'à vie', periodEn: 'lifetime', orig: '24,98 €' },
+                pack_full: { price: '29,99 €', periodFr: 'à vie', periodEn: 'lifetime', orig: '47,96 €' },
+                no_ads: { price: '9,99 €', periodFr: 'à vie', periodEn: 'lifetime' },
+                unlimited_sessions: { price: '14,99 €', periodFr: 'à vie', periodEn: 'lifetime' },
+                unlimited_missions: { price: '14,99 €', periodFr: 'à vie', periodEn: 'lifetime' },
+                custom_accents: { price: '7,99 €', periodFr: 'à vie', periodEn: 'lifetime' }
             }
         };
 
-        function saveAdminSupabaseKey() {
-            const inp = document.getElementById('admin-sb-key-input');
-            if (!inp) return;
-            const val = inp.value.trim();
-            if (!val) return;
-            SUPABASE_ANON_KEY = val;
-            localStorage.setItem('otan_atc_sb_key', val);
-            initSupabase();
-            checkSupabaseHealth();
-            showToast(appState.lang === 'en' ? 'Supabase public key saved!' : 'Clé publique Supabase enregistrée !');
-        }
-
-        // =========================================================================
-        // 1. DONNÉES OFFICIELLES OTAN & OACI DOC 9432 (TOUS LES ACCENTS INTERNATIONAUX)
-        // =========================================================================
-        const NATO_MAP = {
-            A: { word: 'Alfa', ipa: 'AL-FAH', hintFr: 'S\'écrit Alfa avec un « f » (jamais « Alpha »).', hintEn: 'Spelled Alfa with an "f" (never "Alpha").' },
-            B: { word: 'Bravo', ipa: 'BRAH-VOH', hintFr: 'Standard international B = Bravo.', hintEn: 'International standard B = Bravo.' },
-            C: { word: 'Charlie', ipa: 'CHAR-LEE', hintFr: 'Standard international C = Charlie.', hintEn: 'International standard C = Charlie.' },
-            D: { word: 'Delta', ipa: 'DELL-TAH', hintFr: 'Standard international D = Delta.', hintEn: 'International standard D = Delta.' },
-            E: { word: 'Echo', ipa: 'ECK-OH', hintFr: 'Standard international E = Echo.', hintEn: 'International standard E = Echo.' },
-            F: { word: 'Foxtrot', ipa: 'FOKS-TROT', hintFr: 'Standard international F = Foxtrot.', hintEn: 'International standard F = Foxtrot.' },
-            G: { word: 'Golf', ipa: 'GOLF', hintFr: 'Standard international G = Golf.', hintEn: 'International standard G = Golf.' },
-            H: { word: 'Hotel', ipa: 'HOH-TELL', hintFr: 'Sans accent circonflexe : Hotel.', hintEn: 'Standard international H = Hotel.' },
-            I: { word: 'India', ipa: 'IN-DEE-AH', hintFr: 'Standard international I = India.', hintEn: 'International standard I = India.' },
-            J: { word: 'Juliett', ipa: 'JEW-LEE-ETT', hintFr: 'Prend toujours deux « t » : Juliett (pour prononcer le t final).', hintEn: 'Always spelled with two "t"s: Juliett.' },
-            K: { word: 'Kilo', ipa: 'KEY-LOH', hintFr: 'Standard international K = Kilo.', hintEn: 'International standard K = Kilo.' },
-            L: { word: 'Lima', ipa: 'LEE-MAH', hintFr: 'Standard international L = Lima.', hintEn: 'International standard L = Lima.' },
-            M: { word: 'Mike', ipa: 'MIKE', hintFr: 'Standard international M = Mike.', hintEn: 'International standard M = Mike.' },
-            N: { word: 'November', ipa: 'NO-VEM-BER', hintFr: 'Orthographe anglaise : November (jamais Novembre).', hintEn: 'Standard international N = November.' },
-            O: { word: 'Oscar', ipa: 'OSS-CAH', hintFr: 'Standard international O = Oscar.', hintEn: 'International standard O = Oscar.' },
-            P: { word: 'Papa', ipa: 'PAH-PAH', hintFr: 'Standard international P = Papa.', hintEn: 'International standard P = Papa.' },
-            Q: { word: 'Quebec', ipa: 'KEH-BECK', hintFr: 'Sans accent aigu : Quebec.', hintEn: 'No acute accent: Quebec.' },
-            R: { word: 'Romeo', ipa: 'ROW-ME-OH', hintFr: 'Sans accent aigu : Romeo.', hintEn: 'Standard international R = Romeo.' },
-            S: { word: 'Sierra', ipa: 'SEE-AIR-RAH', hintFr: 'Avec deux « r » : Sierra.', hintEn: 'Spelled with two "r"s: Sierra.' },
-            T: { word: 'Tango', ipa: 'TANG-GO', hintFr: 'Standard international T = Tango.', hintEn: 'International standard T = Tango.' },
-            U: { word: 'Uniform', ipa: 'YOU-NEE-FORM', hintFr: 'Sans « e » final : Uniform.', hintEn: 'No final "e": Uniform.' },
-            V: { word: 'Victor', ipa: 'VIK-TAH', hintFr: 'Standard international V = Victor.', hintEn: 'International standard V = Victor.' },
-            W: { word: 'Whiskey', ipa: 'WISS-KEY', hintFr: 'Avec un « h » et un « e » : Whiskey.', hintEn: 'Spelled with "h" and "e": Whiskey.' },
-            X: { word: 'X-ray', ipa: 'ECKS-RAY', hintFr: 'Avec un tiret : X-ray.', hintEn: 'Hyphenated: X-ray.' },
-            Y: { word: 'Yankee', ipa: 'YANG-KEY', hintFr: 'Avec deux « e » : Yankee.', hintEn: 'Spelled with two "e"s: Yankee.' },
-            Z: { word: 'Zulu', ipa: 'ZOO-LOO', hintFr: 'Avec deux « u » : Zulu (jamais Zoulou).', hintEn: 'Spelled with two "u"s: Zulu.' }
+        const STRIPE_PAYMENT_LINKS = {
+            monthly: { pack_duo: '', pack_full: '', no_ads: '', unlimited_sessions: '', unlimited_missions: '', custom_accents: '' },
+            lifetime: { pack_duo: '', pack_full: '', no_ads: '', unlimited_sessions: '', unlimited_missions: '', custom_accents: '' }
         };
 
-        const ICAO_NUMBERS = [
-            { digit: '0', word: 'ZEE-RO', speech: 'zeero', aliases: ['ZEERO', 'ZEE-RO', 'ZERO'] },
-            { digit: '1', word: 'WUN', speech: 'wun', aliases: ['WUN', 'ONE'] },
-            { digit: '2', word: 'TOO', speech: 'too', aliases: ['TOO', 'TWO'] },
-            { digit: '3', word: 'TREE', speech: 'tree', aliases: ['TREE', 'THREE'] },
-            { digit: '4', word: 'FOW-ER', speech: 'fower', aliases: ['FOWER', 'FOW-ER', 'FOUR'] },
-            { digit: '5', word: 'FIFE', speech: 'fife', aliases: ['FIFE', 'FIVE'] },
-            { digit: '6', word: 'SIX', speech: 'six', aliases: ['SIX'] },
-            { digit: '7', word: 'SEV-EN', speech: 'seven', aliases: ['SEVEN', 'SEV-EN'] },
-            { digit: '8', word: 'AIT', speech: 'ait', aliases: ['AIT', 'EIGHT'] },
-            { digit: '9', word: 'NIN-ER', speech: 'niner', aliases: ['NINER', 'NIN-ER', 'NINE'] }
-        ];
-
-        const LETTERS = Object.keys(NATO_MAP);
-
-        const ACCENT_PROFILES = [
-            { id: 'auto', flag: '🌍', code: 'AUTO', nameFr: 'Rotation Internationale Auto', nameEn: 'Auto International Rotation', station: 'GLOBAL FIR NETWORK', lang: 'en-GB', pitch: 1.0, rate: 0.96 },
-            { id: 'en-GB', flag: '🇬🇧', code: 'UK', nameFr: 'Britannique (London Control)', nameEn: 'British (London Control)', station: 'LONDON CONTROL', lang: 'en-GB', pitch: 0.96, rate: 0.96 },
-            { id: 'en-US', flag: '🇺🇸', code: 'US', nameFr: 'Américain (New York Center)', nameEn: 'American (New York Center)', station: 'NEW YORK CENTER', lang: 'en-US', pitch: 0.94, rate: 0.98 },
-            { id: 'fr-FR', flag: '🇫🇷', code: 'FR', nameFr: 'Français (Toulouse / Paris)', nameEn: 'French (Toulouse / Paris)', station: 'TOULOUSE APPROCHE', lang: 'fr-FR', pitch: 1.0, rate: 0.95 },
-            { id: 'de-DE', flag: '🇩🇪', code: 'DE', nameFr: 'Allemand (Frankfurt Radar)', nameEn: 'German (Frankfurt Radar)', station: 'FRANKFURT RADAR', lang: 'de-DE', pitch: 0.93, rate: 0.94 },
-            { id: 'es-ES', flag: '🇪🇸', code: 'ES', nameFr: 'Espagnol (Madrid Control)', nameEn: 'Spanish (Madrid Control)', station: 'MADRID CONTROL', lang: 'es-ES', pitch: 1.02, rate: 0.95 },
-            { id: 'it-IT', flag: '🇮🇹', code: 'IT', nameFr: 'Italien (Roma Radar)', nameEn: 'Italian (Roma Radar)', station: 'ROMA RADAR', lang: 'it-IT', pitch: 1.03, rate: 0.95 },
-            { id: 'en-AU', flag: '🇦🇺', code: 'AU', nameFr: 'Australien (Melbourne Center)', nameEn: 'Australian (Melbourne Center)', station: 'MELBOURNE CENTER', lang: 'en-AU', pitch: 0.98, rate: 0.97 },
-            { id: 'en-IN', flag: '🇮🇳', code: 'IN', nameFr: 'Indien (Mumbai Control)', nameEn: 'Indian (Mumbai Control)', station: 'MUMBAI CONTROL', lang: 'en-IN', pitch: 1.02, rate: 0.94 },
-            { id: 'ja-JP', flag: '🇯🇵', code: 'JP', nameFr: 'Japonais (Tokyo Control)', nameEn: 'Japanese (Tokyo Control)', station: 'TOKYO CONTROL', lang: 'ja-JP', pitch: 1.04, rate: 0.94 }
-        ];
-
         // =========================================================================
-        // 2. ÉTAT GLOBAL DE L'APPLICATION
+        // 1. ÉTAT GLOBAL DE L'APPLICATION & PERSISTANCE LOCALE
         // =========================================================================
         let supabaseClient = null;
         let currentUser = null;
+        let currentAuthTab = 'login';
         let mfaFactorId = null;
         let mfaEnrollFactorId = null;
-        let currentAuthTab = 'login';
         let storeBillingMode = 'monthly';
-        let deferredInstallPrompt = null;
-        let activeRecognition = null;
-        let isRecordingPtt = false;
-        let isRecordingP2 = false;
-        let isRecordingP3 = false;
         let adTimerInterval = null;
         let adElapsedSeconds = 0;
+        let activeRecognition = null;
+        let isRecordingP2 = false;
+        let isRecordingPtt = false;
+        let isRecordingP3 = false;
+        let deferredInstallPrompt = null;
+        let cachedVoices = [];
+        let audioCtx = null;
 
-        let appState = {
-            lang: localStorage.getItem('otan_atc_lang') || 'fr',
-            soundEnabled: localStorage.getItem('otan_atc_sound') !== 'false',
-            vhfFilter: localStorage.getItem('otan_atc_vhf') !== 'false',
-            selectedAccent: localStorage.getItem('otan_atc_accent') || 'auto',
-            customAccentsList: JSON.parse(localStorage.getItem('otan_atc_custom_accents') || '["en-GB","en-US","fr-FR"]'),
-            useCustomAccents: localStorage.getItem('otan_atc_use_custom_accents') === 'true',
-            totalXp: parseInt(localStorage.getItem('otan_atc_xp') || '0', 10),
-            totalSessions: parseInt(localStorage.getItem('otan_atc_sessions') || '0', 10),
-            cycleSessions: parseInt(localStorage.getItem('otan_atc_cycle') || '0', 10),
-            bestStreak: parseInt(localStorage.getItem('otan_atc_best_streak') || '0', 10),
-            currentStreak: parseInt(localStorage.getItem('otan_atc_streak') || '0', 10),
-            dailyDate: localStorage.getItem('otan_atc_daily_date') || '',
-            dailyCount: parseInt(localStorage.getItem('otan_atc_daily_count') || '0', 10),
-            itemStats: JSON.parse(localStorage.getItem('otan_atc_item_stats') || '{}'),
-            entitlements: JSON.parse(localStorage.getItem('otan_atc_entitlements') || '{"no_ads":false,"unlimited_sessions":false,"unlimited_missions":false,"custom_accents":false,"plan_type":"free"}'),
-            seenIds: JSON.parse(localStorage.getItem('otan_atc_seen_ids') || '[]'),
+        const appState = {
+            lang: 'fr',
+            soundEnabled: true,
+            vhfFilter: true,
+            selectedAccent: 'auto',
+            useCustomAccents: false,
+            customAccentsList: ['en-GB', 'en-US', 'fr-FR'],
+            totalXp: 0,
+            totalSessions: 0,
+            cycleSessions: 0,
+            bestStreak: 0,
+            currentStreak: 0,
+            dailyDate: '',
+            dailyCount: 0,
+            itemStats: {},
+            seenIds: [],
+            entitlements: {
+                no_ads: false,
+                unlimited_sessions: false,
+                unlimited_missions: false,
+                custom_accents: false,
+                plan_type: 'free'
+            },
             inSession: false,
             sessionQuestions: [],
             currentIndex: 0,
+            sessionXp: 0,
+            sessionCorrect: 0,
+            sessionResults: [],
             selectedOptionIndex: null,
             isQuestionValidated: false,
             p2Hearts: 3,
             p2Attempts: 0,
-            sessionXp: 0,
-            sessionCorrect: 0,
-            sessionResults: [],
             cantListenMode: false,
+            cantSpeakMode: false,
             activeMission: null,
-            missionStepIndex: 0,
-            cantSpeakMode: false
+            missionStepIndex: 0
         };
-
-        function isAdminUser() {
-            return !!(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
-        }
-
-        function hasEntitlement(key) {
-            if (isAdminUser()) return true;
-            return !!(appState.entitlements && appState.entitlements[key]);
-        }
 
         function getTodayStr() {
             return new Date().toISOString().slice(0, 10);
@@ -1808,239 +1729,327 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             if (appState.dailyDate !== today) {
                 appState.dailyDate = today;
                 appState.dailyCount = 0;
-                saveLocalState();
             }
         }
 
         function saveLocalState() {
-            localStorage.setItem('otan_atc_lang', appState.lang);
-            localStorage.setItem('otan_atc_sound', appState.soundEnabled);
-            localStorage.setItem('otan_atc_vhf', appState.vhfFilter);
-            localStorage.setItem('otan_atc_accent', appState.selectedAccent);
-            localStorage.setItem('otan_atc_custom_accents', JSON.stringify(appState.customAccentsList));
-            localStorage.setItem('otan_atc_use_custom_accents', appState.useCustomAccents);
-            localStorage.setItem('otan_atc_xp', appState.totalXp);
-            localStorage.setItem('otan_atc_sessions', appState.totalSessions);
-            localStorage.setItem('otan_atc_cycle', appState.cycleSessions);
-            localStorage.setItem('otan_atc_best_streak', appState.bestStreak);
-            localStorage.setItem('otan_atc_streak', appState.currentStreak);
-            localStorage.setItem('otan_atc_daily_date', appState.dailyDate);
-            localStorage.setItem('otan_atc_daily_count', appState.dailyCount);
-            localStorage.setItem('otan_atc_item_stats', JSON.stringify(appState.itemStats));
-            localStorage.setItem('otan_atc_entitlements', JSON.stringify(appState.entitlements));
-            localStorage.setItem('otan_atc_seen_ids', JSON.stringify(appState.seenIds.slice(-1500)));
+            try {
+                const payload = {
+                    lang: appState.lang,
+                    soundEnabled: appState.soundEnabled,
+                    vhfFilter: appState.vhfFilter,
+                    selectedAccent: appState.selectedAccent,
+                    useCustomAccents: appState.useCustomAccents,
+                    customAccentsList: appState.customAccentsList,
+                    totalXp: appState.totalXp,
+                    totalSessions: appState.totalSessions,
+                    cycleSessions: appState.cycleSessions,
+                    bestStreak: appState.bestStreak,
+                    currentStreak: appState.currentStreak,
+                    dailyDate: appState.dailyDate,
+                    dailyCount: appState.dailyCount,
+                    itemStats: appState.itemStats,
+                    seenIds: appState.seenIds.slice(-600),
+                    entitlements: appState.entitlements
+                };
+                localStorage.setItem('otan_atc_state_v3', JSON.stringify(payload));
+            } catch (_) {}
         }
 
-        function showToast(msg) {
-            const el = document.createElement('div');
-            el.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border-2 border-[#1CB0F6] text-white font-bold text-xs px-4 py-2.5 rounded-2xl shadow-2xl animate-pop';
-            el.textContent = msg;
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 3200);
+        function loadLocalState() {
+            try {
+                const raw = localStorage.getItem('otan_atc_state_v3');
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return;
+                if (parsed.lang === 'en' || parsed.lang === 'fr') appState.lang = parsed.lang;
+                if (typeof parsed.soundEnabled === 'boolean') appState.soundEnabled = parsed.soundEnabled;
+                if (typeof parsed.vhfFilter === 'boolean') appState.vhfFilter = parsed.vhfFilter;
+                if (typeof parsed.selectedAccent === 'string') appState.selectedAccent = parsed.selectedAccent;
+                if (typeof parsed.useCustomAccents === 'boolean') appState.useCustomAccents = parsed.useCustomAccents;
+                if (Array.isArray(parsed.customAccentsList) && parsed.customAccentsList.length) {
+                    appState.customAccentsList = parsed.customAccentsList;
+                }
+                if (typeof parsed.totalXp === 'number') appState.totalXp = parsed.totalXp;
+                if (typeof parsed.totalSessions === 'number') appState.totalSessions = parsed.totalSessions;
+                if (typeof parsed.cycleSessions === 'number') appState.cycleSessions = parsed.cycleSessions;
+                if (typeof parsed.bestStreak === 'number') appState.bestStreak = parsed.bestStreak;
+                if (typeof parsed.currentStreak === 'number') appState.currentStreak = parsed.currentStreak;
+                if (typeof parsed.dailyDate === 'string') appState.dailyDate = parsed.dailyDate;
+                if (typeof parsed.dailyCount === 'number') appState.dailyCount = parsed.dailyCount;
+                if (parsed.itemStats && typeof parsed.itemStats === 'object') appState.itemStats = parsed.itemStats;
+                if (Array.isArray(parsed.seenIds)) appState.seenIds = parsed.seenIds;
+                if (parsed.entitlements && typeof parsed.entitlements === 'object') {
+                    appState.entitlements = { ...appState.entitlements, ...parsed.entitlements };
+                }
+            } catch (_) {}
+        }
+
+        loadLocalState();
+        ensureDailyReset();
+
+        function isAdminUser() {
+            return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        }
+
+        function hasEntitlement(key) {
+            if (isAdminUser()) return true;
+            return Boolean(appState.entitlements && appState.entitlements[key]);
+        }
+
+        function saveAdminSupabaseKey() {
+            const val = (document.getElementById('admin-sb-key-input')?.value || '').trim();
+            SUPABASE_ANON_KEY = val;
+            try { localStorage.setItem('otan_atc_sb_anon_key', val); } catch (_) {}
+            initSupabase();
+            checkSupabaseHealth();
+            showToast('Clé API Supabase enregistrée !');
+        }
+
+        function showToast(message) {
+            let toast = document.getElementById('otan-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'otan-toast';
+                toast.className = 'fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white border-2 border-[#1CB0F6] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-2xl transition-opacity duration-200';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            toast.classList.remove('hidden', 'opacity-0');
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 220);
+            }, 3400);
         }
 
         // =========================================================================
-        // 3. CONVERSION PHONÉTIQUE OACI STRICTE (100% MOTS-CODES, ZÉRO LETTRE ISOLÉE)
+        // 2. ALPHABET PHONÉTIQUE OTAN, CHIFFRES OACI DOC 9432 & ACCENTS FIR
+        // =========================================================================
+        const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+        const NATO_MAP = {
+            A: { word: 'Alfa', ipa: 'AL-FAH', hintFr: 'S\'écrit Alfa avec un « f » (et non Alpha) selon la norme OACI.', hintEn: 'Spelled Alfa with an "f" (not Alpha) per ICAO standard.' },
+            B: { word: 'Bravo', ipa: 'BRAH-VOH', hintFr: 'Bravo — accent tonique sur la première syllabe.', hintEn: 'Bravo — stress on the first syllable.' },
+            C: { word: 'Charlie', ipa: 'CHAR-LEE', hintFr: 'Charlie — prononcé « Char-li » à l\'anglaise.', hintEn: 'Charlie — pronounced CHAR-LEE.' },
+            D: { word: 'Delta', ipa: 'DELL-TAH', hintFr: 'Delta — prononcé « Del-ta ».', hintEn: 'Delta — pronounced DELL-TAH.' },
+            E: { word: 'Echo', ipa: 'ECK-OH', hintFr: 'Echo — sans accent aigu en norme internationale.', hintEn: 'Echo — spelled without accent mark.' },
+            F: { word: 'Foxtrot', ipa: 'FOKS-TROT', hintFr: 'Foxtrot — les deux syllabes sont articulées nettement.', hintEn: 'Foxtrot — both syllables pronounced clearly.' },
+            G: { word: 'Golf', ipa: 'GOLF', hintFr: 'Golf — avec un « f » final sonore.', hintEn: 'Golf — clear final "f" sound.' },
+            H: { word: 'Hotel', ipa: 'HOH-TELL', hintFr: 'Hotel — sans accent circonflexe, « H » aspiré.', hintEn: 'Hotel — aspirated H, stress on second syllable.' },
+            I: { word: 'India', ipa: 'IN-DEE-AH', hintFr: 'India — 3 syllabes bien détachées.', hintEn: 'India — three distinct syllables.' },
+            J: { word: 'Juliett', ipa: 'JEW-LEE-ETT', hintFr: 'Juliett s\'écrit avec deux « t » pour que le « t » final soit prononcé.', hintEn: 'Juliett has two "t"s so French speakers pronounce the final "t".' },
+            K: { word: 'Kilo', ipa: 'KEY-LOH', hintFr: 'Kilo — prononcé « Ki-lo ».', hintEn: 'Kilo — pronounced KEY-LOH.' },
+            L: { word: 'Lima', ipa: 'LEE-MAH', hintFr: 'Lima — prononcé « Li-ma ».', hintEn: 'Lima — pronounced LEE-MAH.' },
+            M: { word: 'Mike', ipa: 'MIKE', hintFr: 'Mike — prononcé « Maïk ».', hintEn: 'Mike — pronounced MIKE.' },
+            N: { word: 'November', ipa: 'NO-VEM-BER', hintFr: 'November — orthographe anglaise officielle.', hintEn: 'November — official English spelling.' },
+            O: { word: 'Oscar', ipa: 'OSS-CAH', hintFr: 'Oscar — accent sur la première syllabe.', hintEn: 'Oscar — stress on the first syllable.' },
+            P: { word: 'Papa', ipa: 'PAH-PAH', hintFr: 'Papa — accent sur la seconde syllabe.', hintEn: 'Papa — stress on the second syllable.' },
+            Q: { word: 'Quebec', ipa: 'KEH-BECK', hintFr: 'Quebec — sans accent aigu en norme OACI.', hintEn: 'Quebec — spelled without accent mark.' },
+            R: { word: 'Romeo', ipa: 'ROW-ME-OH', hintFr: 'Romeo — sans accent aigu.', hintEn: 'Romeo — spelled without accent mark.' },
+            S: { word: 'Sierra', ipa: 'SEE-AIR-RAH', hintFr: 'Sierra — double « r ».', hintEn: 'Sierra — double "r".' },
+            T: { word: 'Tango', ipa: 'TANG-GO', hintFr: 'Tango — prononcé « Tang-go ».', hintEn: 'Tango — pronounced TANG-GO.' },
+            U: { word: 'Uniform', ipa: 'YOU-NEE-FORM', hintFr: 'Uniform — sans « e » final.', hintEn: 'Uniform — no final "e".' },
+            V: { word: 'Victor', ipa: 'VIK-TAH', hintFr: 'Victor — avec un « c ».', hintEn: 'Victor — spelled with a "c".' },
+            W: { word: 'Whiskey', ipa: 'WISS-KEY', hintFr: 'Whiskey — avec un « e » avant le « y ».', hintEn: 'Whiskey — spelled with "ey".' },
+            X: { word: 'X-ray', ipa: 'ECKS-RAY', hintFr: 'X-ray — avec un trait d\'union.', hintEn: 'X-ray — hyphenated spelling.' },
+            Y: { word: 'Yankee', ipa: 'YANG-KEY', hintFr: 'Yankee — double « e » final.', hintEn: 'Yankee — double "e" at the end.' },
+            Z: { word: 'Zulu', ipa: 'ZOO-LOO', hintFr: 'Zulu — sans « o » (et non Zoulou).', hintEn: 'Zulu — spelled Z-U-L-U.' }
+        };
+
+        const ICAO_NUMBERS = [
+            { digit: '0', word: 'ZEE-RO', speech: 'Zero', aliases: ['ZEE-RO', 'ZEERO', 'ZERO'] },
+            { digit: '1', word: 'WUN', speech: 'Wun', aliases: ['WUN', 'ONE'] },
+            { digit: '2', word: 'TOO', speech: 'Too', aliases: ['TOO', 'TWO'] },
+            { digit: '3', word: 'TREE', speech: 'Tree', aliases: ['TREE', 'THREE'] },
+            { digit: '4', word: 'FOW-ER', speech: 'Fower', aliases: ['FOW-ER', 'FOWER', 'FOUR'] },
+            { digit: '5', word: 'FIFE', speech: 'Fife', aliases: ['FIFE', 'FIVE'] },
+            { digit: '6', word: 'SIX', speech: 'Six', aliases: ['SIX'] },
+            { digit: '7', word: 'SEV-EN', speech: 'Seven', aliases: ['SEV-EN', 'SEVEN'] },
+            { digit: '8', word: 'AIT', speech: 'Ait', aliases: ['AIT', 'EIGHT'] },
+            { digit: '9', word: 'NIN-ER', speech: 'Niner', aliases: ['NIN-ER', 'NINER', 'NINE'] },
+            { digit: '.', word: 'DAY-SEE-MAL', speech: 'Day-see-mal', aliases: ['DAY-SEE-MAL', 'DAYSEEMAL', 'DECIMAL'] },
+            { digit: '100', word: 'HUN-DRED', speech: 'Hundred', aliases: ['HUN-DRED', 'HUNDRED'] },
+            { digit: '1000', word: 'TOU-SAND', speech: 'Tousand', aliases: ['TOU-SAND', 'TOUSAND', 'THOUSAND'] }
+        ];
+
+        const ACCENT_PROFILES = [
+            { id: 'auto', lang: 'en-GB', flag: '🌍', code: 'AUTO', nameFr: 'Rotation Internationale (Auto)', nameEn: 'International Rotation (Auto)', station: 'GLOBAL FIR', rate: 0.96, pitch: 1.0 },
+            { id: 'en-GB', lang: 'en-GB', flag: '🇬🇧', code: 'UK', nameFr: 'Britannique — London Control', nameEn: 'British — London Control', station: 'LONDON CONTROL', rate: 0.97, pitch: 0.98 },
+            { id: 'en-US', lang: 'en-US', flag: '🇺🇸', code: 'US', nameFr: 'Américain — New York Center', nameEn: 'American — New York Center', station: 'NEW YORK CENTER', rate: 1.0, pitch: 0.95 },
+            { id: 'fr-FR', lang: 'fr-FR', flag: '🇫🇷', code: 'FR', nameFr: 'Français — Toulouse / Paris ACC', nameEn: 'French — Toulouse / Paris ACC', station: 'TOULOUSE APPROCHE', rate: 0.95, pitch: 1.02 },
+            { id: 'de-DE', lang: 'de-DE', flag: '🇩🇪', code: 'DE', nameFr: 'Allemand — Frankfurt Radar', nameEn: 'German — Frankfurt Radar', station: 'FRANKFURT RADAR', rate: 0.94, pitch: 0.94 },
+            { id: 'es-ES', lang: 'es-ES', flag: '🇪🇸', code: 'ES', nameFr: 'Espagnol — Madrid Control', nameEn: 'Spanish — Madrid Control', station: 'MADRID CONTROL', rate: 0.96, pitch: 1.03 },
+            { id: 'it-IT', lang: 'it-IT', flag: '🇮🇹', code: 'IT', nameFr: 'Italien — Roma Radar', nameEn: 'Italian — Roma Radar', station: 'ROMA RADAR', rate: 0.96, pitch: 1.04 },
+            { id: 'en-AU', lang: 'en-AU', flag: '🇦🇺', code: 'AU', nameFr: 'Australien — Melbourne Center', nameEn: 'Australian — Melbourne Center', station: 'MELBOURNE CENTER', rate: 0.98, pitch: 1.0 },
+            { id: 'en-IN', lang: 'en-IN', flag: '🇮🇳', code: 'IN', nameFr: 'Indien — Mumbai Radar', nameEn: 'Indian — Mumbai Radar', station: 'MUMBAI RADAR', rate: 0.94, pitch: 1.05 }
+        ];
+
+        // =========================================================================
+        // 3. CONVERSION PHONÉTIQUE STRICTE OACI DOC 9432
         // =========================================================================
         function spellTokenToIcaoWords(token) {
-            const clean = String(token || '').toUpperCase().trim();
-            if (!clean) return '';
-            const parts = [];
-            for (const ch of clean) {
-                if (NATO_MAP[ch]) {
-                    parts.push(NATO_MAP[ch].word);
-                } else {
-                    const numObj = ICAO_NUMBERS.find(n => n.digit === ch);
-                    if (numObj) parts.push(numObj.word);
-                }
-            }
-            return parts.join(' ');
+            return String(token || '').toUpperCase().split('').map(ch => {
+                if (ch === '.') return 'Day-see-mal';
+                if (ch === '-') return '';
+                if (NATO_MAP[ch]) return NATO_MAP[ch].word;
+                const nObj = ICAO_NUMBERS.find(n => n.digit === ch);
+                return nObj ? nObj.speech : ch;
+            }).filter(Boolean).join(' ');
         }
 
-        function convertToStrictIcaoSpeech(text) {
-            if (!text) return '';
-            let out = String(text);
-
-            out = out.replace(/\b([A-Z])-([A-Z]{2,5})\b/g, (_, p1, p2) => {
-                return spellTokenToIcaoWords(p1 + p2).toLowerCase();
-            });
-
-            out = out.replace(/\b(runway|piste)\s+([0-3]?\d)([LRC])?\b/gi, (_, kw, num, side) => {
-                const digits = num.split('').map(d => (ICAO_NUMBERS.find(n => n.digit === d)?.speech || d)).join(', ');
-                const sideWord = side ? ', ' + (NATO_MAP[side.toUpperCase()]?.word.toLowerCase() || side) : '';
-                return `${kw.toLowerCase()}, ${digits}${sideWord}`;
-            });
-
-            out = out.replace(/\b(gate|stand|porte|poste|taxiway|point)\s+([A-Z])(\d{1,3})\b/gi, (_, kw, letCh, nums) => {
-                const lw = NATO_MAP[letCh.toUpperCase()]?.word.toLowerCase() || letCh;
-                const nw = nums.split('').map(d => (ICAO_NUMBERS.find(n => n.digit === d)?.speech || d)).join(', ');
-                return `${kw.toLowerCase()}, ${lw}, ${nw}`;
-            });
-
-            out = out.replace(/\b([A-Z]{4})\b/g, (match) => {
-                const reserved = ['ZERO', 'FIFE', 'TREE', 'NINER', 'FOUR', 'FIVE', 'NINE', 'STOP', 'ATIS', 'MAYDAY'];
-                if (reserved.includes(match)) return match;
-                return spellTokenToIcaoWords(match).toLowerCase();
-            });
-
-            out = out.replace(/\b([A-Z]{2,3})(\d{1,4}[A-Z]?)\b/g, (_, prefix, suffix) => {
-                return (spellTokenToIcaoWords(prefix) + ', ' + spellTokenToIcaoWords(suffix)).toLowerCase();
-            });
-
-            out = out.replace(/\b([A-Z])\b/g, (_, ch) => {
-                return NATO_MAP[ch] ? NATO_MAP[ch].word.toLowerCase() : ch;
-            });
-
-            out = out.replace(/\d/g, (d) => {
-                const found = ICAO_NUMBERS.find(n => n.digit === d);
-                return found ? ` ${found.speech}, ` : d;
-            });
-
-            return out.replace(/\s+,/g, ',').replace(/,\s*,/g, ',').replace(/\s+/g, ' ').trim();
+        function convertToStrictIcaoDisplay(token) {
+            return String(token || '').toUpperCase().split('').map(ch => {
+                if (ch === '.') return 'DAY-SEE-MAL';
+                if (ch === '-') return '';
+                if (NATO_MAP[ch]) return NATO_MAP[ch].word.toUpperCase();
+                const nObj = ICAO_NUMBERS.find(n => n.digit === ch);
+                return nObj ? nObj.word : ch;
+            }).filter(Boolean).join(' ');
         }
 
-        function convertToStrictIcaoDisplay(text) {
-            if (!text) return '';
-            let out = String(text);
-            out = out.replace(/\b([A-Z])-([A-Z]{2,5})\b/g, (_, p1, p2) => spellTokenToIcaoWords(p1 + p2));
-            out = out.replace(/\b(runway|piste)\s+([0-3]?\d)([LRC])?\b/gi, (_, kw, num, side) => {
-                const digits = num.split('').map(d => (ICAO_NUMBERS.find(n => n.digit === d)?.word || d)).join(' ');
-                const sideWord = side ? ' ' + (NATO_MAP[side.toUpperCase()]?.word || side) : '';
-                return `${kw.toUpperCase()} ${digits}${sideWord}`;
-            });
-            out = out.replace(/\b([A-Z]{2,3})(\d{1,4}[A-Z]?)\b/g, (_, p, s) => spellTokenToIcaoWords(p) + ' ' + spellTokenToIcaoWords(s));
-            out = out.replace(/\d/g, (d) => {
-                const found = ICAO_NUMBERS.find(n => n.digit === d);
-                return found ? ` ${found.word} ` : d;
-            });
-            return out.replace(/\s+/g, ' ').trim();
+        function convertToStrictIcaoSpeech(rawText) {
+            const digitSpeech = { '0': 'Zero', '1': 'Wun', '2': 'Too', '3': 'Tree', '4': 'Fower', '5': 'Fife', '6': 'Six', '7': 'Seven', '8': 'Ait', '9': 'Niner' };
+            return String(rawText || '')
+                .replace(/(\d)\.(\d)/g, '$1 Day-see-mal $2')
+                .replace(/\d/g, d => ` ${digitSpeech[d] || d} `)
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
         // =========================================================================
-        // 4. MOTEUR AUDIO VHF COCKPIT (300–3400 Hz) & VOIX NATURELLES HUMANISÉES
+        // 4. SYNTHÈSE AUDIO VHF (300-3400 HZ) & VOIX NEURONALES
         // =========================================================================
-        let audioCtx = null;
-        let cachedVoices = [];
-
-        function loadVoicesList() {
-            if (!('speechSynthesis' in window)) return;
-            cachedVoices = window.speechSynthesis.getVoices() || [];
-        }
-        if ('speechSynthesis' in window) {
-            loadVoicesList();
-            window.speechSynthesis.onvoiceschanged = loadVoicesList;
-        }
-
         function getAudioContext() {
-            if (!audioCtx) {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (Ctx) audioCtx = new Ctx();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') {
                 audioCtx.resume().catch(() => {});
             }
             return audioCtx;
         }
 
-        function playVhfSquelchAndCarrier(durationSec = 1.6, enableFilter = true) {
+        function playVhfSquelchAndCarrier(durationSec = 1.4, useBandpass = true) {
             if (!appState.soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
             try {
-                const ctx = getAudioContext();
-                if (!ctx) return;
                 const now = ctx.currentTime;
-
-                const clickOsc = ctx.createOscillator();
-                const clickGain = ctx.createGain();
-                clickOsc.type = 'triangle';
-                clickOsc.frequency.setValueAtTime(1450, now);
-                clickOsc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
-                clickGain.gain.setValueAtTime(0.08, now);
-                clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-                clickOsc.connect(clickGain);
-                clickGain.connect(ctx.destination);
-                clickOsc.start(now);
-                clickOsc.stop(now + 0.055);
-
-                if (!enableFilter) return;
-
-                const dur = Math.min(Math.max(durationSec, 0.7), 6.5);
-                const bufferSize = Math.floor(ctx.sampleRate * dur);
-                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                const data = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * 0.25;
+                const dur = Math.min(4.5, Math.max(0.5, durationSec));
+                const sampleCount = Math.floor(ctx.sampleRate * dur);
+                const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < sampleCount; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.018;
                 }
 
                 const noise = ctx.createBufferSource();
-                noise.buffer = noiseBuffer;
+                noise.buffer = buffer;
 
-                const hp = ctx.createBiquadFilter();
-                hp.type = 'highpass';
-                hp.frequency.value = 300;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = useBandpass ? 1650 : 2400;
+                filter.Q.value = useBandpass ? 1.8 : 0.7;
 
-                const lp = ctx.createBiquadFilter();
-                lp.type = 'lowpass';
-                lp.frequency.value = 3400;
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(useBandpass ? 0.22 : 0.08, now + 0.04);
+                gain.gain.setValueAtTime(useBandpass ? 0.14 : 0.05, now + dur - 0.06);
+                gain.gain.linearRampToValueAtTime(0.001, now + dur);
 
-                const carrierGain = ctx.createGain();
-                carrierGain.gain.setValueAtTime(0.022, now + 0.03);
-                carrierGain.gain.setValueAtTime(0.022, now + dur - 0.06);
-                carrierGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-
-                noise.connect(hp);
-                hp.connect(lp);
-                lp.connect(carrierGain);
-                carrierGain.connect(ctx.destination);
-                noise.start(now + 0.02);
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start(now);
                 noise.stop(now + dur);
-
-                const endOsc = ctx.createOscillator();
-                const endGain = ctx.createGain();
-                endOsc.type = 'sine';
-                endOsc.frequency.setValueAtTime(980, now + dur - 0.04);
-                endOsc.frequency.exponentialRampToValueAtTime(240, now + dur);
-                endGain.gain.setValueAtTime(0.06, now + dur - 0.04);
-                endGain.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.01);
-                endOsc.connect(endGain);
-                endGain.connect(ctx.destination);
-                endOsc.start(now + dur - 0.04);
-                endOsc.stop(now + dur + 0.015);
             } catch (_) {}
         }
 
         function playToneFeedback(isSuccess) {
             if (!appState.soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
             try {
-                const ctx = getAudioContext();
-                if (!ctx) return;
                 const now = ctx.currentTime;
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.type = isSuccess ? 'sine' : 'sawtooth';
+                osc.type = isSuccess ? 'triangle' : 'sawtooth';
                 if (isSuccess) {
                     osc.frequency.setValueAtTime(523.25, now);
                     osc.frequency.setValueAtTime(659.25, now + 0.09);
                 } else {
                     osc.frequency.setValueAtTime(210, now);
-                    osc.frequency.setValueAtTime(165, now + 0.12);
+                    osc.frequency.linearRampToValueAtTime(155, now + 0.22);
                 }
-                gain.gain.setValueAtTime(0.08, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start(now);
-                osc.stop(now + 0.26);
+                osc.stop(now + 0.27);
             } catch (_) {}
+        }
+
+        function togglePart3Mic() {
+            const btn = document.getElementById('btn-p3-ptt');
+            const lbl = document.getElementById('lbl-p3-ptt');
+            const inp = document.getElementById('p3-spoken-input');
+            const isEn = appState.lang === 'en';
+            if (isRecordingP3 && activeRecognition) {
+                try { activeRecognition.stop(); } catch (_) {}
+                isRecordingP3 = false;
+                btn?.classList.remove('ptt-recording');
+                if (lbl) lbl.textContent = isEn ? 'Push to Talk (Mic)' : 'Appuyer pour parler (Micro)';
+                return;
+            }
+            isRecordingP3 = true;
+            btn?.classList.add('ptt-recording');
+            if (lbl) lbl.textContent = isEn ? 'Listening... Speak now' : 'Écoute en cours... Parle';
+            startSpeechRecognition((text) => {
+                if (inp && text) {
+                    inp.value = text;
+                    document.getElementById('btn-check').disabled = !inp.value.trim();
+                }
+            }, () => {
+                isRecordingP3 = false;
+                btn?.classList.remove('ptt-recording');
+                if (lbl) lbl.textContent = isEn ? 'Push to Talk (Mic)' : 'Appuyer pour parler (Micro)';
+            });
+        }
+
+        function loadVoicesList() {
+            if (!('speechSynthesis' in window)) return;
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoicesList();
+            window.speechSynthesis.onvoiceschanged = loadVoicesList;
         }
 
         function pickHumanizedVoice(targetLang) {
             if (!cachedVoices.length) loadVoicesList();
-            const langPrefix = (targetLang || 'en-GB').slice(0, 2).toLowerCase();
-            const matching = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith(langPrefix));
-            const pool = matching.length ? matching : cachedVoices;
-            if (!pool.length) return null;
+            if (!cachedVoices.length) return null;
 
-            const priorityKeywords = ['natural', 'neural', 'enhanced', 'premium', 'siri', 'daniel', 'thomas', 'samantha', 'karen', 'moira', 'oliver', 'amélie', 'amelie', 'kyoko', 'otoya', 'google'];
+            const exact = targetLang.toLowerCase();
+            const langPrefix = exact.slice(0, 2);
+            const nonRobotic = cachedVoices.filter(v => {
+                const n = (v.name || '').toLowerCase();
+                return !n.includes('espeak') && !n.includes('compact') && !n.includes('eloquence') && !n.includes('festival');
+            });
+            const sourceList = nonRobotic.length ? nonRobotic : cachedVoices;
+
+            let matching = sourceList.filter(v => (v.lang || '').toLowerCase() === exact);
+            if (!matching.length) {
+                matching = sourceList.filter(v => (v.lang || '').toLowerCase().startsWith(langPrefix));
+            }
+            if (!matching.length) {
+                matching = sourceList.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+            }
+            const pool = matching.length ? matching : sourceList;
+
+            const priorityKeywords = ['natural', 'neural', 'online', 'enhanced', 'premium', 'siri', 'daniel', 'thomas', 'samantha', 'karen', 'moira', 'oliver', 'amélie', 'amelie', 'google'];
             for (const kw of priorityKeywords) {
                 const found = pool.find(v => (v.name || '').toLowerCase().includes(kw));
                 if (found) return found;
@@ -2049,18 +2058,22 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         function getActiveAccentProfile(overrideLang = null) {
+            const validProfiles = ACCENT_PROFILES.filter(a => a.id !== 'auto');
             if (overrideLang) {
-                return ACCENT_PROFILES.find(a => a.lang === overrideLang || a.id === overrideLang) || ACCENT_PROFILES[1];
+                return validProfiles.find(a => a.lang === overrideLang || a.id === overrideLang) || validProfiles[0];
             }
             if (appState.useCustomAccents && hasEntitlement('custom_accents') && appState.customAccentsList.length > 0) {
-                const pickId = appState.customAccentsList[Math.floor(Math.random() * appState.customAccentsList.length)];
-                return ACCENT_PROFILES.find(a => a.id === pickId) || ACCENT_PROFILES[1];
+                const validCustom = appState.customAccentsList.filter(id => validProfiles.some(p => p.id === id));
+                if (validCustom.length > 0) {
+                    const pickId = validCustom[Math.floor(Math.random() * validCustom.length)];
+                    return validProfiles.find(a => a.id === pickId) || validProfiles[0];
+                }
             }
-            if (appState.selectedAccent === 'auto') {
-                const nonAuto = ACCENT_PROFILES.filter(a => a.id !== 'auto');
-                return nonAuto[Math.floor(Math.random() * nonAuto.length)];
+            if (appState.selectedAccent && appState.selectedAccent !== 'auto') {
+                const exact = validProfiles.find(a => a.id === appState.selectedAccent);
+                if (exact) return exact;
             }
-            return ACCENT_PROFILES.find(a => a.id === appState.selectedAccent) || ACCENT_PROFILES[1];
+            return validProfiles[Math.floor(Math.random() * validProfiles.length)];
         }
 
         function stopAllSpeech() {
@@ -2078,16 +2091,17 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             if (!appState.soundEnabled || appState.cantListenMode) return;
 
             const profile = getActiveAccentProfile(options.accentLang || null);
-            const rate = (options.rate || profile.rate || 0.96);
+            const rate = Math.max(0.84, Math.min(1.08, options.rate || profile.rate || 0.96));
             const strictText = options.alreadyIcao ? rawText : convertToStrictIcaoSpeech(rawText);
-            const estDuration = Math.max(0.9, strictText.length * 0.068 / rate);
+            const estDuration = Math.max(0.9, strictText.length * 0.062 / rate);
 
             playVhfSquelchAndCarrier(estDuration, appState.vhfFilter);
 
             if (!('speechSynthesis' in window)) return;
+            try { window.speechSynthesis.resume(); } catch (_) {}
             const utter = new SpeechSynthesisUtterance(strictText);
-            utter.lang = profile.lang;
             const voice = pickHumanizedVoice(profile.lang);
+            utter.lang = voice ? voice.lang : profile.lang;
             if (voice) utter.voice = voice;
             utter.rate = rate;
             utter.pitch = profile.pitch || 1.0;
@@ -2099,7 +2113,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
             setTimeout(() => {
                 try { window.speechSynthesis.speak(utter); } catch (_) {}
-            }, 60);
+            }, 50);
         }
 
         function previewAccentSample(langCode) {
@@ -2417,29 +2431,30 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                         statKey: letCh
                     });
                 } else {
-                    const numObj = ICAO_NUMBERS[(i * 3 + Math.floor(Math.random() * 5)) % 10];
+                    const numObj = ICAO_NUMBERS[(i * 3 + Math.floor(Math.random() * 7)) % ICAO_NUMBERS.length];
                     const fakeNums = shuffleArray(ICAO_NUMBERS.filter(n => n.digit !== numObj.digit).map(n => n.word)).slice(0, 3);
                     const opts = shuffleArray([numObj.word, ...fakeNums]);
+                    const dispDigit = numObj.digit === '.' ? '. (Decimal)' : numObj.digit === '100' ? '100 (Hundred)' : numObj.digit === '1000' ? '1000 (Thousand)' : numObj.digit;
                     questions.push({
                         part: 1,
                         type: 'visual_mcq',
                         category: isEn ? 'ICAO Pronunciation' : 'Prononciation OACI',
                         prompt: isEn
-                            ? `Select the strict ICAO aviation pronunciation for the digit:`
-                            : `Choisis la prononciation aéronautique OACI réglementaire pour le chiffre :`,
-                        highlight: numObj.digit,
+                            ? `Select the strict ICAO aviation pronunciation for:`
+                            : `Choisis la prononciation aéronautique OACI réglementaire pour :`,
+                        highlight: dispDigit,
                         speechText: numObj.speech,
-                        phoneticText: `${numObj.digit} → ${numObj.word}`,
+                        phoneticText: `${dispDigit} → ${numObj.word}`,
                         options: opts,
                         correctIndex: opts.indexOf(numObj.word),
-                        explanation: `${numObj.digit} → ${numObj.word}`,
+                        explanation: `${dispDigit} → ${numObj.word}`,
                         statKey: `NUM_${numObj.digit}`
                     });
                 }
             }
 
-            // PARTIE 2 : 10 QUESTIONS ÉCRITES ALPHABÉTIQUES (LETTRES OTAN + CHIFFRES OACI EN LETTRES)
-            const p2Letters = shuffleArray(LETTERS).slice(0, 6);
+            // PARTIE 2 : 10 QUESTIONS ÉCRITES ALPHABÉTIQUES (LETTRES OTAN + CHIFFRES OACI & DECIMAL/HUNDRED/THOUSAND)
+            const p2Letters = shuffleArray(LETTERS).slice(0, 5);
             p2Letters.forEach(letCh => {
                 questions.push({
                     part: 2,
@@ -2459,32 +2474,36 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 });
             });
 
-            const p2Numbers = shuffleArray(ICAO_NUMBERS).slice(0, 4);
+            const specialTerms = ICAO_NUMBERS.filter(n => ['.', '100', '1000'].includes(n.digit));
+            const regularDigits = shuffleArray(ICAO_NUMBERS.filter(n => !['.', '100', '1000'].includes(n.digit))).slice(0, 3);
+            const p2Numbers = shuffleArray([...specialTerms.slice(0, 2), ...regularDigits]);
             p2Numbers.forEach(numObj => {
+                const dispDigit = numObj.digit === '.' ? '. (Decimal)' : numObj.digit === '100' ? '100 (Hundred)' : numObj.digit === '1000' ? '1000 (Thousand)' : numObj.digit;
                 questions.push({
                     part: 2,
                     type: 'write_number_word',
-                    category: isEn ? 'ICAO Number Spelling' : 'Écriture Phonétique OACI',
+                    category: isEn ? 'ICAO Number & Term Spelling' : 'Écriture Phonétique OACI',
                     instruction: isEn
-                        ? 'Listen or read the digit and write its ICAO phonetic spelling in letters:'
-                        : 'Écris en toutes lettres l\'orthographe phonétique OACI du chiffre :',
-                    visual: numObj.digit,
+                        ? 'Write the official ICAO phonetic spelling in letters for:'
+                        : 'Écris en toutes lettres l\'orthographe phonétique OACI de :',
+                    visual: dispDigit,
                     expected: numObj.word,
                     accepted: numObj.aliases,
                     speechText: numObj.speech,
-                    phoneticText: `${numObj.digit} → ${numObj.word}`,
+                    phoneticText: `${dispDigit} → ${numObj.word}`,
                     hint: isEn
-                        ? `Write in letters (e.g. WUN, TOO, TREE, FOW-ER, FIFE, AIT, NIN-ER).`
-                        : `Écris en toutes lettres (ex : WUN, TOO, TREE, FOW-ER, FIFE, AIT, NIN-ER).`,
-                    formatHint: isEn ? 'Write in letters: ZEE-RO, WUN, TOO, TREE, FOW-ER...' : 'Écris en lettres : ZEE-RO, WUN, TOO, TREE, FOW-ER...',
+                        ? `Write in letters (e.g. WUN, TOO, TREE, FOW-ER, DAY-SEE-MAL, HUN-DRED, TOU-SAND).`
+                        : `Écris en toutes lettres (ex : WUN, TOO, TREE, FOW-ER, DAY-SEE-MAL, HUN-DRED, TOU-SAND).`,
+                    formatHint: isEn ? 'Write in letters: ZEE-RO, WUN, DAY-SEE-MAL, HUN-DRED, TOU-SAND...' : 'Écris en lettres : ZEE-RO, WUN, DAY-SEE-MAL, HUN-DRED, TOU-SAND...',
                     statKey: `NUM_${numObj.digit}`
                 });
             });
 
             // PARTIE 3 : 5 QUESTIONS ORALES AU MICRO
+            const singleDigitsOnly = ICAO_NUMBERS.filter(n => n.digit.length === 1 && n.digit !== '.');
             for (let i = 0; i < 5; i++) {
                 const l1 = LETTERS[(i * 5 + Math.floor(Math.random() * 5)) % 26];
-                const d1 = ICAO_NUMBERS[(i * 3 + Math.floor(Math.random() * 4)) % 10];
+                const d1 = singleDigitsOnly[(i * 3 + Math.floor(Math.random() * 4)) % singleDigitsOnly.length];
                 const l2 = LETTERS[(i * 7 + 3) % 26];
                 const targetDisplay = i % 2 === 0 ? `${l1} - ${d1.digit}` : `${l1} - ${l2} - ${d1.digit}`;
                 const expectedWords = i % 2 === 0
@@ -2502,7 +2521,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                     targetDisplay,
                     expectedWords,
                     acceptedNumAliases: acceptedNums,
-                    speechText: expectedWords.join(', '),
+                    speechText: expectedWords.join(' '),
                     phoneticText: `${targetDisplay} → ${expectedWords.join(' ')}`,
                     statKey: l1
                 });
@@ -2528,7 +2547,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
         function buildAtcMissions200Plus() {
             if (BUILT_ATC_MISSIONS.length > 0) return BUILT_ATC_MISSIONS;
-            const callsigns = ['F-GTRB', 'F-HBXA', 'G-EUPT', 'N742UA', 'D-AIXD', 'EC-MNB', 'I-BIXM', 'VH-OQA', 'VT-ALN', 'JA808J', 'G-VIIP', 'N309DL', 'D-ABVM', 'EC-LZO', 'F-HZUA'];
+            const callsigns = ['F-GTRB', 'F-HBXA', 'G-EUPT', 'N742UA', 'D-AIXD', 'EC-MNB', 'I-BIXM', 'VH-OQA', 'VT-ALN', 'G-VIIP', 'N309DL', 'D-ABVM', 'EC-LZO', 'F-HZUA', 'SWR418'];
             const runways = ['27R', '09L', '14R', '32L', '04L', '22R', '18C', '36L', '08R', '26L', '11', '29', '07L', '25R', '16R'];
             const qnhs = ['1013', '1008', '1021', '998', '1017', '1025', '1004', '1011', '1019', '1002', '1028', '1015', '995', '1009', '1023'];
             const squawks = ['4312', '2705', '6140', '5231', '7014', '3462', '1527', '4721', '6305', '2147', '5412', '3176', '6520', '4103', '2654'];
@@ -2549,62 +2568,62 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                     const sq = squawks[(c * 4 + v) % squawks.length];
                     const gt = gates[(c + v * 2) % gates.length];
                     const fq = freqs[(c * 3 + v * 2) % freqs.length];
-                    const profile = ACCENT_PROFILES[1 + ((c + v) % (ACCENT_PROFILES.length - 1))];
+                    const profile = getActiveAccentProfile();
 
                     let steps = [];
                     if (cat === 'distress') {
                         steps = [
-                            { atc: `Station calling Mayday, say callsign and nature of emergency.`, objFr: `Annonce Mayday avec ton indicatif ${cs} et panne moteur.`, objEn: `Declare Mayday with callsign ${cs} and engine failure.`, keywords: [cs.split('-')[0], 'MAYDAY'], sample: `Mayday Mayday Mayday, ${csSpelled}, engine failure, requesting immediate return.` },
-                            { atc: `${csSpelled}, roger Mayday, squawk seven seven zero zero and turn left heading two seven zero.`, objFr: `Collationne le squawk 7700 et le cap 270.`, objEn: `Read back squawk 7700 and heading 270.`, keywords: ['7700', 'SEVEN', '270', 'TWO'], sample: `Squawk seven seven zero zero, left heading two seven zero, ${csSpelled}.` },
-                            { atc: `${csSpelled}, descend to altitude three thousand feet, QNH ${qnh}.`, objFr: `Collationne la descente 3000 pieds et le QNH ${qnh}.`, objEn: `Read back descent 3000 feet and QNH ${qnh}.`, keywords: [qnh.slice(0, 2), 'THREE', '3000'], sample: `Descending three thousand feet, QNH ${convertToStrictIcaoDisplay(qnh)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, report souls on board and fuel remaining.`, objFr: `Indique 142 personnes à bord (souls on board) et 45 minutes de carburant.`, objEn: `Report 142 souls on board and 45 minutes fuel remaining.`, keywords: ['142', 'ONE', 'FUEL', 'SOULS'], sample: `One four two souls on board, four five minutes fuel remaining, ${csSpelled}.` },
-                            { atc: `${csSpelled}, cleared straight-in ILS approach runway ${rw}, fire services standing by.`, objFr: `Collationne l'approche ILS piste ${rw}.`, objEn: `Read back ILS approach runway ${rw}.`, keywords: [rw.slice(0, 2), 'ILS', 'RUNWAY'], sample: `Cleared ILS approach runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, runway ${rw} cleared to land, wind calm.`, objFr: `Collationne l'autorisation d'atterrissage piste ${rw}.`, objEn: `Read back landing clearance runway ${rw}.`, keywords: ['LAND', rw.slice(0, 2)], sample: `Cleared to land runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` }
+                            { atc: `Station calling Mayday, say callsign and nature of emergency.`, objFr: `Annonce Mayday avec ton indicatif ${cs} et panne moteur.`, objEn: `Declare Mayday with callsign ${cs} and engine failure.`, requiredAll: [cs.split('-')[0], 'MAYDAY'], sample: `Mayday Mayday Mayday, ${csSpelled}, engine failure, requesting immediate return.` },
+                            { atc: `${csSpelled}, roger Mayday, squawk seven seven zero zero and turn left heading two seven zero.`, objFr: `Collationne le squawk 7700 et le cap 270.`, objEn: `Read back squawk 7700 and heading 270.`, requiredAll: ['7700', '270'], sample: `Squawk seven seven zero zero, left heading two seven zero, ${csSpelled}.` },
+                            { atc: `${csSpelled}, descend to altitude three thousand feet, QNH ${qnh}.`, objFr: `Collationne la descente 3000 pieds et le QNH ${qnh}.`, objEn: `Read back descent 3000 feet and QNH ${qnh}.`, requiredAll: ['3000', qnh], sample: `Descending three thousand feet, QNH ${convertToStrictIcaoDisplay(qnh)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, report souls on board and fuel remaining.`, objFr: `Indique 142 personnes à bord (souls on board) et 45 minutes de carburant.`, objEn: `Report 142 souls on board and 45 minutes fuel remaining.`, requiredAll: ['142', '45'], sample: `One four two souls on board, four five minutes fuel remaining, ${csSpelled}.` },
+                            { atc: `${csSpelled}, cleared straight-in ILS approach runway ${rw}, fire services standing by.`, objFr: `Collationne l'approche ILS piste ${rw}.`, objEn: `Read back ILS approach runway ${rw}.`, requiredAll: ['ILS', rw], sample: `Cleared ILS approach runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, runway ${rw} cleared to land, wind calm.`, objFr: `Collationne l'autorisation d'atterrissage piste ${rw}.`, objEn: `Read back landing clearance runway ${rw}.`, requiredAll: ['LAND', rw], sample: `Cleared to land runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` }
                         ];
                     } else if (cat === 'landing') {
                         steps = [
-                            { atc: `${csSpelled}, identified, descend flight level one two zero, QNH ${qnh}.`, objFr: `Collationne le niveau de vol 120 et le QNH ${qnh}.`, objEn: `Read back flight level 120 and QNH ${qnh}.`, keywords: ['120', 'ONE', qnh.slice(0, 2)], sample: `Descending flight level one two zero, QNH ${convertToStrictIcaoDisplay(qnh)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, reduce speed to one eight zero knots and turn right heading zero niner zero.`, objFr: `Collationne la vitesse 180 nœuds et le cap 090.`, objEn: `Read back speed 180 knots and heading 090.`, keywords: ['180', 'EIGHT', '090', 'NINER'], sample: `Speed one eight zero knots, right heading zero niner zero, ${csSpelled}.` },
-                            { atc: `${csSpelled}, cleared ILS approach runway ${rw}, report localizer established.`, objFr: `Collationne l'autorisation ILS piste ${rw}.`, objEn: `Read back ILS clearance runway ${rw}.`, keywords: ['ILS', rw.slice(0, 2)], sample: `Cleared ILS runway ${convertToStrictIcaoDisplay(rw)}, will report established, ${csSpelled}.` },
-                            { atc: `${csSpelled}, contact tower on ${fq}.`, objFr: `Collationne la fréquence tour ${fq}.`, objEn: `Read back tower frequency ${fq}.`, keywords: [fq.slice(0, 3)], sample: `Contact tower ${convertToStrictIcaoDisplay(fq)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, runway ${rw} cleared to land, surface wind two four zero degrees one two knots.`, objFr: `Collationne l'autorisation d'atterrir piste ${rw}.`, objEn: `Read back cleared to land runway ${rw}.`, keywords: ['LAND', rw.slice(0, 2)], sample: `Runway ${convertToStrictIcaoDisplay(rw)} cleared to land, ${csSpelled}.` },
-                            { atc: `${csSpelled}, vacate runway via taxiway Bravo and contact ground.`, objFr: `Confirme piste dégagée via Bravo.`, objEn: `Confirm runway vacated via Bravo.`, keywords: ['BRAVO'], sample: `Vacating via Bravo, ${csSpelled}.` }
+                            { atc: `${csSpelled}, identified, descend flight level one two zero, QNH ${qnh}.`, objFr: `Collationne le niveau de vol 120 et le QNH ${qnh}.`, objEn: `Read back flight level 120 and QNH ${qnh}.`, requiredAll: ['120', qnh], sample: `Descending flight level one two zero, QNH ${convertToStrictIcaoDisplay(qnh)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, reduce speed to one eight zero knots and turn right heading zero niner zero.`, objFr: `Collationne la vitesse 180 nœuds et le cap 090.`, objEn: `Read back speed 180 knots and heading 090.`, requiredAll: ['180', '090'], sample: `Speed one eight zero knots, right heading zero niner zero, ${csSpelled}.` },
+                            { atc: `${csSpelled}, cleared ILS approach runway ${rw}, report localizer established.`, objFr: `Collationne l'autorisation ILS piste ${rw}.`, objEn: `Read back ILS clearance runway ${rw}.`, requiredAll: ['ILS', rw], sample: `Cleared ILS runway ${convertToStrictIcaoDisplay(rw)}, will report established, ${csSpelled}.` },
+                            { atc: `${csSpelled}, contact tower on ${fq}.`, objFr: `Collationne la fréquence tour ${fq}.`, objEn: `Read back tower frequency ${fq}.`, requiredAll: [fq], sample: `Contact tower ${convertToStrictIcaoDisplay(fq)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, runway ${rw} cleared to land, surface wind two four zero degrees one two knots.`, objFr: `Collationne l'autorisation d'atterrir piste ${rw}.`, objEn: `Read back cleared to land runway ${rw}.`, requiredAll: ['LAND', rw], sample: `Runway ${convertToStrictIcaoDisplay(rw)} cleared to land, ${csSpelled}.` },
+                            { atc: `${csSpelled}, vacate runway via taxiway Bravo and contact ground.`, objFr: `Confirme piste dégagée via Bravo.`, objEn: `Confirm runway vacated via Bravo.`, requiredAll: ['BRAVO'], sample: `Vacating via Bravo, ${csSpelled}.` }
                         ];
                     } else if (cat === 'takeoff') {
                         steps = [
-                            { atc: `${csSpelled}, cleared to destination via Alfa departure, runway ${rw}, squawk ${sq}.`, objFr: `Collationne départ Alfa, piste ${rw} et squawk ${sq}.`, objEn: `Read back Alfa departure, runway ${rw}, squawk ${sq}.`, keywords: ['ALFA', sq.slice(0, 2)], sample: `Cleared via Alfa departure, runway ${convertToStrictIcaoDisplay(rw)}, squawk ${convertToStrictIcaoDisplay(sq)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, line up and wait runway ${rw}.`, objFr: `Collationne l'alignement piste ${rw}.`, objEn: `Read back line up and wait runway ${rw}.`, keywords: ['LINE', rw.slice(0, 2)], sample: `Line up and wait runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, wind two two zero degrees one zero knots, runway ${rw} cleared for takeoff.`, objFr: `Collationne l'autorisation de décollage piste ${rw}.`, objEn: `Read back takeoff clearance runway ${rw}.`, keywords: ['TAKEOFF', rw.slice(0, 2)], sample: `Cleared for takeoff runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, airborne at time three five, climb flight level one eight zero.`, objFr: `Collationne la montée niveau 180.`, objEn: `Read back climb flight level 180.`, keywords: ['180', 'EIGHT'], sample: `Climbing flight level one eight zero, ${csSpelled}.` },
-                            { atc: `${csSpelled}, turn left heading three one zero to intercept airway.`, objFr: `Collationne le cap 310.`, objEn: `Read back heading 310.`, keywords: ['310', 'TREE'], sample: `Left heading three one zero, ${csSpelled}.` },
-                            { atc: `${csSpelled}, contact radar on ${fq}, good day.`, objFr: `Collationne la fréquence radar ${fq}.`, objEn: `Read back radar frequency ${fq}.`, keywords: [fq.slice(0, 3)], sample: `Radar ${convertToStrictIcaoDisplay(fq)}, good day, ${csSpelled}.` }
+                            { atc: `${csSpelled}, cleared to destination via Alfa departure, runway ${rw}, squawk ${sq}.`, objFr: `Collationne départ Alfa, piste ${rw} et squawk ${sq}.`, objEn: `Read back Alfa departure, runway ${rw}, squawk ${sq}.`, requiredAll: ['ALFA', rw, sq], sample: `Cleared via Alfa departure, runway ${convertToStrictIcaoDisplay(rw)}, squawk ${convertToStrictIcaoDisplay(sq)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, line up and wait runway ${rw}.`, objFr: `Collationne l'alignement piste ${rw}.`, objEn: `Read back line up and wait runway ${rw}.`, requiredAll: ['LINE', rw], sample: `Line up and wait runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, wind two two zero degrees one zero knots, runway ${rw} cleared for takeoff.`, objFr: `Collationne l'autorisation de décollage piste ${rw}.`, objEn: `Read back takeoff clearance runway ${rw}.`, requiredAll: ['TAKEOFF', rw], sample: `Cleared for takeoff runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, airborne at time three five, climb flight level one eight zero.`, objFr: `Collationne la montée niveau 180.`, objEn: `Read back climb flight level 180.`, requiredAll: ['180'], sample: `Climbing flight level one eight zero, ${csSpelled}.` },
+                            { atc: `${csSpelled}, turn left heading three one zero to intercept airway.`, objFr: `Collationne le cap 310.`, objEn: `Read back heading 310.`, requiredAll: ['310'], sample: `Left heading three one zero, ${csSpelled}.` },
+                            { atc: `${csSpelled}, contact radar on ${fq}, good day.`, objFr: `Collationne la fréquence radar ${fq}.`, objEn: `Read back radar frequency ${fq}.`, requiredAll: [fq], sample: `Radar ${convertToStrictIcaoDisplay(fq)}, good day, ${csSpelled}.` }
                         ];
                     } else if (cat === 'taxi') {
                         steps = [
-                            { atc: `Ground, pass your message.`, objFr: `Demande le roulage depuis la porte ${gt} avec l'information Delta.`, objEn: `Request taxi from gate ${gt} with information Delta.`, keywords: ['DELTA', 'TAXI'], sample: `Ground, ${csSpelled} at gate ${convertToStrictIcaoDisplay(gt)}, information Delta, request taxi.` },
-                            { atc: `${csSpelled}, QNH ${qnh}, taxi to holding point Kilo runway ${rw} via taxiway Charlie.`, objFr: `Collationne QNH ${qnh}, point d'arrêt Kilo piste ${rw} via Charlie.`, objEn: `Read back QNH ${qnh}, holding point Kilo runway ${rw} via Charlie.`, keywords: ['KILO', 'CHARLIE'], sample: `QNH ${convertToStrictIcaoDisplay(qnh)}, taxi holding point Kilo runway ${convertToStrictIcaoDisplay(rw)} via Charlie, ${csSpelled}.` },
-                            { atc: `${csSpelled}, hold short of runway ${rw}, traffic landing.`, objFr: `Confirme l'arrêt avant la piste ${rw} (hold short).`, objEn: `Confirm holding short of runway ${rw}.`, keywords: ['HOLD', 'SHORT'], sample: `Holding short of runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, behind landing traffic cross runway ${rw} via Mike.`, objFr: `Collationne la traversée de piste ${rw} via Mike.`, objEn: `Read back runway ${rw} crossing via Mike.`, keywords: ['CROSS', 'MIKE'], sample: `Cross runway ${convertToStrictIcaoDisplay(rw)} via Mike, ${csSpelled}.` },
-                            { atc: `${csSpelled}, report runway ${rw} vacated.`, objFr: `Annonce piste ${rw} dégagée.`, objEn: `Report runway ${rw} vacated.`, keywords: ['VACATED'], sample: `Runway ${convertToStrictIcaoDisplay(rw)} vacated, ${csSpelled}.` },
-                            { atc: `${csSpelled}, contact tower on ${fq}.`, objFr: `Collationne la fréquence tour ${fq}.`, objEn: `Read back tower frequency ${fq}.`, keywords: [fq.slice(0, 3)], sample: `Tower ${convertToStrictIcaoDisplay(fq)}, ${csSpelled}.` }
+                            { atc: `Ground, pass your message.`, objFr: `Demande le roulage depuis la porte ${gt} avec l'information Delta.`, objEn: `Request taxi from gate ${gt} with information Delta.`, requiredAll: [gt, 'DELTA', 'TAXI'], sample: `Ground, ${csSpelled} at gate ${convertToStrictIcaoDisplay(gt)}, information Delta, request taxi.` },
+                            { atc: `${csSpelled}, QNH ${qnh}, taxi to holding point Kilo runway ${rw} via taxiway Charlie.`, objFr: `Collationne QNH ${qnh}, point d'arrêt Kilo piste ${rw} via Charlie.`, objEn: `Read back QNH ${qnh}, holding point Kilo runway ${rw} via Charlie.`, requiredAll: [qnh, 'KILO', rw, 'CHARLIE'], sample: `QNH ${convertToStrictIcaoDisplay(qnh)}, taxi holding point Kilo runway ${convertToStrictIcaoDisplay(rw)} via Charlie, ${csSpelled}.` },
+                            { atc: `${csSpelled}, hold short of runway ${rw}, traffic landing.`, objFr: `Confirme l'arrêt avant la piste ${rw} (hold short).`, objEn: `Confirm holding short of runway ${rw}.`, requiredAll: ['HOLD', 'SHORT', rw], sample: `Holding short of runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, behind landing traffic cross runway ${rw} via Mike.`, objFr: `Collationne la traversée de piste ${rw} via Mike.`, objEn: `Read back runway ${rw} crossing via Mike.`, requiredAll: ['CROSS', rw, 'MIKE'], sample: `Cross runway ${convertToStrictIcaoDisplay(rw)} via Mike, ${csSpelled}.` },
+                            { atc: `${csSpelled}, report runway ${rw} vacated.`, objFr: `Annonce piste ${rw} dégagée.`, objEn: `Report runway ${rw} vacated.`, requiredAll: [rw, 'VACATED'], sample: `Runway ${convertToStrictIcaoDisplay(rw)} vacated, ${csSpelled}.` },
+                            { atc: `${csSpelled}, contact tower on ${fq}.`, objFr: `Collationne la fréquence tour ${fq}.`, objEn: `Read back tower frequency ${fq}.`, requiredAll: [fq], sample: `Tower ${convertToStrictIcaoDisplay(fq)}, ${csSpelled}.` }
                         ];
                     } else if (cat === 'refuel') {
                         steps = [
-                            { atc: `Ramp control, go ahead.`, objFr: `Annonce ton indicatif ${cs} au poste ${gt} et demande 16 tonnes de carburant (refuel).`, objEn: `Report callsign ${cs} at stand ${gt} and request 16 tons refuel.`, keywords: ['REFUEL', '16', 'SIX'], sample: `Ramp, ${csSpelled} at stand ${convertToStrictIcaoDisplay(gt)}, requesting refuel one six tons.` },
-                            { atc: `${csSpelled}, fuel bowser dispatched to stand ${gt}, confirm parking brake set and beacon off.`, objFr: `Confirme frein de parc serré et feux anticollision coupés (beacon off).`, objEn: `Confirm parking brake set and beacon off.`, keywords: ['BRAKE', 'BEACON'], sample: `Parking brake set, beacon off, ${csSpelled}.` },
-                            { atc: `${csSpelled}, confirm no passengers boarding during refueling.`, objFr: `Confirme aucun embarquement en cours (no boarding).`, objEn: `Confirm no boarding in progress.`, keywords: ['BOARDING', 'NO'], sample: `Confirm no boarding during refueling, ${csSpelled}.` },
-                            { atc: `${csSpelled}, fuel uplift one six tons completed, sign fuel slip.`, objFr: `Confirme 16 tonnes reçues (uplift completed).`, objEn: `Confirm 16 tons uplift completed.`, keywords: ['COMPLETED', '16', 'SIX'], sample: `One six tons fuel uplift completed, ${csSpelled}.` },
-                            { atc: `${csSpelled}, fuel truck clear of stand ${gt}, you may resume boarding.`, objFr: `Confirme zone dégagée et reprise embarquement.`, objEn: `Confirm stand clear and boarding resumed.`, keywords: ['CLEAR', 'BOARDING'], sample: `Stand ${convertToStrictIcaoDisplay(gt)} clear, resuming boarding, ${csSpelled}.` },
-                            { atc: `${csSpelled}, contact delivery on ${fq} when ready for start.`, objFr: `Collationne la fréquence prévol ${fq}.`, objEn: `Read back delivery frequency ${fq}.`, keywords: [fq.slice(0, 3)], sample: `Delivery ${convertToStrictIcaoDisplay(fq)}, ${csSpelled}.` }
+                            { atc: `Ramp control, go ahead.`, objFr: `Annonce ton indicatif ${cs} au poste ${gt} et demande 16 tonnes de carburant (refuel).`, objEn: `Report callsign ${cs} at stand ${gt} and request 16 tons refuel.`, requiredAll: [gt, 'REFUEL', '16'], sample: `Ramp, ${csSpelled} at stand ${convertToStrictIcaoDisplay(gt)}, requesting refuel one six tons.` },
+                            { atc: `${csSpelled}, fuel bowser dispatched to stand ${gt}, confirm parking brake set and beacon off.`, objFr: `Confirme frein de parc serré et feux anticollision coupés (beacon off).`, objEn: `Confirm parking brake set and beacon off.`, requiredAll: ['BRAKE', 'BEACON'], sample: `Parking brake set, beacon off, ${csSpelled}.` },
+                            { atc: `${csSpelled}, confirm no passengers boarding during refueling.`, objFr: `Confirme aucun embarquement en cours (no boarding).`, objEn: `Confirm no boarding in progress.`, requiredAll: ['NO', 'BOARDING'], sample: `Confirm no boarding during refueling, ${csSpelled}.` },
+                            { atc: `${csSpelled}, fuel uplift one six tons completed, sign fuel slip.`, objFr: `Confirme 16 tonnes reçues (uplift completed).`, objEn: `Confirm 16 tons uplift completed.`, requiredAll: ['16', 'COMPLETED'], sample: `One six tons fuel uplift completed, ${csSpelled}.` },
+                            { atc: `${csSpelled}, fuel truck clear of stand ${gt}, you may resume boarding.`, objFr: `Confirme zone dégagée et reprise embarquement.`, objEn: `Confirm stand clear and boarding resumed.`, requiredAll: [gt, 'CLEAR', 'BOARDING'], sample: `Stand ${convertToStrictIcaoDisplay(gt)} clear, resuming boarding, ${csSpelled}.` },
+                            { atc: `${csSpelled}, contact delivery on ${fq} when ready for start.`, objFr: `Collationne la fréquence prévol ${fq}.`, objEn: `Read back delivery frequency ${fq}.`, requiredAll: [fq], sample: `Delivery ${convertToStrictIcaoDisplay(fq)}, ${csSpelled}.` }
                         ];
                     } else {
                         steps = [
-                            { atc: `Apron control, pass your request.`, objFr: `Annonce fin d'embarquement (boarding completed) porte ${gt} et demande repoussage.`, objEn: `Report boarding completed at gate ${gt} and request pushback.`, keywords: ['BOARDING', 'PUSHBACK'], sample: `Apron, ${csSpelled} gate ${convertToStrictIcaoDisplay(gt)}, boarding completed, request pushback.` },
-                            { atc: `${csSpelled}, verify all doors closed and aerobridge retracted.`, objFr: `Confirme toutes portes fermées (doors closed) et passerelle retirée.`, objEn: `Confirm all doors closed and bridge retracted.`, keywords: ['DOORS', 'CLOSED'], sample: `All doors closed and bridge retracted, ${csSpelled}.` },
-                            { atc: `${csSpelled}, pushback and start up approved facing Bravo, QNH ${qnh}.`, objFr: `Collationne repoussage approuvé face Bravo et QNH ${qnh}.`, objEn: `Read back pushback approved facing Bravo and QNH ${qnh}.`, keywords: ['BRAVO', 'PUSHBACK'], sample: `Pushback and start approved facing Bravo, QNH ${convertToStrictIcaoDisplay(qnh)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, report tug disconnected and bypass pin removed.`, objFr: `Annonce tracteur déconnecté (tug disconnected).`, objEn: `Report tug disconnected.`, keywords: ['TUG', 'DISCONNECTED'], sample: `Tug disconnected, bypass pin removed, ${csSpelled}.` },
-                            { atc: `${csSpelled}, squawk ${sq} and prepare for taxi runway ${rw}.`, objFr: `Collationne le squawk ${sq} et piste ${rw}.`, objEn: `Read back squawk ${sq} and runway ${rw}.`, keywords: [sq.slice(0, 2)], sample: `Squawk ${convertToStrictIcaoDisplay(sq)}, ready for taxi runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
-                            { atc: `${csSpelled}, contact ground on ${fq}.`, objFr: `Collationne la fréquence sol ${fq}.`, objEn: `Read back ground frequency ${fq}.`, keywords: [fq.slice(0, 3)], sample: `Ground ${convertToStrictIcaoDisplay(fq)}, ${csSpelled}.` }
+                            { atc: `Apron control, pass your request.`, objFr: `Annonce fin d'embarquement (boarding completed) porte ${gt} et demande repoussage.`, objEn: `Report boarding completed at gate ${gt} and request pushback.`, requiredAll: [gt, 'BOARDING', 'PUSHBACK'], sample: `Apron, ${csSpelled} gate ${convertToStrictIcaoDisplay(gt)}, boarding completed, request pushback.` },
+                            { atc: `${csSpelled}, verify all doors closed and aerobridge retracted.`, objFr: `Confirme toutes portes fermées (doors closed) et passerelle retirée.`, objEn: `Confirm all doors closed and bridge retracted.`, requiredAll: ['DOORS', 'CLOSED'], sample: `All doors closed and bridge retracted, ${csSpelled}.` },
+                            { atc: `${csSpelled}, pushback and start up approved facing Bravo, QNH ${qnh}.`, objFr: `Collationne repoussage approuvé face Bravo et QNH ${qnh}.`, objEn: `Read back pushback approved facing Bravo and QNH ${qnh}.`, requiredAll: ['PUSHBACK', 'BRAVO', qnh], sample: `Pushback and start approved facing Bravo, QNH ${convertToStrictIcaoDisplay(qnh)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, report tug disconnected and bypass pin removed.`, objFr: `Annonce tracteur déconnecté (tug disconnected).`, objEn: `Report tug disconnected.`, requiredAll: ['TUG', 'DISCONNECTED'], sample: `Tug disconnected, bypass pin removed, ${csSpelled}.` },
+                            { atc: `${csSpelled}, squawk ${sq} and prepare for taxi runway ${rw}.`, objFr: `Collationne le squawk ${sq} et piste ${rw}.`, objEn: `Read back squawk ${sq} and runway ${rw}.`, requiredAll: [sq, rw], sample: `Squawk ${convertToStrictIcaoDisplay(sq)}, ready for taxi runway ${convertToStrictIcaoDisplay(rw)}, ${csSpelled}.` },
+                            { atc: `${csSpelled}, contact ground on ${fq}.`, objFr: `Collationne la fréquence sol ${fq}.`, objEn: `Read back ground frequency ${fq}.`, requiredAll: [fq], sample: `Ground ${convertToStrictIcaoDisplay(fq)}, ${csSpelled}.` }
                         ];
                     }
 
@@ -2614,8 +2633,8 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                         callsign: cs,
                         callsignSpelled: csSpelled,
                         accentProfile: profile,
-                        titleFr: `Mission #${mId - 1} — ${cs} (${profile.station})`,
-                        titleEn: `Mission #${mId - 1} — ${cs} (${profile.station})`,
+                        titleFr: `Mission #${mId - 1} — ${cs}`,
+                        titleEn: `Mission #${mId - 1} — ${cs}`,
                         steps
                     });
                 }
@@ -3051,8 +3070,8 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                     if (pct !== null && pct >= 80) cls = 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300';
                     else if (pct !== null) cls = 'bg-amber-950/70 border-amber-500/50 text-amber-300';
                     return `<div class="border rounded-xl p-1.5 text-center ${cls}">
-                        <div class="font-black text-xs">${n.digit}</div>
-                        <div class="font-radio text-[9px]">${n.word}</div>
+                        <div class="font-black text-xs">${n.digit === '.' ? '. (Dec)' : n.digit}</div>
+                        <div class="font-radio text-[9px] truncate">${n.word}</div>
                         <div class="text-[9px] font-bold opacity-80">${pct !== null ? pct + '%' : '—'}</div>
                     </div>`;
                 }).join('');
@@ -3068,7 +3087,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             setTxt('streak-display', appState.currentStreak);
             setTxt('xp-display', `${appState.totalXp} XP`);
             setTxt('home-learned-letters', `${learnedLetters}/26`);
-            setTxt('home-learned-numbers', `${learnedNumbers}/10`);
+            setTxt('home-learned-numbers', `${learnedNumbers}/13`);
             setTxt('home-best-streak', `${appState.bestStreak} 🔥`);
             setTxt('total-sessions-count', appState.totalSessions);
 
@@ -3280,10 +3299,16 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         function normalizeOralAndWrittenTokens(str) {
             return String(str || '')
                 .toUpperCase()
-                .replace(/[-_.,!?']/g, ' ')
+                .replace(/[_.,!?']/g, ' ')
+                .replace(/-/g, ' ')
                 .replace(/\bALPHA\b/g, 'ALFA')
                 .replace(/\bJULIET\b/g, 'JULIETT')
                 .replace(/\bXRAY\b/g, 'X RAY')
+                .replace(/\bDECIMAL\b/g, 'DAY SEE MAL')
+                .replace(/\bDAYSEEMAL\b/g, 'DAY SEE MAL')
+                .replace(/\bHUNDRED\b/g, 'HUN DRED')
+                .replace(/\bTHOUSAND\b/g, 'TOU SAND')
+                .replace(/\bTOUSAND\b/g, 'TOU SAND')
                 .replace(/\b0\b/g, 'ZEE RO')
                 .replace(/\bZERO\b/g, 'ZEE RO')
                 .replace(/\b1\b/g, 'WUN')
@@ -3309,205 +3334,253 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 .trim();
         }
 
+        function expandTokenForStrictMatch(token) {
+            const raw = String(token || '').toUpperCase().trim();
+            if (!raw) return '';
+            if (/^[A-Z0-9.]+$/.test(raw) && (/\d/.test(raw) || raw.includes('.'))) {
+                const chars = raw.split('').map(ch => {
+                    if (ch === '.') return 'DAY SEE MAL';
+                    if (NATO_MAP[ch]) return NATO_MAP[ch].word.toUpperCase().replace(/-/g, ' ');
+                    const nObj = ICAO_NUMBERS.find(n => n.digit === ch);
+                    if (nObj) return nObj.word.replace(/-/g, ' ');
+                    return ch;
+                });
+                return normalizeOralAndWrittenTokens(chars.join(' '));
+            }
+            return normalizeOralAndWrittenTokens(raw);
+        }
+
+        function checkStrictReadbackMatch(userText, requiredTokens) {
+            const normUser = normalizeOralAndWrittenTokens(userText);
+            return requiredTokens.every(req => {
+                const normReq = expandTokenForStrictMatch(req);
+                if (!normReq) return true;
+                const escaped = normReq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const rx = new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`);
+                return rx.test(normUser);
+            });
+        }
+
         function handleCheck() {
+            if (appState.isQuestionValidated) return;
             const q = appState.sessionQuestions[appState.currentIndex];
-            if (!q || appState.isQuestionValidated) return;
+            if (!q) return;
+
+            let isCorrect = false;
+            let userDisplay = '';
+            let expectedDisplay = '';
 
             if (q.part === 1) {
                 if (appState.selectedOptionIndex === null) return;
-                const isRight = appState.selectedOptionIndex === q.correctIndex;
-                appState.isQuestionValidated = true;
-
-                document.querySelectorAll('#p1-options .option-card').forEach((btn, i) => {
+                isCorrect = appState.selectedOptionIndex === q.correctIndex;
+                userDisplay = q.options[appState.selectedOptionIndex];
+                expectedDisplay = q.options[q.correctIndex];
+                document.querySelectorAll('#p1-options .option-card').forEach((btn, idx) => {
                     btn.disabled = true;
-                    if (i === q.correctIndex) btn.classList.add('correct');
-                    else if (i === appState.selectedOptionIndex && !isRight) btn.classList.add('wrong');
+                    if (idx === q.correctIndex) btn.classList.add('correct');
+                    else if (idx === appState.selectedOptionIndex && !isCorrect) btn.classList.add('wrong');
                 });
-
-                finalizeQuestionResult(q, isRight, q.options[appState.selectedOptionIndex], q.options[q.correctIndex], isRight ? 100 : 0);
+                finalizeQuestionEvaluation(q, isCorrect, userDisplay, expectedDisplay, isCorrect ? 100 : 0);
             } else if (q.part === 2) {
-                const rawVal = (document.getElementById('p2-input')?.value || '').trim();
-                if (!rawVal) return;
-                const normVal = normalizeOralAndWrittenTokens(rawVal);
-                const acceptedNorm = q.accepted.map(a => normalizeOralAndWrittenTokens(a));
-                const isRight = acceptedNorm.includes(normVal);
+                const inp = document.getElementById('p2-input');
+                const val = (inp?.value || '').trim();
+                if (!val) return;
+                const normUser = normalizeOralAndWrittenTokens(val);
+                const acceptedNorms = (q.accepted || [q.expected]).map(a => normalizeOralAndWrittenTokens(a));
+                isCorrect = acceptedNorms.includes(normUser);
+                userDisplay = val;
+                expectedDisplay = q.expected;
 
-                if (isRight) {
-                    appState.isQuestionValidated = true;
-                    document.getElementById('p2-input').disabled = true;
-                    const gained = appState.p2Hearts === 3 ? 150 : appState.p2Hearts === 2 ? 100 : 60;
-                    finalizeQuestionResult(q, true, rawVal, q.expected, gained);
+                if (isCorrect) {
+                    if (inp) inp.disabled = true;
+                    const xpWon = appState.p2Attempts === 0 ? 150 : appState.p2Attempts === 1 ? 100 : 50;
+                    finalizeQuestionEvaluation(q, true, userDisplay, expectedDisplay, xpWon);
                 } else {
-                    appState.p2Hearts -= 1;
                     appState.p2Attempts += 1;
-                    document.getElementById('p2-hearts').textContent = '❤️'.repeat(Math.max(0, appState.p2Hearts)) + '🖤'.repeat(3 - Math.max(0, appState.p2Hearts));
-                    document.getElementById('p2-card')?.classList.add('animate-shake');
-                    setTimeout(() => document.getElementById('p2-card')?.classList.remove('animate-shake'), 420);
+                    appState.p2Hearts = Math.max(0, 3 - appState.p2Attempts);
+                    document.getElementById('p2-hearts').textContent = '❤️'.repeat(appState.p2Hearts) + '🖤'.repeat(3 - appState.p2Hearts);
+                    document.getElementById('p2-potential-xp').textContent = `${appState.p2Hearts * 50} XP`;
                     playToneFeedback(false);
+                    const card = document.getElementById('p2-card');
+                    card?.classList.remove('animate-shake');
+                    void card?.offsetWidth;
+                    card?.classList.add('animate-shake');
 
-                    if (appState.p2Hearts <= 0) {
-                        appState.isQuestionValidated = true;
-                        document.getElementById('p2-input').disabled = true;
-                        finalizeQuestionResult(q, false, rawVal, q.expected, 0);
-                    } else {
+                    if (appState.p2Hearts > 0) {
                         const hintBox = document.getElementById('p2-hint-box');
                         if (hintBox) {
                             hintBox.classList.remove('hidden');
                             hintBox.className = 'mt-4 max-w-md mx-auto rounded-2xl p-3.5 text-sm font-bold text-left border-2 bg-amber-950/60 border-amber-500/50 text-amber-200';
                             hintBox.textContent = `💡 ${q.hint}`;
                         }
-                        document.getElementById('p2-potential-xp').textContent = appState.p2Hearts === 2 ? '100 XP' : '60 XP';
+                        if (inp) { inp.value = ''; inp.focus(); }
+                        document.getElementById('btn-check').disabled = true;
+                        return;
+                    } else {
+                        if (inp) inp.disabled = true;
+                        finalizeQuestionEvaluation(q, false, userDisplay, expectedDisplay, 0);
                     }
                 }
             } else if (q.part === 3) {
-                const spokenRaw = (document.getElementById('p3-spoken-input')?.value || '').trim();
-                if (!spokenRaw) return;
-                const normSpoken = normalizeOralAndWrittenTokens(spokenRaw);
-                const expectedNorm = normalizeOralAndWrittenTokens(q.expectedWords.join(' '));
-                const isRight = normSpoken === expectedNorm || q.expectedWords.every(w => normSpoken.includes(normalizeOralAndWrittenTokens(w)));
-                appState.isQuestionValidated = true;
-                document.getElementById('p3-spoken-input').disabled = true;
-                finalizeQuestionResult(q, isRight, spokenRaw, q.expectedWords.join(' '), isRight ? 150 : 0);
+                const inp = document.getElementById('p3-spoken-input');
+                const val = (inp?.value || '').trim();
+                if (!val) return;
+                const normUser = normalizeOralAndWrittenTokens(val);
+                const expectedSeq = normalizeOralAndWrittenTokens(q.expectedWords.join(' '));
+                isCorrect = normUser === expectedSeq || checkStrictReadbackMatch(val, q.expectedWords);
+                userDisplay = val;
+                expectedDisplay = q.expectedWords.join(' ');
+                if (inp) inp.disabled = true;
+                finalizeQuestionEvaluation(q, isCorrect, userDisplay, expectedDisplay, isCorrect ? 150 : 0);
             }
         }
 
         function handleSkip() {
+            if (appState.isQuestionValidated) return;
             const q = appState.sessionQuestions[appState.currentIndex];
-            if (!q || appState.isQuestionValidated) return;
-            appState.isQuestionValidated = true;
-            const expectedStr = q.part === 1 ? q.options[q.correctIndex] : q.part === 2 ? q.expected : q.expectedWords.join(' ');
-            finalizeQuestionResult(q, false, '[Passé]', expectedStr, 0);
+            if (!q) return;
+            const expected = q.part === 1 ? q.options[q.correctIndex] : q.part === 2 ? q.expected : q.expectedWords.join(' ');
+            finalizeQuestionEvaluation(q, false, '[Passé]', expected, 0);
         }
 
-        function finalizeQuestionResult(q, isCorrect, userAnswer, expectedAnswer, xpEarned) {
-            const isEn = appState.lang === 'en';
+        function finalizeQuestionEvaluation(q, isCorrect, userAnswer, expectedAnswer, xpEarned) {
+            appState.isQuestionValidated = true;
             recordItemStat(q.statKey, isCorrect);
-            playToneFeedback(isCorrect);
 
             if (isCorrect) {
                 appState.sessionCorrect += 1;
                 appState.sessionXp += xpEarned;
+                appState.totalXp += xpEarned;
                 appState.currentStreak += 1;
                 if (appState.currentStreak > appState.bestStreak) appState.bestStreak = appState.currentStreak;
             } else {
                 appState.currentStreak = 0;
             }
-            document.getElementById('streak-display').textContent = appState.currentStreak;
-            document.getElementById('xp-display').textContent = `${appState.totalXp + appState.sessionXp} XP`;
 
             appState.sessionResults.push({
-                num: appState.currentIndex + 1,
+                index: appState.currentIndex + 1,
                 isCorrect,
                 prompt: q.prompt || q.instruction,
                 userAnswer,
                 expectedAnswer
             });
 
-            if (q.speechText && !appState.cantListenMode) {
-                setTimeout(() => speakRadioTransmission(q.speechText, { alreadyIcao: true }), 260);
-            }
-
+            playToneFeedback(isCorrect);
+            const isEn = appState.lang === 'en';
             const fbArea = document.getElementById('feedback-area');
             const fbIcon = document.getElementById('feedback-icon');
             const fbTitle = document.getElementById('feedback-title');
             const fbDetail = document.getElementById('feedback-detail');
-            fbArea?.classList.remove('hidden');
 
-            if (isCorrect) {
-                fbIcon.className = 'w-11 h-11 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 font-black bg-emerald-500 text-slate-950';
-                fbIcon.textContent = '✓';
-                fbTitle.className = 'font-black text-base sm:text-lg leading-tight text-emerald-400';
-                fbTitle.textContent = isEn ? `Affirmative! +${xpEarned} XP` : `Affirmatif ! +${xpEarned} XP`;
-                fbDetail.textContent = expectedAnswer;
-            } else {
-                fbIcon.className = 'w-11 h-11 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 font-black bg-rose-500 text-white';
-                fbIcon.textContent = '✕';
-                fbTitle.className = 'font-black text-base sm:text-lg leading-tight text-rose-400';
-                fbTitle.textContent = isEn ? 'Negative — Expected answer:' : 'Négatif — Réponse attendue :';
-                fbDetail.textContent = expectedAnswer;
+            fbArea?.classList.remove('hidden');
+            if (fbIcon) {
+                fbIcon.className = `w-11 h-11 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 font-black ${isCorrect ? 'bg-[#58CC02] text-slate-950' : 'bg-[#FF4B4B] text-white'}`;
+                fbIcon.textContent = isCorrect ? '✓' : '✕';
+            }
+            if (fbTitle) {
+                fbTitle.className = `font-black text-base sm:text-lg leading-tight ${isCorrect ? 'text-[#58CC02]' : 'text-[#FF4B4B]'}`;
+                fbTitle.textContent = isCorrect
+                    ? (isEn ? `Affirmative! +${xpEarned} XP` : `Affirmatif ! +${xpEarned} XP`)
+                    : (isEn ? 'Negative — Correct ICAO standard:' : 'Négatif — Norme OACI attendue :');
+            }
+            if (fbDetail) {
+                fbDetail.textContent = isCorrect ? (q.explanation || expectedAnswer) : expectedAnswer;
             }
 
             document.getElementById('btn-check')?.classList.add('hidden');
             document.getElementById('btn-skip')?.classList.add('hidden');
-            document.getElementById('btn-next')?.classList.remove('hidden');
+            const nextBtn = document.getElementById('btn-next');
+            if (nextBtn) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = isEn ? 'Continue' : 'Continuer';
+            }
+            document.getElementById('streak-display').textContent = appState.currentStreak;
+            document.getElementById('xp-display').textContent = `${appState.totalXp} XP`;
         }
 
         function handleNext() {
             stopAllSpeech();
-            appState.currentIndex += 1;
-
-            if (appState.currentIndex === 10) {
-                document.getElementById('action-footer')?.classList.add('hidden');
-                showOnlyScreen('screen-transition');
-                document.getElementById('trans-score').textContent = `${appState.sessionCorrect}/10`;
-                document.getElementById('trans-accuracy').textContent = `${Math.round((appState.sessionCorrect / 10) * 100)}%`;
-                document.getElementById('trans-xp').textContent = `+${appState.sessionXp}`;
+            const nextIdx = appState.currentIndex + 1;
+            if (nextIdx === 10) {
+                appState.currentIndex = nextIdx;
+                showPart1Transition();
                 return;
             }
-
-            if (appState.currentIndex === 20) {
-                document.getElementById('action-footer')?.classList.add('hidden');
-                showOnlyScreen('screen-transition-p3');
+            if (nextIdx === 20) {
+                appState.currentIndex = nextIdx;
+                showPart2Transition();
                 return;
             }
-
-            if (appState.currentIndex >= SESSION_TOTAL_QUESTIONS) {
+            if (nextIdx >= SESSION_TOTAL_QUESTIONS) {
                 completeTrainingSession();
                 return;
             }
-
+            appState.currentIndex = nextIdx;
             renderCurrentQuestion();
         }
 
+        function showPart1Transition() {
+            showOnlyScreen('screen-transition');
+            const p1Correct = appState.sessionResults.slice(0, 10).filter(r => r.isCorrect).length;
+            document.getElementById('trans-score').textContent = `${p1Correct}/10`;
+            document.getElementById('trans-accuracy').textContent = `${p1Correct * 10}%`;
+            document.getElementById('trans-xp').textContent = `+${p1Correct * 100}`;
+        }
+
         function startPart2() { renderCurrentQuestion(); }
+
+        function showPart2Transition() {
+            showOnlyScreen('screen-transition-p3');
+        }
+
         function startPart3() { renderCurrentQuestion(); }
 
         function completeTrainingSession() {
             appState.inSession = false;
-            appState.totalXp += appState.sessionXp;
+            ensureDailyReset();
+            appState.dailyCount += 1;
             appState.totalSessions += 1;
             appState.cycleSessions = Math.min(10, appState.cycleSessions + 1);
-            appState.dailyCount += 1;
             syncProgressNow();
 
             if (!hasEntitlement('no_ads')) {
-                startPostSessionAd();
+                startEndOfSessionAd();
             } else {
-                showSessionResultsScreen();
+                showResultsScreen();
             }
         }
 
-        function startPostSessionAd() {
+        function startEndOfSessionAd() {
             const modal = document.getElementById('modal-ad');
             const skipBtn = document.getElementById('btn-skip-ad');
             const bar = document.getElementById('ad-progress-bar');
-            const timerTxt = document.getElementById('ad-total-timer');
+            const timerEl = document.getElementById('ad-total-timer');
             const isEn = appState.lang === 'en';
             adElapsedSeconds = 0;
-
-            if (modal) modal.classList.remove('hidden');
+            modal?.classList.remove('hidden');
             if (skipBtn) {
                 skipBtn.disabled = true;
-                skipBtn.className = 'duo-btn duo-btn-dark w-full py-3 rounded-xl text-xs sm:text-sm';
                 skipBtn.textContent = isEn ? '⏳ Skip ad in 10s...' : '⏳ Passer la pub dans 10s...';
             }
-
             if (adTimerInterval) clearInterval(adTimerInterval);
             adTimerInterval = setInterval(() => {
                 adElapsedSeconds += 1;
                 const remTotal = Math.max(0, 40 - adElapsedSeconds);
-                if (timerTxt) timerTxt.textContent = `${remTotal}s`;
+                if (timerEl) timerEl.textContent = `${remTotal}s`;
                 if (bar) bar.style.width = `${Math.min(100, (adElapsedSeconds / 40) * 100)}%`;
 
-                if (adElapsedSeconds < 10) {
-                    const remSkip = 10 - adElapsedSeconds;
-                    if (skipBtn) skipBtn.textContent = isEn ? `⏳ Skip ad in ${remSkip}s...` : `⏳ Passer la pub dans ${remSkip}s...`;
-                } else if (skipBtn && skipBtn.disabled) {
-                    skipBtn.disabled = false;
-                    skipBtn.className = 'duo-btn duo-btn-green w-full py-3 rounded-xl text-xs sm:text-sm';
-                    skipBtn.textContent = isEn ? '⏭️ Skip Ad & View Results' : '⏭️ Passer la pub et voir mes résultats';
+                if (skipBtn) {
+                    if (adElapsedSeconds < 10) {
+                        skipBtn.disabled = true;
+                        skipBtn.textContent = isEn
+                            ? `⏳ Skip ad in ${10 - adElapsedSeconds}s...`
+                            : `⏳ Passer la pub dans ${10 - adElapsedSeconds}s...`;
+                    } else {
+                        skipBtn.disabled = false;
+                        skipBtn.className = 'duo-btn duo-btn-green w-full py-3 rounded-xl text-xs sm:text-sm';
+                        skipBtn.textContent = isEn ? '⏭️ Skip Ad & View Results' : '⏭️ Passer la pub et voir mes résultats';
+                    }
                 }
-
                 if (adElapsedSeconds >= 40) {
                     finishAdAndShowResults();
                 }
@@ -3520,7 +3593,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 adTimerInterval = null;
             }
             document.getElementById('modal-ad')?.classList.add('hidden');
-            showSessionResultsScreen();
+            showResultsScreen();
         }
 
         function openStoreFromAd() {
@@ -3528,80 +3601,64 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             openStoreModal();
         }
 
-        function showSessionResultsScreen() {
+        function showResultsScreen() {
             showOnlyScreen('screen-results');
+            const isEn = appState.lang === 'en';
             const acc = Math.round((appState.sessionCorrect / SESSION_TOTAL_QUESTIONS) * 100);
             document.getElementById('res-total-xp').textContent = `+${appState.sessionXp}`;
             document.getElementById('res-accuracy').textContent = `${acc}%`;
             document.getElementById('res-best-streak').textContent = `${appState.bestStreak} 🔥`;
             document.getElementById('res-cycle-progress').textContent = `${appState.cycleSessions}/10`;
 
-            const banner = document.getElementById('res-mission-unlocked-banner');
-            if (banner) banner.classList.toggle('hidden', appState.cycleSessions < 10 && !hasEntitlement('unlimited_missions'));
+            const unlockedBanner = document.getElementById('res-mission-unlocked-banner');
+            if (unlockedBanner) unlockedBanner.classList.toggle('hidden', appState.cycleSessions < 10 && !hasEntitlement('unlimited_missions'));
 
-            const list = document.getElementById('res-review-list');
-            if (list) {
-                list.innerHTML = appState.sessionResults.map(r => `
-                    <div class="bg-slate-950 border ${r.isCorrect ? 'border-emerald-500/30' : 'border-rose-500/30'} rounded-xl p-2.5 text-xs flex items-center justify-between gap-2">
-                        <div class="truncate">
-                            <span class="font-black ${r.isCorrect ? 'text-emerald-400' : 'text-rose-400'}">#${r.num} ${r.isCorrect ? '✓' : '✕'}</span>
-                            <span class="text-slate-300 ml-1">${r.prompt}</span>
+            const revList = document.getElementById('res-review-list');
+            if (revList) {
+                revList.innerHTML = appState.sessionResults.map(r => `
+                    <div class="bg-slate-950 border ${r.isCorrect ? 'border-emerald-500/40' : 'border-rose-500/40'} rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+                        <div>
+                            <span class="font-black ${r.isCorrect ? 'text-emerald-400' : 'text-rose-400'}">#${r.index}</span>
+                            <span class="text-slate-300 font-semibold ml-1">${r.prompt}</span>
                         </div>
-                        <span class="font-radio font-bold text-white flex-shrink-0">${r.expectedAnswer}</span>
+                        <div class="font-radio font-bold text-right ${r.isCorrect ? 'text-emerald-300' : 'text-amber-300'}">
+                            ${r.expectedAnswer}
+                        </div>
                     </div>
                 `).join('');
             }
             updateHomeDashboard();
         }
 
-        function confirmQuit() {
-            stopAllSpeech();
-            appState.inSession = false;
-            returnHome();
-        }
-
         function returnHome() {
             stopAllSpeech();
+            appState.inSession = false;
+            appState.activeMission = null;
             showOnlyScreen('screen-home');
             updateHomeDashboard();
         }
 
-        // =========================================================================
-        // 11. DICTÉE VOCALE MICRO (PARTIE 2, PARTIE 3 & MISSION ATC PTT)
-        // =========================================================================
-        function startSpeechRecognition(onResultCallback, onEndCallback) {
-            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRec) {
-                showToast(appState.lang === 'en' ? 'Speech recognition not supported on this browser.' : 'Reconnaissance vocale non supportée sur ce navigateur.');
-                if (onEndCallback) onEndCallback();
-                return null;
+        function confirmQuit() {
+            if (appState.inSession || appState.activeMission) {
+                returnHome();
+            } else {
+                updateHomeDashboard();
             }
-            if (activeRecognition) {
-                try { activeRecognition.stop(); } catch (_) {}
+        }
+
+        function handleMissionLaunchClick() {
+            if (hasEntitlement('unlimited_missions') || appState.cycleSessions >= 10) {
+                openMissionSelector();
+            } else {
+                openStoreModal();
             }
-            const rec = new SpeechRec();
-            rec.lang = 'en-US';
-            rec.interimResults = true;
-            rec.maxAlternatives = 1;
-            rec.onresult = (ev) => {
-                let transcript = '';
-                for (let i = 0; i < ev.results.length; i++) {
-                    transcript += ev.results[i][0].transcript;
-                }
-                if (onResultCallback) onResultCallback(transcript.trim());
-            };
-            rec.onerror = () => { if (onEndCallback) onEndCallback(); };
-            rec.onend = () => { if (onEndCallback) onEndCallback(); };
-            activeRecognition = rec;
-            rec.start();
-            return rec;
         }
 
         function togglePart2DictationMic() {
             const btn = document.getElementById('btn-p2-mic');
             const inp = document.getElementById('p2-input');
             if (isRecordingP2 && activeRecognition) {
-                activeRecognition.stop();
+                try { activeRecognition.stop(); } catch (_) {}
                 isRecordingP2 = false;
                 btn?.classList.remove('ptt-recording');
                 return;
@@ -3609,34 +3666,12 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             isRecordingP2 = true;
             btn?.classList.add('ptt-recording');
             startSpeechRecognition((text) => {
-                if (inp) {
-                    inp.value = normalizeOralAndWrittenTokens(text);
-                    document.getElementById('btn-check').disabled = !inp.value.trim();
-                }
-            }, () => {
-                isRecordingP2 = false;
-                btn?.classList.remove('ptt-recording');
-            });
-        }
-
-        function togglePart3Mic() {
-            const btn = document.getElementById('btn-p3-ptt');
-            const inp = document.getElementById('p3-spoken-input');
-            if (isRecordingP3 && activeRecognition) {
-                activeRecognition.stop();
-                isRecordingP3 = false;
-                btn?.classList.remove('ptt-recording');
-                return;
-            }
-            isRecordingP3 = true;
-            btn?.classList.add('ptt-recording');
-            startSpeechRecognition((text) => {
-                if (inp) {
+                if (inp && text) {
                     inp.value = text;
                     document.getElementById('btn-check').disabled = !inp.value.trim();
                 }
             }, () => {
-                isRecordingP3 = false;
+                isRecordingP2 = false;
                 btn?.classList.remove('ptt-recording');
             });
         }
@@ -3665,18 +3700,68 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         // =========================================================================
-        // 12. MISSIONS VOCALES PILOTE <-> CONTRÔLEUR ATC (210 SCÉNARIOS, 6 ÉCHANGES)
+        // 11. DICTÉE VOCALE MICRO (PARTIE 2, PARTIE 3 & MISSION ATC PTT)
         // =========================================================================
-        function handleMissionLaunchClick() {
-            if (hasEntitlement('unlimited_missions') || appState.cycleSessions >= 10) {
-                openMissionSelector();
-            } else {
-                const rem = 10 - appState.cycleSessions;
+        async function ensureMicrophoneAccess() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return true;
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                stream.getTracks().forEach(t => t.stop());
+                return true;
+            } catch (err) {
                 showToast(appState.lang === 'en'
-                    ? `Complete ${rem} more session(s) or unlock Unlimited ATC Missions.`
-                    : `Complète encore ${rem} séance(s) ou débloque les Missions ATC Illimitées.`);
-                openStoreModal();
+                    ? 'Microphone blocked by browser — allow microphone access in settings.'
+                    : 'Micro bloqué par le navigateur — autorise l\'accès au micro.');
+                return false;
             }
+        }
+
+        async function startSpeechRecognition(onResultCallback, onEndCallback) {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                showToast(appState.lang === 'en' ? 'Speech recognition not supported on this browser.' : 'Reconnaissance vocale non supportée sur ce navigateur.');
+                if (onEndCallback) onEndCallback();
+                return null;
+            }
+            stopAllSpeech();
+            const micOk = await ensureMicrophoneAccess();
+            if (!micOk) {
+                if (onEndCallback) onEndCallback();
+                return null;
+            }
+            if (activeRecognition) {
+                try { activeRecognition.abort(); } catch (_) {}
+                activeRecognition = null;
+            }
+            const rec = new SpeechRec();
+            rec.lang = 'en-US';
+            rec.continuous = false;
+            rec.interimResults = true;
+            rec.maxAlternatives = 3;
+            rec.onresult = (ev) => {
+                let transcript = '';
+                for (let i = 0; i < ev.results.length; i++) {
+                    transcript += ev.results[i][0].transcript + ' ';
+                }
+                if (onResultCallback) onResultCallback(transcript.trim());
+            };
+            rec.onerror = (ev) => {
+                if (ev?.error === 'no-speech') {
+                    showToast(appState.lang === 'en' ? 'No voice detected — speak closer to the mic.' : 'Aucune voix captée — parle plus près du micro.');
+                }
+                if (onEndCallback) onEndCallback();
+            };
+            rec.onend = () => {
+                activeRecognition = null;
+                if (onEndCallback) onEndCallback();
+            };
+            activeRecognition = rec;
+            try {
+                rec.start();
+            } catch (_) {
+                if (onEndCallback) onEndCallback();
+            }
+            return rec;
         }
 
         function openMissionSelector() {
@@ -3706,26 +3791,38 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
         function launchMissionByCategory(catId) {
             closeMissionSelector();
+            getAudioContext();
             const all = buildAtcMissions200Plus();
             const pool = catId === 'all' ? all : all.filter(m => m.category === catId);
             const chosen = pool[Math.floor(Math.random() * pool.length)];
-            appState.activeMission = chosen;
+            // Applique en temps réel l'accent choisi par l'utilisateur (ou sa sélection Multi-Accents)
+            const activeAccent = getActiveAccentProfile();
+            appState.activeMission = {
+                ...chosen,
+                accentProfile: activeAccent
+            };
             appState.missionStepIndex = 0;
 
             showOnlyScreen('screen-mission');
             const isEn = appState.lang === 'en';
-            document.getElementById('mission-scenario-title').textContent = isEn ? chosen.titleEn : chosen.titleFr;
+            document.getElementById('mission-scenario-title').textContent = `${isEn ? chosen.titleEn : chosen.titleFr} (${activeAccent.station})`;
+            document.getElementById('mission-accents-badge').textContent = `Contrôleur ${activeAccent.flag} ${activeAccent.code} ↔ Pilote`;
             document.getElementById('mission-callsign-info').innerHTML = `${isEn ? 'Callsign:' : 'Indicatif :'} <strong class="text-white font-radio">${chosen.callsign} (${chosen.callsignSpelled})</strong>`;
             document.getElementById('mission-chat-log').innerHTML = '';
-            renderMissionStep();
+            renderMissionStep(true);
         }
 
-        function renderMissionStep() {
+        function renderMissionStep(isInitial = false) {
             const m = appState.activeMission;
             if (!m) return;
+            // À chaque nouvel échange, si l'utilisateur est en mode Auto ou Multi-Accents, rafraîchit selon sa sélection
+            const stepAccent = getActiveAccentProfile();
+            m.accentProfile = stepAccent;
+
             const step = m.steps[appState.missionStepIndex];
             const isEn = appState.lang === 'en';
             document.getElementById('mission-step-badge').textContent = `${isEn ? 'Exchange' : 'Échange'} ${appState.missionStepIndex + 1} / ${m.steps.length}`;
+            document.getElementById('mission-accents-badge').textContent = `Contrôleur ${stepAccent.flag} ${stepAccent.code} ↔ Pilote`;
             document.getElementById('mission-pilot-objective').textContent = isEn ? step.objEn : step.objFr;
             document.getElementById('mission-pilot-input').value = '';
             document.getElementById('mission-step-feedback')?.classList.add('hidden');
@@ -3734,13 +3831,13 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             if (log) {
                 log.innerHTML += `
                     <div class="bg-slate-950 border border-[#1CB0F6]/40 rounded-2xl p-3.5">
-                        <div class="text-[10px] font-radio font-extrabold text-[#1CB0F6] uppercase mb-1">📡 ${m.accentProfile.station} (ATC)</div>
+                        <div class="text-[10px] font-radio font-extrabold text-[#1CB0F6] uppercase mb-1">📡 ${stepAccent.station} (${stepAccent.flag} ATC)</div>
                         <div class="text-xs sm:text-sm font-bold text-white">${step.atc}</div>
                     </div>
                 `;
                 log.scrollTop = log.scrollHeight;
             }
-            replayMissionAtc();
+            setTimeout(() => replayMissionAtc(), isInitial ? 120 : 280);
         }
 
         function replayMissionAtc() {
@@ -3752,20 +3849,25 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
         function togglePushToTalk() {
             const btn = document.getElementById('btn-ptt');
+            const lbl = document.getElementById('ptt-label');
             const inp = document.getElementById('mission-pilot-input');
+            const isEn = appState.lang === 'en';
             if (isRecordingPtt && activeRecognition) {
-                activeRecognition.stop();
+                try { activeRecognition.stop(); } catch (_) {}
                 isRecordingPtt = false;
                 btn?.classList.remove('ptt-recording');
+                if (lbl) lbl.textContent = isEn ? 'Push to Talk (PTT)' : 'Appuyer pour parler (PTT)';
                 return;
             }
             isRecordingPtt = true;
             btn?.classList.add('ptt-recording');
+            if (lbl) lbl.textContent = isEn ? 'Listening... Speak now' : 'Écoute en cours... Parle';
             startSpeechRecognition((text) => {
-                if (inp) inp.value = text;
+                if (inp && text) inp.value = text;
             }, () => {
                 isRecordingPtt = false;
                 btn?.classList.remove('ptt-recording');
+                if (lbl) lbl.textContent = isEn ? 'Push to Talk (PTT)' : 'Appuyer pour parler (PTT)';
             });
         }
 
@@ -3792,22 +3894,24 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         function submitPilotTransmission() {
             const m = appState.activeMission;
             if (!m) return;
+            getAudioContext();
             const step = m.steps[appState.missionStepIndex];
             const val = (document.getElementById('mission-pilot-input')?.value || '').trim();
             if (!val) return;
 
-            const normVal = normalizeOralAndWrittenTokens(val);
-            const matched = step.keywords.some(kw => normVal.includes(normalizeOralAndWrittenTokens(kw)));
+            const requiredTokens = step.requiredAll || step.keywords || [];
+            const matched = checkStrictReadbackMatch(val, requiredTokens);
             const fb = document.getElementById('mission-step-feedback');
             const isEn = appState.lang === 'en';
 
             if (!matched) {
+                playToneFeedback(false);
                 if (fb) {
                     fb.classList.remove('hidden');
                     fb.className = 'mb-3 rounded-xl p-3 text-xs font-bold bg-amber-950/70 border border-amber-500/50 text-amber-200';
                     fb.textContent = isEn
-                        ? `Say again! Expected readback example: "${step.sample}"`
-                        : `Collationnement incomplet — Exemple attendu : « ${step.sample} »`;
+                        ? `Say again! Missing mandatory readback element. Expected: "${step.sample}"`
+                        : `Collationnement incomplet ou chiffre/piste inexact — Attendu : « ${step.sample} »`;
                 }
                 return;
             }
@@ -3834,7 +3938,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 showToast(isEn ? '🎉 ATC Voice Mission completed! +500 XP' : '🎉 Mission vocale ATC réussie ! +500 XP');
                 setTimeout(() => returnHome(), 1400);
             } else {
-                renderMissionStep();
+                renderMissionStep(false);
             }
         }
 
@@ -3847,7 +3951,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 numEl.innerHTML = ICAO_NUMBERS.map(n => `
                     <button type="button" onclick="speakRadioTransmission('${n.speech}', { alreadyIcao: true })" class="bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-amber-400 rounded-xl p-2.5 text-left transition flex items-center justify-between">
                         <div>
-                            <span class="font-black text-amber-400 text-base mr-2">${n.digit}</span>
+                            <span class="font-black text-amber-400 text-base mr-2">${n.digit === '.' ? '. (Decimal)' : n.digit}</span>
                             <span class="font-radio font-bold text-white text-xs">${n.word}</span>
                         </div>
                         <span class="text-xs">🔊</span>
@@ -3888,7 +3992,7 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
                 const isSelected = !appState.useCustomAccents && appState.selectedAccent === prof.id;
                 const isChecked = appState.customAccentsList.includes(prof.id);
                 return `
-                    <div class="bg-slate-950 border-2 ${isSelected ? 'border-[#1CB0F6]' : 'border-slate-800'} rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div class="bg-slate-950 border-2 ${isSelected || (appState.useCustomAccents && isChecked && prof.id !== 'auto') ? 'border-[#1CB0F6]' : 'border-slate-800'} rounded-2xl p-3 flex items-center justify-between gap-2">
                         <button type="button" onclick="selectSingleAccent('${prof.id}')" class="flex-1 text-left flex items-center gap-3">
                             <span class="text-2xl">${prof.flag}</span>
                             <div>
@@ -3920,7 +4024,8 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
         function toggleCustomAccentItem(id, checked) {
             if (!hasEntitlement('custom_accents')) return;
-            const set = new Set(appState.customAccentsList);
+            const validIds = ACCENT_PROFILES.filter(p => p.id !== 'auto').map(p => p.id);
+            const set = new Set(appState.customAccentsList.filter(x => validIds.includes(x)));
             if (checked) set.add(id);
             else if (set.size > 1) set.delete(id);
             appState.customAccentsList = Array.from(set);
@@ -4126,12 +4231,16 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
 
             if (!isEn) return;
             const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
             setTxt('lbl-header-store', 'Pass');
             setTxt('lbl-header-install', 'Install');
             setTxt('lbl-header-memo', 'Memo');
             setTxt('home-icao-badge', '100% ICAO DOC 9432 PHONETICS');
+            setHtml('home-main-subtitle', '25-question sessions with strict pronunciation <strong class="text-slate-200">Wun, Too, Tree, Fower, Fife, Ait, Niner, Decimal, Hundred, Thousand</strong> and international accents.');
             setTxt('home-rank-label', 'Current Rank');
             setTxt('home-cloud-title', 'Synced Flight Logbook & ICAO Mastery');
+            setHtml('home-cloud-summary', 'Learned letters: <strong id="home-learned-letters" class="text-emerald-300">0/26</strong> • Learned digits & terms: <strong id="home-learned-numbers" class="text-sky-300">0/13</strong> • Best streak: <strong id="home-best-streak" class="text-orange-400">0 🔥</strong>');
             setTxt('btn-home-open-account', '👤 Flight Logbook & Account');
             setTxt('home-accent-title', 'Intercultural Training: International Accents & FIRs');
             setTxt('lbl-config-accent', 'Configure Accent');
@@ -4139,13 +4248,37 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
             setTxt('home-cycle-title', 'Next Pilot ↔ ATC Controller Voice Mission');
             setTxt('cycle-subtitle', 'Unlocked automatically every 10 completed training sessions');
             setTxt('lbl-sessions-unit', 'sessions');
+            setHtml('home-sessions-completed-line', 'Total completed sessions: <strong id="total-sessions-count" class="text-white">0</strong>');
             setTxt('home-p1-badge', 'Part 1 • 10 MCQs');
             setTxt('home-p1-title', 'MCQ & VHF Radio Comprehension');
+            setTxt('home-p1-desc', 'Multi-accent VHF audio in pure ICAO phonetics.');
             setTxt('home-p2-badge', 'Part 2 • 10 Written');
             setTxt('home-p2-title', 'NATO Spelling & ICAO Digits (3 Hearts)');
+            setTxt('home-p2-desc', 'Type or dictate NATO spelling and ICAO numbers in letters ❤️❤️❤️.');
             setTxt('home-p3-badge', 'Part 3 • 5 Oral');
             setTxt('home-p3-title', 'ICAO Oral Pronunciation');
+            setTxt('home-p3-desc', 'Speak aloud into the microphone the official NATO and ICAO sequences.');
             setTxt('btn-start-session', '🚀 Start Training Session (25 questions)');
+            setHtml('daily-quota-pill', 'Remaining sessions today: <strong id="daily-remaining-count" class="text-[#58CC02]">2 / 2</strong>');
+            setTxt('lbl-p1-phonetic-btn', 'ICAO Phonetic Transcript');
+            setTxt('lbl-p1-listen', 'Listen ATC');
+            setTxt('lbl-p2-phonetic-btn', 'ICAO Phonetic Transcript');
+            setTxt('lbl-p2-listen', 'Listen Radio');
+            setTxt('lbl-p2-chances', 'Chances:');
+            setTxt('lbl-p2-stakes', 'Stakes:');
+            setTxt('lbl-p2-mic', 'Dictate');
+            setTxt('lbl-p3-ptt', 'Push to Talk (Mic)');
+            setTxt('lbl-p3-transcript-title', 'Detected voice transcript (editable if needed):');
+            setTxt('lbl-cant-listen', 'I cannot listen right now');
+            setTxt('lbl-p3-cant-speak', 'I cannot speak right now');
+            setTxt('lbl-cant-speak', 'I cannot speak right now');
+            setTxt('btn-skip', 'Skip');
+            setTxt('btn-check', 'Check');
+            setTxt('btn-next', 'Continue');
+            setTxt('lbl-mission-instruction', '🎙️ Your turn to read back:');
+            setTxt('lbl-mission-replay', 'Replay Controller');
+            setTxt('ptt-label', 'Push to Talk (PTT)');
+            setTxt('btn-mission-send', 'Transmit on Frequency 📡');
             setTxt('lbl-report-bug', 'Report an error');
             setTxt('lbl-footer-legal', 'Legal Notice & Privacy');
             setTxt('lbl-footer-security', 'Security');
