@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="app-version" content="3.5.0">
+    <meta name="app-version" content="3.5.1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>OTAN ATC — Entraînement Alphabet Militaire & Radio Aérienne OACI</title>
 
@@ -1632,11 +1632,22 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         // =========================================================================
         // 0. CONFIGURATION SUPABASE, ADMIN, BOUTIQUE STRIPE & VERSION
         // =========================================================================
-        const APP_VERSION = '3.5.0';
+        const APP_VERSION = '3.5.1';
         const SESSION_TOTAL_QUESTIONS = 25; // 25 QUESTIONS PAR SÉANCE (10 QCM + 10 ÉCRITS + 5 ORAUX)
         const ADMIN_EMAIL = 'otan.atc@gmail.com';
         const SUPABASE_URL = 'https://gtppvcnrmqcqbucjbhaw.supabase.co';
-        let SUPABASE_ANON_KEY = localStorage.getItem('otan_atc_sb_anon_key') || '';
+        const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_aJjof3RGU-e8bd2zdw0Nzw_7uTUu7fS';
+        let SUPABASE_ANON_KEY = DEFAULT_SUPABASE_ANON_KEY;
+        try {
+            const savedKey = localStorage.getItem('otan_atc_sb_anon_key');
+            const savedKeyVer = localStorage.getItem('otan_atc_sb_anon_key_ver');
+            if (savedKey && savedKeyVer === APP_VERSION) {
+                SUPABASE_ANON_KEY = savedKey;
+            } else {
+                localStorage.setItem('otan_atc_sb_anon_key', DEFAULT_SUPABASE_ANON_KEY);
+                localStorage.setItem('otan_atc_sb_anon_key_ver', APP_VERSION);
+            }
+        } catch (_) {}
 
         const STORE_PRICING = {
             monthly: {
@@ -1798,9 +1809,12 @@ create policy "Own entitlements read" on public.user_entitlements for select usi
         }
 
         function saveAdminSupabaseKey() {
-            const val = (document.getElementById('admin-sb-key-input')?.value || '').trim();
+            const val = (document.getElementById('admin-sb-key-input')?.value || '').trim() || DEFAULT_SUPABASE_ANON_KEY;
             SUPABASE_ANON_KEY = val;
-            try { localStorage.setItem('otan_atc_sb_anon_key', val); } catch (_) {}
+            try {
+                localStorage.setItem('otan_atc_sb_anon_key', val);
+                localStorage.setItem('otan_atc_sb_anon_key_ver', APP_VERSION);
+            } catch (_) {}
             initSupabase();
             checkSupabaseHealth();
             showToast('Clé API Supabase enregistrée !');
